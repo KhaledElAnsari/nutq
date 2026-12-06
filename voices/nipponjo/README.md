@@ -10,15 +10,41 @@ What changed against nipponjo's original is in [docs/PORT.md](docs/PORT.md).
 original/   (not in git) nipponjo's published files, unchanged: mixer128.onnx (14 MB), vocos22.onnx (59 MB)
 model/      (not in git, on Hugging Face) mixer128_dur.onnx   mixer128 + a `durations` output (same weights, same mel output)
 export/     patch-durations.py        original/mixer128.onnx -> model/mixer128_dur.onnx, then checks it
+            make-config.py            model/nipponjo_config.json: settings + golden values from a Python run
             gen-phonetiser-golden.py  reference output of nipponjo's Python text front end (40 sentences)
-frontend/   TypeScript port of nipponjo's text front end (Arabic -> Buckwalter -> phonemes -> token ids)
-            buckwalter.ts  phonetise.ts  symbols.ts  tokenize.ts   the port
-            prepare-text.ts           added step: punctuation mapping, drop text outside the Arabic block
-            tokenize.spec.ts          the port vs fixtures/phonetiser-golden.json (vitest)
+            check_engine.mjs          the browser engine in Node (WASM) vs the golden values
+frontend/   JavaScript port of nipponjo's text front end (Arabic -> Buckwalter -> phonemes -> token ids)
+            buckwalter.js  phonetise.js  symbols.js  tokenize.js   the port
+            prepare-text.js           added step: punctuation mapping, drop text outside the Arabic block
+            tokenize.test.js          the port vs fixtures/phonetiser-golden.json (node --test)
+web/        nipponjo-engine.js        text -> tokens, model + vocoder run, peak normalize, word timings
 ```
 
-The vocoder is used as published, so it lives only in `original/`. A runtime needs
-`model/mixer128_dur.onnx` + `original/vocos22.onnx`.
+The vocoder is used as published. The engine loads `mixer128_dur.onnx`, `vocos22.onnx` and `nipponjo_config.json`
+from one folder (on Hugging Face: `nutq-tts/tts-arabic-nipponjo-ONNX`, `onnx/`).
+
+## Use it from an app
+
+```js
+import * as ort from "onnxruntime-web/webgpu";
+import { NipponjoEngine } from "./web/nipponjo-engine.js";
+const e = new NipponjoEngine(ort);
+await e.load({ baseUrl: "https://huggingface.co/nutq-tts/tts-arabic-nipponjo-ONNX/resolve/main/onnx/", device: "wasm" });
+const { audio, words } = await e.synthesize("اَلسَّلامُ عَلَيكُم.", { speaker: 0 });  // 22,050 Hz, words: [{text, start, end}]
+```
+
+Or through the `nutq` package, which runs it in a worker: see [../../packages/nutq](../../packages/nutq).
+
+## Check the port
+
+```bash
+node --test frontend/tokenize.test.js            # front end vs Python: 40 sentences
+python3 -I export/make-config.py                 # needs model/mixer128_dur.onnx and vocos22.onnx (model/ or original/)
+node export/check_engine.mjs                     # engine vs Python: ids, durations, length, rms; word timings
+```
+
+`check_engine.mjs` needs onnxruntime-web 1.31.1 in `web/vendor/ort/` (`../../tools/fetch-ort.sh voices/nipponjo/web`).
+On an M4 Pro in Node (WASM, one thread) the engine runs at RTF ≈ 0.06.
 
 ## Rebuild the patched model
 
@@ -40,9 +66,11 @@ Needs only the Python standard library: it imports `tts_arabic`'s `text` package
 
 ## Not here yet
 
-Unlike the Bayan, Nabra and Kareem folders, there is no plain-JS engine, test page, fp16 variant or `listen/` folder.
+Unlike the Bayan, Nabra and Kareem folders, there is no test page of its own (the demo in `../../demo` plays it),
+fp16 variant or `listen/` folder.
 
 ## Licence
 
 nipponjo's models and text front end (adapted from Nawar Halabi's Arabic-Phonetiser) are non-commercial
-(CC BY-NC 4.0).
+(CC BY-NC 4.0). The JavaScript port in `frontend/` follows that licence; `web/nipponjo-engine.js` and the export
+scripts are Nutq's own code (Apache-2.0).

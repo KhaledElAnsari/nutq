@@ -5,7 +5,7 @@ This is a browser port of nipponjo's Arabic TTS from [`tts_arabic`](https://gith
 22 kHz vocoder, several speakers, 22,050 Hz. Everything runs on the user's device with onnxruntime-web on WASM or
 WebGPU. There is no server.
 
-The weights are unchanged; the acoustic model gets one extra output. The rest is the text front end ported to TypeScript, one
+The weights are unchanged; the acoustic model gets one extra output. The rest is the text front end ported to JavaScript, one
 added text-cleanup step, and word timings.
 
 ---
@@ -18,7 +18,7 @@ added text-cleanup step, and word timings.
 | Files | `mixer128.onnx` (14 MB) + `vocos22.onnx` (59 MB) | same files; `mixer128_dur.onnx` replaces `mixer128.onnx` (+95 bytes) |
 | Audio | — | **identical**: mel output equal to the stock model (max difference 0) |
 | Word timings | none | **per word, from the model's own frame counts** |
-| Text to token ids | Python `text/` package | **TypeScript port, identical ids** on 40 test sentences |
+| Text to token ids | Python `text/` package | **JavaScript port, identical ids** on 40 test sentences |
 | Latin letters and ASCII symbols | read as Buckwalter («MIT» → ط) | **dropped, silent** |
 | Arabic punctuation «، ؛ ؟ :» | not known to the tokenizer | **mapped to pauses** |
 | Unknown token | `KeyError` | dropped, with a warning |
@@ -49,12 +49,15 @@ audio samples ÷ total frames ÷ 22,050, which comes out at 256.
   says why.
 - The speed (`pace`) is already part of the durations, so timings stay correct at every speed.
 
-### Text front end in TypeScript (`frontend/`)
+Code: `wordTimings()` in `web/nipponjo-engine.js`.
+
+### Text front end in JavaScript (`frontend/`)
 A port of `tts_arabic/text/` (`phonetise_buckwalter.py`, `__init__.py`, `symbols.py`): Arabic → Buckwalter →
 phonemes → model tokens → ids. Checked against the Python original on 40 sentences (diacritized and not, Quranic
 text, shadda, hamza forms, tanween, loanwords with /v/, double spaces, tatweel): transliteration, phonemes, tokens
 and ids are all equal. The golden file is `frontend/fixtures/phonetiser-golden.json`, made by
-`export/gen-phonetiser-golden.py`, and `tokenize.spec.ts` runs the comparison.
+`export/gen-phonetiser-golden.py`, and `tokenize.test.js` runs the comparison. (The port was first written in
+TypeScript; the JavaScript files are that code with the types removed.)
 
 The port keeps the original's quirks on purpose, because the model was trained on their output:
 
@@ -67,7 +70,7 @@ The port keeps the original's quirks on purpose, because the model was trained o
 The symbol table is nipponjo's, unchanged (`v`, for loanwords such as «فيديو», is nipponjo's own). Unlike Nabra
 and Kareem, there are no pronunciation fixes: nothing was changed after listening.
 
-### Runtime
+### Runtime (`web/nipponjo-engine.js`)
 The inputs and defaults follow `tts_arabic/models/tts_models.py`:
 
 - Acoustic model: `token_ids` (int64 `[1, T]`), `pace` (float32; above 1 is faster), `speaker` (int32), `pitch_mul`
@@ -83,7 +86,7 @@ The inputs and defaults follow `tts_arabic/models/tts_models.py`:
 
 ---
 
-## 2. Fixed: text the original front end mishandles (`frontend/prepare-text.ts`)
+## 2. Fixed: text the original front end mishandles (`frontend/prepare-text.js`)
 
 Runs before the phonetiser. Not part of nipponjo's code.
 
@@ -107,6 +110,8 @@ No Unicode NFKC normalization: it moves shadda after fatha, and the phonetiser d
 - **Text front end vs Python:** 40 sentences, with transliteration, phonemes, tokens and ids all equal.
 - **Patched model vs the stock one:** the mel output is identical, and the file rebuilds byte for byte (see
   section 1).
+- **Engine vs Python:** `export/check_engine.mjs` runs the browser engine in Node (onnxruntime-web, WASM) on 6
+  sentences, speakers 0–3: ids, durations and length identical to onnxruntime in Python, rms equal to 4 digits.
 - **Word timings:** in Chromium, all 10 words of a demo sentence lit up in order. No by-ear check of timing
   accuracy is written down.
 
@@ -114,7 +119,7 @@ No Unicode NFKC normalization: it moves shadda after fatha, and the phonetiser d
 
 ## 4. Not done yet
 
-- No fp16 variant, plain-JS engine, test page or by-ear `listen/` files, as the other ports have.
-- No speed or quality measurements in the browser. An earlier measurement found Mixer-TTS + Vocos faster on the CPU
+- No fp16 variant, test page of its own or by-ear `listen/` files, as the other ports have.
+- No speed or quality measurements in the browser (in Node, WASM, one thread: RTF ≈ 0.06 on an M4 Pro). An earlier measurement found Mixer-TTS + Vocos faster on the CPU
   (WASM) than on WebGPU on an Apple M3 Pro.
 - No diacritizer: undiacritized text is read, but the phonetiser has to guess the vowels.
