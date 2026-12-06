@@ -15,6 +15,26 @@ model downloads once from Hugging Face, the browser caches it, and onnxruntime-w
 Each voice is a port of an open Arabic TTS model. Every port is checked against the original Python pipeline: same
 phonemes, same durations, and where the model allows it, the same audio.
 
+## Altered models
+
+Every model is altered to add what Nutq needs, mainly word timings and running well in a browser. The weights and
+the voice stay the same.
+
+For example, `mixer128_dur.onnx` is an altered version of nipponjo's `mixer128.onnx`. In other words, "same same but
+different": same weights and same voice, patched to also output how long each sound lasts, which Nutq uses for word
+timings.
+
+| Voice | Altered how |
+|---|---|
+| Kareem | Piper's ONNX file + a `durations` output (word timings); an fp16 variant |
+| nipponjo | `mixer128.onnx` + a `durations` output (word timings); the vocoder is used as published |
+| Nabra | exported from PyTorch with a `durations` output, a fix for an export bug that made some takes silent on WebGPU fp16, and an fp16 variant |
+| Bayan | exported from NeMo as four graphs (text encoder, decoder step with a KV cache, local transformer with sampling, audio codec), with an fp16 variant |
+
+Each voice's `docs/PORT.md` shows the checks that the altered model still sounds like the original.
+
+![Same same but different](https://media.tenor.com/tm4JV1Qs15AAAAAC/the-interview-james-franco.gif)
+
 ## Voices
 
 | Voice | Original model | Hugging Face | Download | Licence |
@@ -65,26 +85,6 @@ make clean       # remove the build output
 ```
 
 Each voice also has its own test page: `tools/fetch-ort.sh`, then `python3 voices/kareem/web/serve.py 8002`.
-
-## Altered models
-
-Every model is altered to add what Nutq needs, mainly word timings and running well in a browser. The weights and
-the voice stay the same.
-
-For example, `mixer128_dur.onnx` is an altered version of nipponjo's `mixer128.onnx`. In other words, "same same but
-different": same weights and same voice, patched to also output how long each sound lasts, which Nutq uses for word
-timings.
-
-| Voice | Altered how |
-|---|---|
-| Kareem | Piper's ONNX file + a `durations` output (word timings); an fp16 variant |
-| nipponjo | `mixer128.onnx` + a `durations` output (word timings); the vocoder is used as published |
-| Nabra | exported from PyTorch with a `durations` output, a fix for an export bug that made some takes silent on WebGPU fp16, and an fp16 variant |
-| Bayan | exported from NeMo as four graphs (text encoder, decoder step with a KV cache, local transformer with sampling, audio codec), with an fp16 variant |
-
-Each voice's `docs/PORT.md` shows the checks that the altered model still sounds like the original.
-
-![Same same but different](https://media.tenor.com/tm4JV1Qs15AAAAAC/the-interview-james-franco.gif)
 
 ## Licence
 
