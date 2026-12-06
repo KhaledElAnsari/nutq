@@ -1,0 +1,24 @@
+# Model weights and exports: published on Hugging Face (nutq-tts), not in git
+**/model/
+**/original/
+*.onnx
+*.nemo
+*.pth
+*.pt
+*.bin
+
+# Build outputs
+**/espeak/.build/
+build/
+dist/
+node_modules/
+
+# onnxruntime-web is fetched, not committed (tools/fetch-ort.sh)
+**/vendor/ort/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
