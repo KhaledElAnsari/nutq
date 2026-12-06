@@ -1,6 +1,6 @@
 // Runs the whole model off the main thread.
 import * as ort from "./vendor/ort/ort.webgpu.min.mjs";
-import { BayanEngine } from "./bayan-engine.js";
+import { BayanEngine, splitText } from "./bayan-engine.js";
 
 ort.env.wasm.wasmPaths = new URL("./vendor/ort/", import.meta.url).href;
 ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
@@ -32,35 +32,6 @@ async function cachedFetch(url, onProgress) {
   for (const c of chunks) { buf.set(c, o); o += c.length; }
   if (cache) { try { await cache.put(url, new Response(buf)); } catch { /* quota */ } }
   return buf.buffer;
-}
-
-// Split long text into chunks the model can say in one go (never inside a word).
-const HARAKAT = /[ؐ-ًؚ-ٰٟۖ-ۭ]/g;
-const letters = (s) => s.replace(/\s+/g, "").replace(HARAKAT, "").length;
-function pack(parts, max) {
-  const out = [];
-  let cur = "";
-  for (let p of parts) {
-    p = p.trim();
-    if (!p) continue;
-    const cand = cur ? cur + " " + p : p;
-    if (letters(cand) <= max) cur = cand;
-    else { if (cur) out.push(cur); cur = p; }
-  }
-  if (cur) out.push(cur);
-  return out;
-}
-export function splitText(text, max = 180) {
-  const chunks = [];
-  for (const para of text.replace(/ـ/g, "").split(/\n+/)) {
-    const sents = para.match(/[^.!?؟۔…]+[.!?؟۔…]*/g) || [];
-    for (const s of pack(sents, max)) {
-      if (letters(s) <= max) { chunks.push(s); continue; }
-      for (const c of pack(s.match(/[^،,؛;:]+[،,؛;:]?/g) || [s], max))
-        chunks.push(...(letters(c) <= max ? [c] : pack(c.split(" "), max)));
-    }
-  }
-  return chunks.filter((c) => letters(c) > 0);
 }
 
 self.onmessage = async ({ data: msg }) => {

@@ -109,6 +109,35 @@ export function wordTimings({ attSteps, tokenWords, wordCount, frames, audio, fr
 }
 
 // Every take of a sentence ended early (or never ended). The page shows a plain "try again" message.
+// Split long text into chunks the model can say in one go (never inside a word).
+const HARAKAT = /[ؐ-ًؚ-ٰٟۖ-ۭ]/g;
+const letters = (s) => s.replace(/\s+/g, "").replace(HARAKAT, "").length;
+function pack(parts, max) {
+  const out = [];
+  let cur = "";
+  for (let p of parts) {
+    p = p.trim();
+    if (!p) continue;
+    const cand = cur ? cur + " " + p : p;
+    if (letters(cand) <= max) cur = cand;
+    else { if (cur) out.push(cur); cur = p; }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+export function splitText(text, max = 180) {
+  const chunks = [];
+  for (const para of text.replace(/ـ/g, "").split(/\n+/)) {
+    const sents = para.match(/[^.!?؟۔…]+[.!?؟۔…]*/g) || [];
+    for (const s of pack(sents, max)) {
+      if (letters(s) <= max) { chunks.push(s); continue; }
+      for (const c of pack(s.match(/[^،,؛;:]+[،,؛;:]?/g) || [s], max))
+        chunks.push(...(letters(c) <= max ? [c] : pack(c.split(" "), max)));
+    }
+  }
+  return chunks.filter((c) => letters(c) > 0);
+}
+
 export class SynthesisFailed extends Error {
   constructor(detail) { super(detail); this.name = "SynthesisFailed"; }
 }
