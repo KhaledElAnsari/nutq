@@ -1,25 +1,28 @@
+/* Colours and fonts from the brand kit (assets/nutq-brand/tokens). Blue is the UI accent; the sky → violet
+   gradient belongs to the logo's bubble only. Readex Pro for text (Latin and Arabic). */
 :root {
-  --bg: #0b1224;
+  --bg: #0b1224;          /* navy */
   --panel: #111a33;
   --panel-2: #16213f;
   --line: #24315a;
-  --text: #e6ebf5;
-  --muted: #9aa6c3;
-  --accent: #3b82f6;
-  --accent-2: #38bdf8;
-  --accent-3: #8b5cf6;
+  --text: #ffffff;
+  --muted: #94a3b8;       /* slate-400: secondary text on navy */
+  --accent: #3b82f6;      /* blue */
+  --link: #38bdf8;        /* sky, readable on navy */
   --on: #fde68a;
+  --font: "Readex Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 14px;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f6f8fc;
+    --bg: #ffffff;        /* white: the light logo's own background */
     --panel: #ffffff;
-    --panel-2: #eef2fa;
+    --panel-2: #f1f5f9;
     --line: #d7deec;
     --text: #0b1224;
-    --muted: #55607a;
+    --muted: #475569;     /* slate-600: secondary text on white */
+    --link: #2563eb;
     --on: #fef08a;
     color-scheme: light;
   }
@@ -30,26 +33,22 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  font: 16px/1.6 var(--font);
 }
-a { color: var(--accent-2); }
+a { color: var(--link); }
 .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
 
-header.top { display: flex; align-items: center; gap: 12px; padding-block: 20px; }
-header.top img { width: 40px; height: 40px; }
-header.top .name { font-weight: 700; font-size: 1.25rem; }
-header.top .name span { color: var(--muted); font-weight: 500; margin-inline-start: 6px; }
+header.top { display: flex; align-items: center; gap: 12px; padding-block: 4px; }
+header.top .logo { display: block; line-height: 0; }
+/* The logo files carry their own clear space and background (navy / white, the same as the page). */
+header.top .logo img { height: 112px; width: auto; margin-inline-start: -64px; }
 header.top nav { margin-inline-start: auto; display: flex; gap: 16px; flex-wrap: wrap; }
 header.top nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 header.top nav a:hover { color: var(--text); }
 
-.hero { padding-block: 28px 20px; }
-.hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
-.hero h1 em {
-  font-style: normal;
-  background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.hero { padding-block: 4px 20px; }
+.hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.2; margin: 0 0 12px; font-weight: 600; }
+.hero h1 em { font-style: normal; color: var(--accent); }
 .hero p { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin: 0; }
 
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
@@ -68,7 +67,7 @@ header.top nav a:hover { color: var(--text); }
 textarea {
   width: 100%; min-height: 120px; resize: vertical; padding: 14px; border-radius: 10px;
   background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
-  font: 1.25rem/1.8 "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif;
+  font: 1.2rem/1.9 var(--font);
 }
 textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .count { color: var(--muted); font-size: 0.8rem; text-align: end; margin-top: 4px; }
@@ -81,7 +80,8 @@ select { background: var(--panel-2); color: var(--text); border: 1px solid var(-
 button.primary, button.secondary {
   font: inherit; font-weight: 600; border-radius: 10px; padding: 10px 22px; cursor: pointer; border: 0;
 }
-button.primary { background: linear-gradient(90deg, var(--accent-2), var(--accent)); color: #fff; }
+button.primary { background: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: #2563eb; }
 button.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
 button:disabled { opacity: 0.5; cursor: default; }
 
@@ -90,7 +90,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 
 .words {
   margin-top: 14px; min-height: 2.4em; padding: 12px 14px; border-radius: 10px; background: var(--panel-2);
-  font: 1.4rem/2 "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif;
+  font: 1.35rem/2.1 var(--font);
 }
 .words:empty { display: none; }
 .w { border-radius: 6px; padding: 0 2px; transition: background 0.08s, color 0.08s; }
@@ -120,12 +120,14 @@ footer a { color: var(--muted); }
 .more {
   display: block; text-align: center; text-decoration: none; color: #fff; font-weight: 700; font-size: 1.15rem;
   padding: 16px 20px; border-radius: var(--radius); margin-block: 16px;
-  background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
+  background: var(--accent);
 }
+.more:hover { background: #2563eb; }
 .more small { display: block; font-weight: 500; opacity: 0.9; font-size: 0.9rem; }
 
 @media (max-width: 560px) {
   header.top nav { display: none; }
+  header.top .logo img { height: 96px; margin-inline-start: -55px; }
   .buttons { margin-inline-start: 0; width: 100%; }
   .buttons button { flex: 1; }
 }

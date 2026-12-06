@@ -1,6 +1,11 @@
-<p align="center"><img src="demo/assets/mark.svg" width="96" alt="Nutq"></p>
+<p align="center">
+  <picture>
+    <source srcset="assets/nutq-brand/logo/svg/nutqtts-horizontal.svg" media="(prefers-color-scheme: dark)">
+    <img src="assets/nutq-brand/logo/svg/nutqtts-horizontal-light.svg" width="420" alt="نطق — Arabic Text to Speech">
+  </picture>
+</p>
 
-# Nutq · نُطق
+# Nutq (NutqTTS)
 
 **▶ Try it live at [nutq.khaledelansari.com](https://nutq.khaledelansari.com/?utm_source=github)**
 
@@ -46,6 +51,7 @@ voices/<voice>/      one folder per voice
   hf/README.md       the Hugging Face model card
   listen/            recordings for checking by ear (Nabra, Kareem)
 demo/                nutq.khaledelansari.com and the Hugging Face Space nutq-tts/demo
+assets/nutq-brand/   logo, icons, colours and fonts (see its README for which file to use where)
 tools/               fetch onnxruntime-web, build the sites, stage the Hugging Face repos, local server
 ```
 

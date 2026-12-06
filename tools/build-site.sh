@@ -11,10 +11,14 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 node packages/nutq/scripts/build.mjs
 rm -rf dist/site dist/space
+BRAND=assets/nutq-brand
 for out in dist/site dist/space; do
-  mkdir -p "$out/nutq"
+  mkdir -p "$out/nutq" "$out/brand"
   cp -R demo/assets "$out/assets"
   cp -R packages/nutq/src packages/nutq/voices "$out/nutq/"
+  # Brand kit: favicons and app icons at the root, logos under brand/ (used as they are, never redrawn)
+  cp "$BRAND"/web/* demo/site.webmanifest "$out/"
+  cp "$BRAND"/logo/svg/nutqtts-horizontal.svg "$BRAND"/logo/svg/nutqtts-horizontal-light.svg "$BRAND"/logo/png/nutqtts-logo-1200.png "$out/brand/"
 done
 cp demo/index.html demo/_headers dist/site/
 cp demo/space/index.html demo/space/README.md dist/space/

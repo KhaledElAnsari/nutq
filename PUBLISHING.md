@@ -18,7 +18,7 @@ npm login
 ```
 
 - Create the org `nutq-tts` at https://huggingface.co/organizations/new. Profile link: https://nutq.khaledelansari.com,
-  avatar: `nutqtts-avatar-512.png` from the logo kit.
+  avatar: `assets/nutq-brand/logo/png/nutqtts-avatar-512.png`.
 - DNS: a `CNAME` record `nutq` on khaledelansari.com pointing at the static host (step 4).
 
 ## 1. GitHub
