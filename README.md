@@ -58,6 +58,17 @@ tools/fetch-ort.sh                       # onnxruntime-web into each web/vendor/
 python3 voices/kareem/web/serve.py 8002  # the voice's test page, http://localhost:8002/
 ```
 
+## Altered models
+
+Some models are altered to add what Nutq needs, mainly word timings.
+
+For example, `mixer128_dur.onnx` is an altered version of nipponjo's `mixer128.onnx`, and `kareem.onnx` of Piper's
+`ar_JO-kareem-medium.onnx`. In other words, "same same but different": same weights and same voice, patched to also
+output how long each sound lasts, which Nutq uses for word timings. Each voice's `docs/PORT.md` shows the check that
+the audio is unchanged.
+
+![Same same but different](https://media.tenor.com/tm4JV1Qs15AAAAAC/the-interview-james-franco.gif)
+
 ## Licence
 
 Nutq's code is Apache-2.0 ([LICENSE](LICENSE)). The espeak-ng WebAssembly modules and the G2P code of Kareem and
