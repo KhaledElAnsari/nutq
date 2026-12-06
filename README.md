@@ -44,58 +44,52 @@ Each voice's `docs/PORT.md` shows the checks that the altered model still sounds
 | nipponjo | [tts_arabic](https://github.com/nipponjo/tts_arabic) (Mixer-TTS + Vocos) | [nutq-tts/tts-arabic-nipponjo-ONNX](https://huggingface.co/nutq-tts/tts-arabic-nipponjo-ONNX) | 73 MB | CC BY-NC 4.0 |
 | Bayan | [Bayan v1.0](https://huggingface.co/anwar-dev/Bayan-Arabic-TTS-v1.0) (MagpieTTS) | [nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX](https://huggingface.co/nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX) | 645 MB | NVIDIA Open Model License |
 
-### 🎙️ Kareem: the quick one
+### What we changed in each voice
 
-- ⚡ About 100× faster than real time on WebGPU. A sentence is ready before you notice.
-- ✍️ Type with or without tashkeel: it adds the diacritics itself, with the same diacritizer Piper uses.
-- 🎯 It turns text into sounds exactly like piper-tts does, matching all 2,284 sentences the voice was trained on.
-- ⏱️ Word timings come from the model itself, so highlighting lines up with what you hear.
-- 🔧 Fixed: «...» was read out as "fatha" and «!!» as "sukūn", and «...» made no pause. Now it's quiet punctuation
-  and a real pause.
-- ⚠️ The diacritizer can still guess wrong on plain text, mostly word endings. Typing the tashkeel yourself avoids it.
+#### 🎙️ Kareem
+
+- 🌐 Runs in the browser, about 100× faster than real time on WebGPU.
+- ✍️ Brought Piper's diacritizer and text-to-sound step into the browser, giving exactly what piper-tts gives.
+- ⏱️ Added word timings, straight from the model's own durations.
+- 🔧 Fixed «...» being read out as "fatha" and «!!» as "sukūn".
+- ⏸️ Fixed «...» making no pause: now it's a real pause.
+- 🪶 Added a half-size fp16 version that sounds the same.
 
 📖 [The full story](voices/kareem/docs/PORT.md)
 
-### 🌙 Nabra: the clear Modern Standard Arabic voice
+#### 🌙 Nabra
 
-- ⚡ About 15× faster than real time on WebGPU.
-- 🔤 ع and ح are back. The public demo dropped them; the model had learned them all along.
-- 🔧 Shadda fixed: the vowel after it is no longer lost, and «ال» + sun letter isn't said three times.
-- 🔧 «فَالوَقْتُ» and friends: «ال» after وَ فَ بِ كَ لِ is read properly now.
-- 🌬️ No more audible breath before each sentence, and no more silent takes on WebGPU.
-- ⏱️ Word timings from the model's own durations, within about 75 ms.
-- ⚠️ Give it diacritized text: the diacritizer the original uses doesn't run in a browser. ض ط ص are only
-  approximated (with a darker vowel).
+- 🌐 Runs in the browser, about 15× faster than real time on WebGPU.
+- 🔤 Brought back ع and ح, which the public demo dropped.
+- 🔧 Fixed the shadda: the vowel after it is no longer lost, and «ال» + sun letter isn't said three times.
+- 🔧 Fixed «ال» after وَ فَ بِ كَ لِ («فَالوَقْتُ» and friends).
+- 🗣️ ض ط ص now get a darker vowel instead of sounding like د ت س.
+- 🌬️ Removed the audible breath before each sentence.
+- 🔇 Fixed an export bug that made some sentences come out silent on WebGPU.
+- ⏱️ Added word timings, from the model's own durations.
+- 🪶 Added a half-size fp16 version that sounds the same.
 
 📖 [The full story](voices/nabra/docs/PORT.md)
 
-### 🗣️ nipponjo: four speakers, small download
+#### 🗣️ nipponjo
 
-- 👥 Four speakers to choose from, 73 MB in total.
-- 🎧 Sounds exactly like the original: the patched model gives the very same output as nipponjo's.
-- 🎯 The text front end was rewritten in JavaScript and gives the same result as the Python original on 40 test
-  sentences.
-- 🔇 Latin text no longer comes out as random Arabic sounds («MIT» used to be read as ط). It's just skipped.
+- ⏱️ Added word timings: a small patch makes the model also say how long each sound lasts. The audio doesn't change.
+- 🌐 Rewrote the text front end in JavaScript, with the same result as the Python original.
+- 🔇 Latin letters are skipped instead of read as random Arabic sounds («MIT» used to come out as ط).
 - ⏸️ Arabic punctuation «، ؛ ؟ :» now makes a pause.
-- ⚡ Fastest on the CPU: about 45× faster than real time.
-- ⚠️ Non-commercial use only, like the original. Plain text works, but tashkeel sounds better.
 
 📖 [The full story](voices/nipponjo/docs/PORT.md)
 
-### 🐢 Bayan: the big expressive one
+#### 🐢 Bayan
 
-- 💪 The largest model here: a full MagpieTTS voice («مراد»), checked graph by graph against NeMo.
-- 🐢 About real time on WebGPU, so it needs a good GPU. On the CPU it's around 9× slower than real time.
-- 🔁 The model sometimes stops mid-sentence (NeMo does too, about 1 in 5 takes). Nutq notices and tries again by
-  itself.
-- 🔧 Fixed a buzz from the audio codec on WebGPU by running that part on the CPU.
-- ⏱️ Word timings from the model's attention, within about 0.1–0.2 s.
-- ⚠️ Diacritized text sounds much better, because that's how it was trained.
+- 🌐 Runs in the browser: split into four parts with a memory of what it already said (KV cache), so it keeps up
+  with real time on WebGPU.
+- 🔁 Notices when a sentence stops halfway and generates it again by itself.
+- 🔧 Fixed a buzz from the audio codec on WebGPU.
+- ⏱️ Added word timings, from where the model is looking in the text.
+- 🪶 Added a half-size fp16 version.
 
 📖 [The full story](voices/bayan/docs/PORT.md)
-
-🧪 Every voice has so far been tested on Apple Silicon in Chrome. Other GPUs and browsers should work, but each
-voice's check page is the way to be sure.
 
 ## Quick start
 
