@@ -80,14 +80,14 @@ export class NutqVoice {
 
 /**
  * Loads a voice in a Web Worker.
- * options: device ("webgpu" | "wasm", default: webgpu when available), precision (default per voice and device),
+ * options: device ("webgpu" | "wasm", default: webgpu when available, wasm for nipponjo), precision (default per voice and device),
  * baseUrl (folder with the model files; default: the voice's Hugging Face repo), revision (Hugging Face branch, tag
  * or commit; default "main"), ortUrl (onnxruntime-web's ort.webgpu.min.mjs), threads, onProgress.
  */
 export async function createVoice(voice, options = {}) {
   const v = VOICES[voice];
   if (!v) throw new Error(`unknown voice "${voice}" (have: ${Object.keys(VOICES).join(", ")})`);
-  const device = options.device ?? defaultDevice();
+  const device = options.device ?? v.device ?? defaultDevice();
   const precision = options.precision ?? v.precision[device];
   const baseUrl = new URL(options.baseUrl ?? voiceBaseUrl(voice, options.revision), globalThis.location?.href).href;
   const ortUrl = new URL(options.ortUrl ?? ORT_URL, globalThis.location?.href).href;

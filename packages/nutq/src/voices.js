@@ -7,6 +7,7 @@ export const HF_BASE = "https://huggingface.co/";
  * name: shown to people. repo: Hugging Face model repo (files under onnx/). precision: default per device.
  * download: rough size per precision, for a "this downloads N MB" note. diacritics: what the voice needs
  * ("auto": it diacritizes by itself; "recommended": reads plain text but sounds best diacritized; "required").
+ * device: the default device when it differs from defaultDevice().
  */
 export const VOICES = {
   kareem: {
@@ -29,7 +30,7 @@ export const VOICES = {
     license: "Apache-2.0 (model); the G2P code is GPL-3.0-or-later",
     sampleRate: 24000,
     precision: { webgpu: "fp16", wasm: "fp16" },
-    download: { fp16: "158 MB", fp32: "312 MB" },
+    download: { fp16: "156 MB", fp32: "310 MB" },
     diacritics: "required",
     engine: () => import("../voices/nabra/web/nabra-engine.js").then((m) => m.NabraEngine),
   },
@@ -41,6 +42,7 @@ export const VOICES = {
     license: "CC-BY-NC-4.0 (model and text front end)",
     sampleRate: 22050,
     precision: { webgpu: "fp32", wasm: "fp32" },
+    device: "wasm",  // faster on the CPU than on WebGPU (Chrome, M4 Pro: RTF 0.02 vs 0.07)
     download: { fp32: "73 MB" },
     diacritics: "recommended",
     speakers: [0, 1, 2, 3],
@@ -54,7 +56,7 @@ export const VOICES = {
     license: "NVIDIA Open Model License",
     sampleRate: 22050,
     precision: { webgpu: "fp16", wasm: "fp32" },
-    download: { fp16: "615 MB", fp32: "1.2 GB" },
+    download: { fp16: "645 MB", fp32: "1.3 GB" },
     diacritics: "recommended",
     engine: () => import("../voices/bayan/web/bayan-engine.js").then((m) => m.BayanEngine),
   },

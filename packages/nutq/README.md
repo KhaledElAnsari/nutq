@@ -40,12 +40,12 @@ src.start();
 
 ## Voices
 
-| Voice | Model | Download (default) | Speed on WebGPU, M4 Pro | Text |
+| Voice | Model | Download (default) | Speed (Chrome, M4 Pro) | Text |
 |---|---|---|---|---|
-| `kareem` | Piper `ar_JO-kareem-medium` (VITS) | 37 MB | RTF 0.01 | diacritized automatically |
-| `nabra` | Nabra-82M (Kokoro, MSA) | 158 MB | RTF 0.07 | needs diacritized text |
-| `nipponjo` | Mixer-TTS-128 + Vocos, 4 speakers | 73 MB | not measured (WASM: RTF 0.06) | best diacritized; **non-commercial only** |
-| `bayan` | Bayan v1.0 (MagpieTTS) | 615 MB | RTF 0.95 | best diacritized; slow without WebGPU |
+| `kareem` | Piper `ar_JO-kareem-medium` (VITS) | 37 MB | WebGPU RTF 0.01 | diacritized automatically |
+| `nabra` | Nabra-82M (Kokoro, MSA) | 156 MB | WebGPU RTF 0.07 | needs diacritized text |
+| `nipponjo` | Mixer-TTS-128 + Vocos, 4 speakers | 73 MB | WASM RTF 0.02 (default: faster than WebGPU) | best diacritized; **non-commercial only** |
+| `bayan` | Bayan v1.0 (MagpieTTS) | 645 MB | WebGPU RTF 0.95 | best diacritized; slow without WebGPU |
 
 RTF = generation time ÷ audio length; below 1 is faster than real time. `VOICES` (exported) lists each voice's
 repo, licence, sample rate and default precision.
@@ -56,7 +56,7 @@ repo, licence, sample rate and default precision.
 
 | Option | Default | |
 |---|---|---|
-| `device` | `"webgpu"` when the browser has it, else `"wasm"` | |
+| `device` | `"webgpu"` when the browser has it, else `"wasm"`; `"wasm"` for nipponjo | |
 | `precision` | per voice (`"fp16"` for most) | `"fp32"` is exact but twice the download |
 | `revision` | `"main"` | Hugging Face branch, tag or commit to load the model from |
 | `baseUrl` | the voice's Hugging Face repo, `onnx/` folder | serve the model files yourself |
