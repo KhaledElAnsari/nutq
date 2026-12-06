@@ -189,9 +189,9 @@ def svg_horizontal(bg=NAVY, dark=True):
     _, ww = arabic_fit(WORDMARK, 150, cx=0)
     tw = latin_width(rp4, TAGLINE, 20, 20 * 0.16)
     x0 = (W - (markw + gap + max(ww, tw))) / 2
-    tx = x0 + markw + gap
-    d, _ = arabic_fit(WORDMARK, 150, x_left=tx, cy=180)
-    dt, _ = latin_path(rp4, TAGLINE, 20, tx + 2, 282, 20 * 0.16)
+    bx = x0 + markw + gap + max(ww, tw) / 2  # centre line of the text block
+    d, _ = arabic_fit(WORDMARK, 150, cx=bx, cy=180)
+    dt, _ = latin_path(rp4, TAGLINE, 20, bx - tw / 2, 282, 20 * 0.16)
     word = WHITE if dark else NAVY
     tag = TAG_ON_DARK if dark else TAG_ON_LIGHT
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
