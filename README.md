@@ -63,7 +63,7 @@ Each voice's `docs/PORT.md` shows the checks that the altered model still sounds
 - 🔤 Brought back ع and ح, which the public demo dropped.
 - 🔧 Fixed the shadda: the vowel after it is no longer lost, and «ال» + sun letter isn't said three times.
 - 🔧 Fixed «ال» after وَ فَ بِ كَ لِ («فَالوَقْتُ» and friends).
-- 🗣️ ض ط ص now get a darker vowel instead of sounding like د ت س.
+- 🗣️ The letters ض ط ص now get a darker vowel instead of sounding like د ت س.
 - 🌬️ Removed the audible breath before each sentence.
 - 🔇 Fixed an export bug that made some sentences come out silent on WebGPU.
 - ⏱️ Added word timings, from the model's own durations.
