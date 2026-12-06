@@ -60,11 +60,11 @@ Model files are not in git; they live on Hugging Face. To work on a voice locall
 Hugging Face repo's `onnx/` folder, then:
 
 ```bash
-make demo        # the demo with your local model files: http://localhost:8080/?models=local
-make             # every task (tests, Space version, Hugging Face staging, ...)
+make start       # the demo with your local model files: http://localhost:8080/?models=local
+make clean       # remove the build output
 ```
 
-Each voice also has its own test page: `make ort`, then `python3 voices/kareem/web/serve.py 8002`.
+Each voice also has its own test page: `tools/fetch-ort.sh`, then `python3 voices/kareem/web/serve.py 8002`.
 
 ## Altered models
 
