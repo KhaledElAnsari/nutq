@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source srcset="assets/nutq-brand/logo/svg/nutqtts-horizontal.svg" media="(prefers-color-scheme: dark)">
-    <img src="assets/nutq-brand/logo/svg/nutqtts-horizontal-light.svg" width="420" alt="نطق — Arabic Text to Speech">
+    <img src="assets/nutq-brand/logo/svg/nutqtts-horizontal-light.svg" width="640" alt="نطق — Arabic Text to Speech">
   </picture>
 </p>
 
