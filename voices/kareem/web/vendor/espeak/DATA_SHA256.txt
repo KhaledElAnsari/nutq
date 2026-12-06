@@ -1,0 +1,8 @@
+cfee959088c75a2f9a8b78535f34eeea3ed7cac24615a57581ae3a9060de68c2  phontab
+e4e698524686da9e207c79c1e6c896a024b0b4412741cdd28f059ebae0a78112  phondata
+093104ededac06529465db6c51769d0bf8311f9eaec7a0b881599734e40a230e  phonindex
+c4ff28c76c30cf7d9f07643e08ec39e68769ef648098269b5c0ab7731218e219  intonations
+72316426e797777fe4df9420935a3b6a79b37d7e3f3948537ba71cd7b21b2541  ar_dict
+e287f8e93e02fa0d4cd246d954309d932c2b71c803dc52176368534bf884173e  en_dict
+43f418f8140e5a7bd7096963da20ccba9247f6be1fcdb08cb53dd7967dd72eee  lang/sem/ar
+built from espeak-ng 724808c (piper-tts 1.8.0 pin) + data in /opt/homebrew/Caskroom/miniforge/base/envs/kareem/lib/python3.11/site-packages/piper/espeak-ng-data
