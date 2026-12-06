@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-4.0  (port of nipponjo/tts_arabic; see NOTICE.md at the repository root)
 /** Token inventory of nipponjo's Arabic TTS models; a token's id is its position in SYMBOLS. */
 export const PADDING_TOKEN = '_pad_';
 export const EOS_TOKEN = '_eos_';

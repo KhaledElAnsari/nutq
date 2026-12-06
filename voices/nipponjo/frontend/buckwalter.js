@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-4.0  (port of nipponjo/tts_arabic; see NOTICE.md at the repository root)
 /** Arabic script ↔ Buckwalter transliteration, as used by the phonetiser (characters not in the table pass through). */
 const ARABIC_TO_BUCKWALTER = {
     'ب': 'b', 'ذ': '*', 'ط': 'T', 'م': 'm',

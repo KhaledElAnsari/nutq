@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later  (a port of GPL-3.0 code; see NOTICE.md at the repository root)
 // Nabra G2P for the browser: Arabic text -> Kokoro phonemes (+ which word each phoneme belongs to).
 //
 // A line-by-line port of the reference pipeline used to train and demo Nabra:

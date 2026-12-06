@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later  (a port of GPL-3.0 code; see NOTICE.md at the repository root)
 // Kareem G2P for the browser: Arabic text -> Piper phonemes -> phoneme ids (+ which word each id belongs to).
 //
 // A line-by-line port of what piper-tts 1.8.0 does for this voice (PiperVoice.phonemize + phonemes_to_ids):

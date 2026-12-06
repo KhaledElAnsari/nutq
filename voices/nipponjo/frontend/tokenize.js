@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-4.0  (port of nipponjo/tts_arabic; see NOTICE.md at the repository root)
 import { arabicToBuckwalter } from './buckwalter.js';
 import { processUtterance } from './phonetise.js';
 import { DOUBLING_TOKEN, EOS_TOKEN, SEPARATOR_TOKEN, symbolId } from './symbols.js';

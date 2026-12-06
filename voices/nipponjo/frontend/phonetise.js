@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-4.0  (port of nipponjo/tts_arabic; see NOTICE.md at the repository root)
 /**
  * Rule-based MSA phonetiser: Buckwalter text → phoneme string.
  * Port of nipponjo/tts_arabic `text/phonetise_buckwalter.py` (itself adapted from Nawar Halabi's Arabic-Phonetiser).

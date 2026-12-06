@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-4.0  (port of nipponjo/tts_arabic; see NOTICE.md at the repository root)
 /** Arabic punctuation the tokenizer doesn't know, mapped to the four marks it does (. , ? !). */
 const PUNCTUATION_FOR_TOKENIZER = {
     '،': ',',
