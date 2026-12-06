@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Builds the two static sites from demo/ and packages/nutq:
+#   dist/site/    nutq.khaledelansari.com (all voices)
+#   dist/space/   the Hugging Face Space nutq-tts/demo (one voice, "See more here" button)
+# Both load the model files from the nutq-tts Hugging Face repos at run time.
+#   tools/build-site.sh            then: python3 tools/serve.py dist/site
+#   tools/build-site.sh --local-models   also links dist/site/models/<voice> to the local model folders, for testing
+#                                        before the Hugging Face repos exist (open the page with ?models=local)
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+node packages/nutq/scripts/build.mjs
+rm -rf dist/site dist/space
+for out in dist/site dist/space; do
+  mkdir -p "$out/nutq"
+  cp -R demo/assets "$out/assets"
+  cp -R packages/nutq/src packages/nutq/voices "$out/nutq/"
+done
+cp demo/index.html demo/_headers dist/site/
+cp demo/space/index.html demo/space/README.md dist/space/
+tools/fetch-ort.sh dist/site dist/space
+if [ "${1:-}" = "--local-models" ]; then
+  mkdir -p dist/site/models
+  for v in bayan nabra kareem; do [ -e "voices/$v/web/model" ] && ln -s "$ROOT/voices/$v/web/model" "dist/site/models/$v"; done
+  [ -e voices/nipponjo/model ] && ln -s "$ROOT/voices/nipponjo/model" dist/site/models/nipponjo
+  ls dist/site/models
+fi
+du -sh dist/site dist/space
