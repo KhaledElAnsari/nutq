@@ -1,0 +1,46 @@
+{
+  "name": "nutq",
+  "version": "0.1.0",
+  "description": "Arabic text-to-speech in the browser, on the user's device, with word timings.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./worker": "./src/worker.js",
+    "./voices/*": "./voices/*"
+  },
+  "files": [
+    "src",
+    "voices",
+    "LICENSE",
+    "LICENSES",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/engines.test.js"
+  },
+  "keywords": [
+    "arabic",
+    "tts",
+    "text-to-speech",
+    "speech",
+    "onnx",
+    "onnxruntime-web",
+    "webgpu",
+    "browser",
+    "word-timings"
+  ],
+  "homepage": "https://nutq.khaledelansari.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KhaledElAnsari/nutq.git",
+    "directory": "packages/nutq"
+  },
+  "bugs": "https://github.com/KhaledElAnsari/nutq/issues",
+  "author": "Khaled El Ansari",
+  "license": "Apache-2.0 AND GPL-3.0-or-later AND CC-BY-NC-4.0",
+  "sideEffects": false
+}
