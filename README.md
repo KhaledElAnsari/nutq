@@ -1,0 +1,67 @@
+<p align="center"><img src="demo/assets/mark.svg" width="96" alt="Nutq"></p>
+
+# Nutq · نُطق
+
+**▶ Try it live at [nutq.khaledelansari.com](https://nutq.khaledelansari.com/?utm_source=github)**
+
+Nutq runs Arabic text-to-speech in the browser, on the user's device, with word timings. There is no server: the
+model downloads once from Hugging Face, the browser caches it, and onnxruntime-web runs it on WebGPU or WebAssembly.
+
+Each voice is a port of an open Arabic TTS model. Every port is checked against the original Python pipeline: same
+phonemes, same durations, and where the model allows it, the same audio.
+
+## Voices
+
+| Voice | Original model | Hugging Face | Download | Licence |
+|---|---|---|---|---|
+| Kareem | Piper `ar_JO-kareem-medium` (VITS) | [nutq-tts/piper-ar_JO-kareem-medium-ONNX](https://huggingface.co/nutq-tts/piper-ar_JO-kareem-medium-ONNX) | 37 MB | MIT |
+| Nabra | [Nabra-82M](https://huggingface.co/oddadmix/Nabra-82M-v0.1) (Kokoro, MSA) | [nutq-tts/Nabra-82M-ONNX](https://huggingface.co/nutq-tts/Nabra-82M-ONNX) | 156 MB | Apache-2.0 |
+| nipponjo | [tts_arabic](https://github.com/nipponjo/tts_arabic) (Mixer-TTS + Vocos) | [nutq-tts/tts-arabic-nipponjo-ONNX](https://huggingface.co/nutq-tts/tts-arabic-nipponjo-ONNX) | 73 MB | CC BY-NC 4.0 |
+| Bayan | [Bayan v1.0](https://huggingface.co/anwar-dev/Bayan-Arabic-TTS-v1.0) (MagpieTTS) | [nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX](https://huggingface.co/nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX) | 645 MB | NVIDIA Open Model License |
+
+## Quick start
+
+```bash
+npm install nutq
+```
+
+```js
+import { createVoice } from "nutq";
+
+const voice = await createVoice("kareem");
+const { audio, sampleRate, words } = await voice.synthesize("السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟");
+// audio: Float32Array · words: [{ text, start, end }] in seconds
+```
+
+More in the [package README](packages/nutq/README.md).
+
+## What is here
+
+```
+packages/nutq/       the npm package: voice registry, Web Worker, createVoice() / loadEngine()
+voices/<voice>/      one folder per voice
+  export/            Python scripts: original weights -> ONNX, and the checks against the original
+  web/               the browser engine (and G2P), a test page, dev pages that compare backends
+  docs/PORT.md       what was changed, fixed and added against the original, and how it was checked
+  hf/README.md       the Hugging Face model card
+  listen/            recordings for checking by ear (Nabra, Kareem)
+demo/                nutq.khaledelansari.com and the Hugging Face Space nutq-tts/demo
+tools/               fetch onnxruntime-web, build the sites, stage the Hugging Face repos, local server
+```
+
+Model files are not in git; they live on Hugging Face. To work on a voice locally, put its model files in
+`voices/<voice>/web/model/` (Nipponjo: `voices/nipponjo/model/`), by running its export or by downloading them from its
+Hugging Face repo's `onnx/` folder, then:
+
+```bash
+tools/fetch-ort.sh                       # onnxruntime-web into each web/vendor/ort/
+python3 voices/kareem/web/serve.py 8002  # the voice's test page, http://localhost:8002/
+```
+
+## Licence
+
+Nutq's code is Apache-2.0 ([LICENSE](LICENSE)). The espeak-ng WebAssembly modules and the G2P code of Kareem and
+Nabra are GPL-3.0-or-later; the nipponjo text front end is CC BY-NC 4.0. Each model keeps its upstream licence.
+Details: [NOTICE.md](NOTICE.md).
+
+Nutq is a personal project by [Khaled El Ansari](https://khaledelansari.com).
