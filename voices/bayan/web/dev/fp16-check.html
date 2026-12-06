@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Bayan — fp16 check on this GPU</title>
+<style>body{font:14px/1.6 system-ui;max-width:860px;margin:30px auto;padding:0 16px}pre{background:#f4f1ea;padding:12px;border-radius:8px;white-space:pre-wrap}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid #ccc;cursor:pointer}</style></head>
+<body>
+<h2>fp16 check on this GPU</h2>
+<p>Feeds each part the same inputs in fp32 and in fp16 (on WebGPU) and compares the outputs, then generates the
+test sentence with the combination and plays it. Takes 1–2 minutes. The result is saved for the main page's
+<b>auto</b> precision. <code>?v=&lt;variant&gt;</code> picks the reduced-precision variant to test (default: fp16),
+<code>?device=wasm</code> runs it on the CPU instead.</p>
+<button id="go">Run check</button>
+<pre id="o"></pre>
+<script type="module">
+import * as ort from "../vendor/ort/ort.webgpu.min.mjs";
+import { BayanEngine, mulberry32 } from "../bayan-engine.js";
+ort.env.wasm.wasmPaths = new URL("../vendor/ort/", import.meta.url).href;
+const out = document.getElementById("o");
+const log = (s) => { out.textContent += s + "\n"; console.log(s); };
+const q = new URLSearchParams(location.search);
+const VARIANT = q.get("v") || "fp16", DEVICE = q.get("device") || "webgpu";
+const base = new URL("../model/", location.href).href;
+const GRAPHS = ["text_encoder", "decoder_step", "lt_sample", "codec_decoder"];
+// A healthy fp16 graph is within ~1% here; the broken ones were at >100% (NaN/inf/garbage).
+// lt_sample: share of the 20 runs whose FIRST code differs (later codes cascade from it; ~45% of those differ
+// even when healthy). codec: healthy fp16 is ~0.05 on WebGPU (Metal), the broken conversion was 0.4-1.3.
+const LIMIT = { text_encoder: 0.03, decoder_step: 0.05, lt_sample: 0.15, codec_decoder: 0.10 };
+
+const data = async (t) => (t.location === "gpu-buffer" ? await t.getData() : t.data);
+async function relErr(a, b) {
+  const x = await data(a), y = await data(b);
+  let mx = 0, er = 0, bad = false;
+  for (let i = 0; i < x.length; i++) {
+    if (!Number.isFinite(y[i])) bad = true;
+    mx = Math.max(mx, Math.abs(x[i])); er = Math.max(er, Math.abs(x[i] - y[i]));
+  }
+  return bad ? Infinity : er / (mx || 1);
+}
+const T = (type, d, dims) => new ort.Tensor(type, d, dims);
+
+// The exact feeds of generateCodes' first (prefill) decoder step.
+function prefillFeeds(e, ids, enc) {
+  const c = e.cfg, D = c.d_model, Tc = c.ctx_len, n = c.n_layers, H = c.n_heads, Dh = c.d_head;
+  const x = new Float32Array(2 * (Tc + 1) * D);
+  x.set(e.ctx, 0); x.set(e.bos, Tc * D); x.set(e.bos, (Tc + 1) * D + Tc * D);
+  const len = Tc + 2, m = new Float32Array(2 * len).fill(1);
+  m[0] = 0; m[len] = 0;
+  for (let i = 1 + c.ctx_valid_len; i < 1 + Tc; i++) m[i] = 0;
+  const f = {
+    x: T("float32", x, [2, Tc + 1, D]), position_ids: T("int64", BigInt64Array.from({ length: Tc + 1 }, (_, i) => BigInt(i)), [Tc + 1]),
+    attn_mask: T("float32", m, [2, len]), prior: T("float32", new Float32Array(ids.length).fill(1), [ids.length]),
+    cfg_scale: T("float32", Float32Array.of(c.inference.cfg_scale), [1]), forbid_mask: T("float32", e.forbid, [e.forbid.length]),
+  };
+  for (let l = 0; l < n; l++) {
+    f[`past_k_${l}`] = T("float32", new Float32Array(2 * H * Dh), [2, H, 1, Dh]);
+    f[`past_v_${l}`] = T("float32", new Float32Array(2 * H * Dh), [2, H, 1, Dh]);
+    f[`cross_k_${l}`] = enc[`cross_k_${l}`]; f[`cross_v_${l}`] = enc[`cross_v_${l}`];
+  }
+  return f;
+}
+function mixed(e32, swap) {
+  const e = Object.assign(Object.create(Object.getPrototypeOf(e32)), e32);
+  e.sessions = { ...e32.sessions, ...swap };
+  return e;
+}
+
+document.getElementById("go").onclick = async () => {
+  out.textContent = "";
+  try {
+    log(`loading fp32 on ${DEVICE}… (testing variant "${VARIANT}")`);
+    const e32 = new BayanEngine(ort);
+    await e32.load({ baseUrl: base, device: DEVICE, precision: "fp32" });
+    const files = e32.cfg.variants[VARIANT];
+    if (!files) throw new Error(`variant "${VARIANT}" is not in bayan_config.json`);
+    const s16 = (g) => e32.createSession(g, files[g]);
+    const text = e32.cfg.golden_run.text, ids = e32.tokenizer.encode(text);
+    const idsT = T("int64", BigInt64Array.from(ids, BigInt), [1, ids.length]);
+    const map = {}, err = {};
+
+    // text encoder: cross K/V of every layer
+    const enc32 = await e32.sessions.text_encoder.run({ text_ids: idsT });
+    let s = await s16("text_encoder"), enc16 = await s.run({ text_ids: idsT });
+    err.text_encoder = 0;
+    for (const k in enc32) err.text_encoder = Math.max(err.text_encoder, await relErr(enc32[k], enc16[k]));
+    await s.release();
+
+    // decoder: prefill step with identical inputs (fp32 cross K/V)
+    const feeds = prefillFeeds(e32, ids, enc32);
+    const d32 = await e32.sessions.decoder_step.run(feeds);
+    s = await s16("decoder_step");
+    const d16 = await s.run(feeds);
+    const eSame = [...d32.eos_codes.data].filter((v, i) => v === d16.eos_codes.data[i]).length;
+    err.decoder_step = Math.max(await relErr(d32.dec_last, d16.dec_last), await relErr(d32.present_k_11, d16.present_k_11));
+    const alignErr = await relErr(d32.align, d16.align);
+    await s.release();
+
+    // local transformer: same hidden state + 20 sets of uniforms -> fraction of identical codes
+    const last = T("float32", await data(d32.dec_last), d32.dec_last.dims);
+    const lf = { dec_last: last, temperature: T("float32", Float32Array.of(e32.cfg.inference.temperature), [1]),
+      topk: T("int64", BigInt64Array.of(BigInt(e32.cfg.inference.topk)), [1]), cfg_scale: feeds.cfg_scale, forbid_mask: feeds.forbid_mask };
+    s = await s16("lt_sample");
+    const rng = mulberry32(99);
+    let same = 0, tot = 0, embErr = 0, first = 0;
+    for (let r = 0; r < 20; r++) {
+      const K = e32.cfg.num_codebooks * e32.cfg.frame_stacking, u = new Float32Array(K);
+      for (let k = 0; k < K; k++) u[k] = rng();
+      const f = { ...lf, uniforms: T("float32", u, [K]) };
+      const a = await e32.sessions.lt_sample.run(f), b = await s.run(f);
+      for (let k = 0; k < K; k++) { tot++; same += a.codes.data[k] === b.codes.data[k]; }
+      first += a.codes.data[0] === b.codes.data[0];
+      if (r === 0) embErr = await relErr(a.frame_emb, b.frame_emb);
+    }
+    await s.release();
+    const agree = same / tot;
+    err.lt_sample = 1 - first / 20;
+
+    // codec: same codes (an fp32 run of the test sentence) -> waveform
+    const ref = await e32.generateCodes(ids, { rng: mulberry32(e32.cfg.golden_run.seed) });
+    const a32 = await e32.decodeCodes(ref.codes, ref.nFrames);
+    s = await s16("codec_decoder");
+    const a16 = await mixed(e32, { codec_decoder: s }).decodeCodes(ref.codes, ref.nFrames);
+    await s.release();
+    err.codec_decoder = await relErr({ data: a32 }, { data: a16 });
+
+    for (const g of GRAPHS) map[g] = err[g] < LIMIT[g] ? VARIANT : "fp32";
+    log(`text_encoder   cross K/V rel. error ${err.text_encoder.toFixed(4)} -> ${map.text_encoder}`);
+    log(`decoder_step   hidden/KV rel. error ${err.decoder_step.toFixed(4)}, align ${alignErr.toFixed(4)}, EOS argmax ${eSame}/${d32.eos_codes.data.length} same -> ${map.decoder_step}`);
+    log(`lt_sample      ${(agree * 100).toFixed(0)}% of sampled codes identical (CPU fp16: ~84%), first code ${first}/20, frame_emb rel. error ${embErr.toFixed(4)} -> ${map.lt_sample}`);
+    log(`codec_decoder  waveform rel. error ${err.codec_decoder.toFixed(4)} -> ${map.codec_decoder}`);
+    for (const k in enc32) enc32[k].dispose?.();
+
+    // end to end with the chosen map (fp16 drifts from fp32 by design: judge by end of speech, length, and ear)
+    for (const g of GRAPHS) if (map[g] !== "fp32") { await e32.sessions[g].release(); e32.sessions[g] = await s16(g); }
+    log(`fp32 reference (seed ${e32.cfg.golden_run.seed}): ${(ref.nFrames * e32.cfg.samples_per_frame / e32.cfg.sample_rate).toFixed(2)} s`);
+    const runs = [];
+    for (const seed of [e32.cfg.golden_run.seed, 7, 42]) {
+      const r = await e32.synthesize(text, { seed });
+      const rms = Math.sqrt(r.audio.reduce((a, v) => a + v * v, 0) / Math.max(1, r.audio.length));
+      runs.push(r);
+      log(`combined, seed ${seed}: ${(r.audio.length / e32.cfg.sample_rate).toFixed(2)} s, end ${r.eosFrame !== null ? "found" : "NOT found"}, level ${rms.toFixed(3)}, finite ${r.audio.every(Number.isFinite)}`);
+    }
+    window.__audio = runs.map((r) => r.audio);
+    localStorage.setItem("bayan-graph-map", JSON.stringify(map));
+    log(`\nSAVED for precision "auto": ${JSON.stringify(map)} — playing seed 7, listen for: ${text}`);
+    const ac = new AudioContext({ sampleRate: e32.cfg.sample_rate }), au = runs[1].audio;
+    const b = ac.createBuffer(1, au.length, e32.cfg.sample_rate); b.copyToChannel(au, 0);
+    const src = ac.createBufferSource(); src.buffer = b; src.connect(ac.destination); src.start();
+  } catch (e) { log("ERROR: " + (e?.stack || e?.message || e)); }
+};
+</script>
+</body></html>

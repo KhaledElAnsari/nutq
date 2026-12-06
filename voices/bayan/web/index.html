@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيان — نطق عربي داخل المتصفح</title>
+<style>
+  :root{ --bg:#f6f2ea; --card:#fffdf8; --ink:#1f1b16; --muted:#6f655a; --line:#e3dbcd;
+         --accent:#0f5f4a; --accent-ink:#fff; --warn:#a4501a; --ok:#2f7a3c; }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14120f; --card:#1d1a16; --ink:#f1ebe0; --muted:#a59a8b; --line:#332d26;
+           --accent:#3fae8c; --accent-ink:#0d1a15; --warn:#e08a4f; --ok:#7cc48a; } }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+  h1{font:700 44px/1 "Amiri","Noto Naskh Arabic",serif;margin:0}
+  h1 small{font:400 15px system-ui;color:var(--muted);margin-inline-start:10px}
+  .status{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--muted)} .dot.ready{background:var(--ok)} .dot.error{background:var(--warn)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  textarea{width:100%;min-height:200px;resize:vertical;border:0;outline:0;background:transparent;color:var(--ink);font:22px/2 "Amiri","Noto Naskh Arabic",serif}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .grow{flex:1}
+  button,select,input[type=text]{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px}
+  button{font-weight:600;cursor:pointer} button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  input[type=text]{direction:ltr;min-width:220px}
+  label{font-size:14px;color:var(--muted)}
+  details{margin-top:12px;font-size:14px;color:var(--muted)}
+  details .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:10px}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+  .meta{font-size:13px;color:var(--muted);margin-top:6px;direction:rtl}
+  #chunks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  #chunks li{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-radius:10px;border:1px solid transparent;cursor:pointer}
+  #chunks li:hover{border-color:var(--line)}
+  #chunks li.playing{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:var(--accent)}
+  #chunks .txt{flex:1;font:19px/1.9 "Amiri","Noto Naskh Arabic",serif}
+  #chunks .st{font-size:12px;color:var(--muted);min-width:70px;text-align:left;padding-top:6px;direction:ltr}
+  #chunks li.err .st{color:var(--warn)}
+  #chunks .w{border-radius:6px;transition:background .08s} #chunks .w.on{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+  pre#log{font-size:12px;color:var(--muted);direction:ltr;text-align:left;white-space:pre-wrap;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>بيان<small>Bayan Arabic TTS · داخل المتصفح</small></h1>
+    <div class="status"><span class="dot" id="dot"></span><span id="stateTxt">لم يُحمَّل النموذج</span></div>
+  </header>
+
+  <section class="card" id="loadCard">
+    <div class="row" style="margin-top:0">
+      <label>مجلد النموذج <input type="text" id="base" value="./model/"></label>
+      <label>المعالج <select id="device"><option value="webgpu">WebGPU</option><option value="wasm">CPU (WASM)</option></select></label>
+      <label>الدقة <select id="precision"><option value="auto">auto (حسب فحص GPU)</option><option value="fp16">fp16</option><option value="fp32">fp32 (الأدق)</option></select></label>
+      <span class="grow"></span>
+      <button class="primary" id="load">تحميل النموذج</button>
+      <button id="selftest" disabled>اختبار ذاتي</button>
+    </div>
+    <div class="bar"><i id="loadProg"></i></div>
+    <div class="meta" id="loadMeta">التحميل الأول ينزّل الملفات مرة واحدة ثم تُحفظ في المتصفح.</div>
+    <pre id="log"></pre>
+  </section>
+
+  <section class="card">
+    <textarea id="text">إِنَّ الْعِلْمَ نُورٌ يُضِيءُ طَرِيقَ الْإِنْسَانِيَّةِ. وَالْكِتَابُ خَيْرُ جَلِيسٍ فِي الزَّمَانِ.</textarea>
+    <div class="row">
+      <button class="primary" id="go" disabled>استمع</button>
+      <button id="stop" disabled>إيقاف</button>
+      <button id="dl" disabled>تنزيل WAV</button>
+    </div>
+    <details>
+      <summary>إعدادات التوليد</summary>
+      <div class="grid">
+        <label>الحرارة: <b id="tV">0.6</b><input type="range" id="t" min="0.1" max="1.2" step="0.05" value="0.6"></label>
+        <label>CFG: <b id="cV">2.5</b><input type="range" id="c" min="1" max="4" step="0.1" value="2.5"></label>
+        <label>Top-k: <b id="kV">80</b><input type="range" id="k" min="5" max="200" step="5" value="80"></label>
+      </div>
+    </details>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <ol id="chunks"></ol>
+</main>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const worker = new Worker(new URL("./bayan-worker.js", import.meta.url), { type: "module" });
+let SR = 22050, ac = null, chunks = [], playIdx = -1, runId = 0, srcNode = null, pending = new Map(), reqId = 0;
+
+if (!navigator.gpu) { $("device").value = "wasm"; $("device").options[0].disabled = true; }
+for (const [s, v] of [["t","tV"],["c","cV"],["k","kV"]]) $(s).oninput = () => $(v).textContent = $(s).value;
+const log = (s) => { $("log").textContent += s + "\n"; };
+const FAIL_MSG = "something went wrong, please try again";
+const call = (msg, transfer) => new Promise((res, rej) => { const id = ++reqId; pending.set(id, { res, rej }); worker.postMessage({ ...msg, id }, transfer || []); });
+
+worker.onmessage = ({ data: m }) => {
+  if (m.type === "progress") {
+    if (m.stage === "download") {
+      const frac = m.totalBytes ? m.loaded / m.totalBytes : 0;
+      $("loadProg").style.width = ((m.index + frac) / m.total * 100) + "%";
+      $("loadMeta").textContent = `تنزيل ${m.file}` + (m.totalBytes ? ` — ${(m.loaded/2**20).toFixed(0)} / ${(m.totalBytes/2**20).toFixed(0)} MB` : "");
+    } else if (m.stage === "session") $("loadMeta").textContent = `تهيئة ${m.file}…`;
+    return;
+  }
+  if (m.type === "loaded") {
+    SR = m.cfg.sample_rate;
+    $("t").value = m.cfg.inference.temperature; $("c").value = m.cfg.inference.cfg_scale; $("k").value = m.cfg.inference.topk;
+    for (const [s, v] of [["t","tV"],["c","cV"],["k","kV"]]) $(v).textContent = $(s).value;
+    $("dot").className = "dot ready"; $("stateTxt").textContent = "جاهز";
+    $("loadProg").style.width = "100%";
+    $("loadMeta").textContent = `جاهز · ${$("device").value === "webgpu" ? "WebGPU" : `WASM (${m.threads} threads)`} · ${$("precision").value} · تحميل ${((performance.now()-loadT0)/1000).toFixed(1)}ث`;
+    $("go").disabled = false; $("selftest").disabled = false; $("load").disabled = true;
+    return;
+  }
+  if (m.type === "selftest") {
+    const r = m.result;
+    for (const t of r.tokenizer) log(`tokenizer ${t.ok ? "OK  " : "FAIL"} ${t.text}`);
+    const exact = r.run.same === r.run.total && r.run.eosMatch;
+    log(`golden codes: ${r.run.same}/${r.run.total} identical` + (r.run.firstDiffFrame !== null ? `, first difference at frame ${r.run.firstDiffFrame}` : "") + `, eos ${r.run.eosMatch ? "matches" : "differs"}`);
+    if (r.listen.precision !== "fp32") log(`(${r.listen.precision}: codes are expected to drift from the fp32 reference — judge by the audio below)`);
+    const L = r.listen;
+    const ok = L.eosFound && L.finite && L.seconds > 1 && L.seconds < 15 && L.rms > 0.03;  // real speech ≈ 0.09; the WebGPU-codec buzz was 0.006
+    log(`full sentence: ${L.seconds.toFixed(2)} s (take ${L.attempts}), end of speech ${L.eosFound ? "found" : "NOT found"}, level ${L.rms.toFixed(3)}`
+        + ` -> ${ok ? "looks like speech (reference ≈ 3.6 s) — playing it now, listen" : "LOOKS BROKEN"}`);
+    log(`VERDICT: ${r.listen.precision === "fp32" ? (exact && ok ? "PASS (exact match)" : "FAIL") : (ok ? "PASS if you hear the sentence clearly" : "FAIL")}`);
+    (async () => {
+      ac ??= new AudioContext({ sampleRate: SR }); await ac.resume();
+      const b = ac.createBuffer(1, L.audio.length, SR); b.copyToChannel(L.audio, 0);
+      const n = ac.createBufferSource(); n.buffer = b; n.connect(ac.destination); n.start();
+    })();
+    $("selftest").disabled = false;
+    return;
+  }
+  if (m.type === "step") return;
+  const p = pending.get(m.id);
+  if (m.type === "error" && !p) { $("dot").className = "dot error"; $("stateTxt").textContent = "خطأ"; log("ERROR: " + m.error); $("load").disabled = false; return; }
+  if (!p) return;
+  pending.delete(m.id);
+  m.type === "error" ? p.rej(new Error(m.error)) : p.res(m);
+};
+
+let loadT0 = 0;
+$("load").onclick = () => {
+  loadT0 = performance.now();
+  $("load").disabled = true; $("log").textContent = "";
+  $("stateTxt").textContent = "جارٍ التحميل…";
+  let graphMap = null;
+  if ($("precision").value === "auto") {
+    try { graphMap = JSON.parse(localStorage.getItem("bayan-graph-map") || "null"); } catch {}
+    if (!graphMap) {
+      graphMap = { text_encoder: "fp16", decoder_step: "fp16", lt_sample: "fp16", codec_decoder: "fp16" };
+      log("auto: no GPU check saved in this browser yet -> fp16 for every part (dev/fp16-check.html tests this GPU)");
+    } else log("auto: " + JSON.stringify(graphMap));
+  }
+  worker.postMessage({ type: "load", baseUrl: $("base").value, pageUrl: location.href, device: $("device").value, precision: $("precision").value, graphMap });
+};
+$("selftest").onclick = () => { $("selftest").disabled = true; log("self-test running…"); worker.postMessage({ type: "selftest" }); };
+
+// ---------- generation ----------
+$("go").onclick = async () => {
+  const text = $("text").value.trim(); if (!text) return;
+  const my = ++runId;
+  stopPlayback();
+  ac ??= new AudioContext({ sampleRate: SR });
+  await ac.resume();
+  $("go").disabled = true; $("stop").disabled = false; $("dl").disabled = true;
+  const { chunks: parts } = await call({ type: "split", text });
+  chunks = parts.map((t) => ({ text: t })); render();
+  let gen = 0, aud = 0, failed = false;
+  for (let i = 0; i < chunks.length; i++) {
+    if (my !== runId) return;
+    setSt(i, "يُولَّد…");
+    try {
+      const t0 = performance.now();
+      const r = await call({ type: "synth", text: chunks[i].text,
+        params: { temperature: +$("t").value, cfgScale: +$("c").value, topk: +$("k").value } });
+      if (my !== runId) return;
+      const g = (performance.now() - t0) / 1000, a = r.audio.length / SR;
+      gen += g; aud += a;
+      chunks[i].audio = r.audio; chunks[i].words = r.words;
+      setSt(i, a.toFixed(1) + "s" + (r.eosFrame === null ? " ⚠" : ""));
+      const tm = r.timings, ms = (v) => (v / Math.max(1, r.steps)).toFixed(0);
+      $("meta").textContent = `${i+1}/${chunks.length} · الصوت ${aud.toFixed(1)}ث · التوليد ${gen.toFixed(1)}ث · RTF ${(gen/aud).toFixed(2)}`
+        + ` · لكل خطوة: decoder ${ms(tm.decoder)}ms + LT ${ms(tm.lt)}ms · codec ${tm.codec.toFixed(0)}ms`
+        + (r.attempts > 1 ? ` · إعادة ${r.attempts - 1}` : "");
+      if (playIdx === -1 || chunks[playIdx]?.waiting) play(playIdx === -1 ? i : playIdx);
+    } catch (e) {
+      if (my !== runId) return;  // stopped by the listener
+      console.error("synthesis failed:", e.message);  // technical detail stays in the console
+      setSt(i, "خطأ"); $("chunks").children[i].classList.add("err"); $("chunks").children[i].title = e.message;
+      $("meta").textContent = FAIL_MSG; failed = true;
+    }
+    $("prog").style.width = ((i + 1) / chunks.length * 100) + "%";
+  }
+  if (my === runId) {
+    if (failed) $("meta").textContent = FAIL_MSG;
+    $("go").disabled = false; $("dl").disabled = !chunks.some((c) => c.audio);
+  }
+};
+$("stop").onclick = () => { runId++; worker.postMessage({ type: "cancel" }); stopPlayback(); $("go").disabled = false; $("stop").disabled = true; };
+
+function play(i) {
+  if (i >= chunks.length) { playIdx = -1; mark(-1); return; }
+  const c = chunks[i];
+  playIdx = i; mark(i);
+  if (!c.audio) { c.waiting = true; return; }
+  c.waiting = false;
+  const buf = ac.createBuffer(1, c.audio.length, SR); buf.copyToChannel(c.audio, 0);
+  srcNode = ac.createBufferSource(); srcNode.buffer = buf; srcNode.connect(ac.destination);
+  srcNode.onended = () => { highlight(i, -1); if (srcNode?.buffer === buf) play(i + 1); };
+  const t0 = ac.currentTime + 0.02, node = srcNode;
+  srcNode.start(t0);
+  // Word highlight from the engine's word timings (attention-based, ±0.1–0.2 s).
+  const tick = () => {
+    if (srcNode !== node || !c.words) return;
+    const pos = ac.currentTime - t0 - (ac.outputLatency || 0);
+    highlight(i, c.words.findIndex((w) => w.end > w.start && pos >= w.start && pos < w.end));
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function highlight(i, k) {
+  const spans = $("chunks").children[i]?.querySelectorAll(".w") || [];
+  spans.forEach((s, j) => s.classList.toggle("on", j === k));
+}
+function stopPlayback() { document.querySelectorAll("#chunks .w.on").forEach((s) => s.classList.remove("on")); if (srcNode) { srcNode.onended = null; try { srcNode.stop(); } catch {} } srcNode = null; playIdx = -1; mark(-1); }
+function render() {
+  $("chunks").innerHTML = ""; $("prog").style.width = "0";
+  chunks.forEach((c, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="txt"></span><span class="st">…</span>`;
+    const txt = li.querySelector(".txt");
+    c.text.trim().split(/\s+/).forEach((w, k) => {
+      if (k) txt.append(" ");
+      txt.append(Object.assign(document.createElement("span"), { className: "w", textContent: w }));
+    });
+    li.onclick = () => { stopPlayback(); play(i); };
+    $("chunks").appendChild(li);
+  });
+}
+const setSt = (i, s) => { $("chunks").children[i].querySelector(".st").textContent = s; };
+const mark = (i) => [...$("chunks").children].forEach((li, j) => li.classList.toggle("playing", j === i));
+
+$("dl").onclick = () => {
+  const gap = new Float32Array(Math.round(SR * 0.25)), parts = [];
+  for (const c of chunks) if (c.audio) parts.push(c.audio, gap);
+  const n = parts.reduce((s, a) => s + a.length, 0), pcm = new Int16Array(n);
+  let o = 0; for (const a of parts) for (let j = 0; j < a.length; j++) pcm[o++] = Math.max(-1, Math.min(1, a[j])) * 32767;
+  const b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (p, s) => [...s].forEach((ch, i) => v.setUint8(p + i, ch.charCodeAt(0)));
+  w(0,"RIFF"); v.setUint32(4,36+n*2,true); w(8,"WAVE"); w(12,"fmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,SR,true); v.setUint32(28,SR*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,n*2,true);
+  new Int16Array(b, 44).set(pcm);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([b], { type: "audio/wav" })); a.download = "bayan.wav"; a.click();
+};
+</script>
+</body>
+</html>

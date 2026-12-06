@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset="utf-8"><title>gpu check</title><pre id="o"></pre>
+<script type="module">
+import * as ort from "../vendor/ort/ort.webgpu.min.mjs";
+import { BayanEngine, mulberry32 } from "../bayan-engine.js";
+ort.env.wasm.wasmPaths = new URL("../vendor/ort/", import.meta.url).href;
+const q = new URLSearchParams(location.search), prec = q.get("p") || "q4", steps = +(q.get("s") || 3);
+const log = (s) => { document.getElementById("o").textContent += s + "\n"; console.log(s); };
+const res = {};
+for (const device of ["webgpu", "wasm"]) {
+  const e = new BayanEngine(ort);
+  let t = performance.now();
+  await e.load({ baseUrl: new URL("../model/", location.href).href, device, precision: prec });
+  log(`${device}: loaded in ${(performance.now() - t).toFixed(0)} ms`);
+  const ids = e.tokenizer.encode(e.cfg.golden_run.text);
+  t = performance.now();
+  const r = await e.generateCodes(ids, { rng: mulberry32(42), maxSteps: steps * 2,
+    onStep: (i) => log(`  ${device} step ${i} at ${(performance.now() - t).toFixed(0)} ms`) });
+  log(`${device}: ${JSON.stringify(r.timings)}`);
+  res[device] = r.codes;
+  for (const s of Object.values(e.sessions)) await s.release();
+}
+let same = 0, tot = 0;
+for (let c = 0; c < res.wasm.length; c++) for (let f = 0; f < res.wasm[c].length; f++) { tot++; same += res.wasm[c][f] === res.webgpu[c][f]; }
+log(`DONE webgpu vs wasm codes identical: ${same}/${tot}`);
+</script>
