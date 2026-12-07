@@ -6,13 +6,13 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const root = new URL("..", import.meta.url);
-const readme = readFileSync(new URL("packages/nutq/README.md", root), "utf8");
+const readme = readFileSync(new URL("packages/nutuq/README.md", root), "utf8");
 const template = readFileSync(new URL("demo/docs.html", root), "utf8");
 const out = process.argv[2];
 if (!out) throw new Error("usage: node tools/build-docs.mjs <out.html>");
 
-const REPO = "https://github.com/KhaledElAnsari/nutq/blob/main/packages/nutq/";
-const SITE = "https://nutq.khaledelansari.com";
+const REPO = "https://github.com/KhaledElAnsari/nutuq/blob/main/packages/nutuq/";
+const SITE = "https://nutuq.khaledelansari.com";
 const COPY_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -110,6 +110,6 @@ function convert(md) {
 }
 
 // The README starts with the package name and a link to this site: on the site itself, the title says "Docs".
-const body = convert(readme.replace(/^# nutq\n+\*\*▶ Try it live[^\n]*\n/, "# Docs\n"));
+const body = convert(readme.replace(/^# nutuq\n+\*\*▶ Try it live[^\n]*\n/, "# Docs\n"));
 writeFileSync(out, template.replace("<!-- README -->", body));
 console.log(`docs: ${out}`);

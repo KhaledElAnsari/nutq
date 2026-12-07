@@ -1,4 +1,4 @@
-// Nutq: Arabic text-to-speech in the browser, on the user's device, with word timings.
+// Nutuq: Arabic text-to-speech in the browser, on the user's device, with word timings.
 //
 //   import { createVoice } from "nutuq";
 //   const voice = await createVoice("kareem");                  // downloads the model once, then it is cached
@@ -23,7 +23,7 @@ function createWorker() {
   return new Worker(URL.createObjectURL(shim), { type: "module" });
 }
 
-export class NutqVoice {
+export class NutuqVoice {
   constructor(worker, voice, info) {
     this.worker = worker;
     this.voice = voice;
@@ -60,9 +60,9 @@ export class NutqVoice {
    * its word times include it, so pieces played one after another keep the gap.
    */
   async *stream(text, options = {}) {
-    const { pieces } = await this.run(() => NutqVoice.call(this.worker, { type: "split", text, options }));
+    const { pieces } = await this.run(() => NutuqVoice.call(this.worker, { type: "split", text, options }));
     for (let index = 0; index < pieces.length; index++) {
-      const r = await this.run(() => NutqVoice.call(this.worker, { type: "synth", index, options }));
+      const r = await this.run(() => NutuqVoice.call(this.worker, { type: "synth", index, options }));
       const part = { index, count: pieces.length, text: r.text, audio: r.audio, sampleRate: this.sampleRate, words: r.words };
       yield index === 0 ? part : withLeadingGap(part, options.sentenceGap, this.sampleRate);
     }
@@ -77,7 +77,7 @@ export class NutqVoice {
 
   /** The voice's golden checks against the original Python pipeline. */
   async selfTest() {
-    return (await this.run(() => NutqVoice.call(this.worker, { type: "selftest" }))).result;
+    return (await this.run(() => NutuqVoice.call(this.worker, { type: "selftest" }))).result;
   }
 
   dispose() { this.worker.terminate(); }
@@ -98,11 +98,11 @@ export async function createVoice(voice, options = {}) {
   const ortUrl = new URL(options.ortUrl ?? ORT_URL, globalThis.location?.href).href;
   const worker = createWorker();
   try {
-    const info = await NutqVoice.call(worker, {
+    const info = await NutuqVoice.call(worker, {
       type: "load", voice, device, precision, baseUrl, ortUrl, threads: options.threads,
-      cacheName: `nutq-${voice}-${options.revision ?? "main"}`,
+      cacheName: `nutuq-${voice}-${options.revision ?? "main"}`,
     }, [], options.onProgress);
-    return new NutqVoice(worker, voice, info);
+    return new NutuqVoice(worker, voice, info);
   } catch (e) {
     worker.terminate();
     throw e;
@@ -111,7 +111,7 @@ export async function createVoice(voice, options = {}) {
 
 /**
  * Loads a voice's engine on the current thread (no worker), with an onnxruntime-web module you pass in.
- * Returns { engine, stream(text, options), synthesize(text, options) } with the same results as NutqVoice.
+ * Returns { engine, stream(text, options), synthesize(text, options) } with the same results as NutuqVoice.
  */
 export async function loadEngine(voice, { ort, device = "wasm", precision, baseUrl, revision, fetchModel, onProgress } = {}) {
   const v = VOICES[voice];

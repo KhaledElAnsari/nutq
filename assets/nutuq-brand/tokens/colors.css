@@ -1,0 +1,15 @@
+/* نطق brand tokens */
+:root {
+  --nutuq-navy: #0B1224;
+  --nutuq-white: #FFFFFF;
+  --nutuq-sky: #38BDF8;
+  --nutuq-blue: #3B82F6;
+  --nutuq-violet: #8B5CF6;
+  --nutuq-text-muted-dark: #94A3B8;   /* secondary text on navy */
+  --nutuq-text-muted-light: #475569;  /* secondary text on white */
+  --nutuq-bubble-gradient: linear-gradient(135deg, #38BDF8 0%, #3B82F6 50%, #8B5CF6 100%);
+
+  --nutuq-font-display: "Rakkas", serif;
+  --nutuq-font-sans: "Readex Pro", system-ui, sans-serif;
+}
+/* Google Fonts: https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@400;600&display=swap */

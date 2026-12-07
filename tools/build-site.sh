@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# Builds the two static sites from demo/ and packages/nutq:
-#   dist/site/    nutq.khaledelansari.com (all voices, and docs.html from the package README)
-#   dist/space/   the Hugging Face Space nutq-tts/demo (one voice, "See more here" button)
-# Both load the model files from the nutq-tts Hugging Face repos at run time.
+# Builds the two static sites from demo/ and packages/nutuq:
+#   dist/site/    nutuq.khaledelansari.com (all voices, and docs.html from the package README)
+#   dist/space/   the Hugging Face Space nutuq-tts/demo (one voice, "See more here" button)
+# Both load the model files from the nutuq-tts Hugging Face repos at run time.
 #   tools/build-site.sh            then: python3 tools/serve.py dist/site
 #   tools/build-site.sh --local-models   also links dist/site/models/<voice> to the local model folders, for testing
 #                                        before the Hugging Face repos exist (open the page with ?models=local)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-node packages/nutq/scripts/build.mjs
+node packages/nutuq/scripts/build.mjs
 rm -rf dist/site dist/space
-BRAND=assets/nutq-brand
+BRAND=assets/nutuq-brand
 for out in dist/site dist/space; do
-  mkdir -p "$out/nutq" "$out/brand"
+  mkdir -p "$out/nutuq" "$out/brand"
   cp -R demo/assets "$out/assets"
-  cp -R packages/nutq/src packages/nutq/voices "$out/nutq/"
+  cp -R packages/nutuq/src packages/nutuq/voices "$out/nutuq/"
   # Brand kit: favicons and app icons at the root, logos under brand/ (used as they are, never redrawn)
   cp "$BRAND"/web/* demo/site.webmanifest "$out/"
   cp "$BRAND"/logo/svg/nutqtts-horizontal.svg "$BRAND"/logo/svg/nutqtts-horizontal-light.svg "$BRAND"/logo/png/nutqtts-logo-1200.png "$out/brand/"

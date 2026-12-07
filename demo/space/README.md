@@ -1,5 +1,5 @@
 ---
-title: Nutq · Arabic TTS in your browser
+title: Nutuq · Arabic TTS in your browser
 emoji: 🗣️
 colorFrom: blue
 colorTo: purple
@@ -8,7 +8,7 @@ pinned: true
 license: apache-2.0
 short_description: Arabic text-to-speech on your device, with word timings
 models:
-  - nutq-tts/piper-ar_JO-kareem-medium-ONNX
+  - nutuq-tts/piper-ar_JO-kareem-medium-ONNX
 custom_headers:
   cross-origin-embedder-policy: require-corp
   cross-origin-opener-policy: same-origin
@@ -20,12 +20,12 @@ tags:
   - webgpu
 ---
 
-# Nutq · Arabic text-to-speech in your browser
+# Nutuq · Arabic text-to-speech in your browser
 
-**[▶ See more here: nutq.khaledelansari.com](https://nutq.khaledelansari.com/?utm_source=hf_space)**
+**[▶ See more here: nutuq.khaledelansari.com](https://nutuq.khaledelansari.com/?utm_source=hf_space)**
 
-A short demo of Nutq: the Kareem voice, running in your browser with onnxruntime-web. Nothing is sent to a server.
+A short demo of Nutuq: the Kareem voice, running in your browser with onnxruntime-web. Nothing is sent to a server.
 
-All four voices, word timings, longer texts and the `nutq` npm package are on
-[nutq.khaledelansari.com](https://nutq.khaledelansari.com/?utm_source=hf_space).
-Source: [github.com/KhaledElAnsari/nutq](https://github.com/KhaledElAnsari/nutq).
+All four voices, word timings, longer texts and the `nutuq` npm package are on
+[nutuq.khaledelansari.com](https://nutuq.khaledelansari.com/?utm_source=hf_space).
+Source: [github.com/KhaledElAnsari/nutuq](https://github.com/KhaledElAnsari/nutuq).

@@ -23,7 +23,7 @@ web/        nipponjo-engine.js        text -> tokens, model + vocoder run, peak 
 ```
 
 The vocoder is used as published. The engine loads `mixer128_dur.onnx`, `vocos22.onnx` and `nipponjo_config.json`
-from one folder (on Hugging Face: `nutq-tts/tts-arabic-nipponjo-ONNX`, `onnx/`).
+from one folder (on Hugging Face: `nutuq-tts/tts-arabic-nipponjo-ONNX`, `onnx/`).
 
 ## Use it from an app
 
@@ -31,11 +31,11 @@ from one folder (on Hugging Face: `nutq-tts/tts-arabic-nipponjo-ONNX`, `onnx/`).
 import * as ort from "onnxruntime-web/webgpu";
 import { NipponjoEngine } from "./web/nipponjo-engine.js";
 const e = new NipponjoEngine(ort);
-await e.load({ baseUrl: "https://huggingface.co/nutq-tts/tts-arabic-nipponjo-ONNX/resolve/main/onnx/", device: "wasm" });
+await e.load({ baseUrl: "https://huggingface.co/nutuq-tts/tts-arabic-nipponjo-ONNX/resolve/main/onnx/", device: "wasm" });
 const { audio, words } = await e.synthesize("اَلسَّلامُ عَلَيكُم.", { speaker: 0 });  // 22,050 Hz, words: [{text, start, end}]
 ```
 
-Or through the `nutq` package, which runs it in a worker: see [../../packages/nutq](../../packages/nutq).
+Or through the `nutuq` package, which runs it in a worker: see [../../packages/nutuq](../../packages/nutuq).
 
 ## Check the port
 
@@ -77,4 +77,4 @@ or `listen/` folder.
 
 nipponjo's models and text front end (adapted from Nawar Halabi's Arabic-Phonetiser) are non-commercial
 (CC BY-NC 4.0). The JavaScript port in `frontend/` follows that licence; `web/nipponjo-engine.js` and the export
-scripts are Nutq's own code (Apache-2.0).
+scripts are Nutuq's own code (Apache-2.0).

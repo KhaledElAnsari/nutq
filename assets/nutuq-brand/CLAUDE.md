@@ -1,4 +1,4 @@
-# Brand assets for نطق (NutqTTS)
+# Brand assets for نطق (NutuqTTS)
 
 This folder holds the finished logo and brand tokens. Read `README.md` for the full guide; the essentials:
 

@@ -1,6 +1,6 @@
-# nutq
+# nutuq
 
-**▶ Try it live at [nutq.khaledelansari.com](https://nutq.khaledelansari.com)**
+**▶ Try it live at [nutuq.khaledelansari.com](https://nutuq.khaledelansari.com)**
 
 Arabic text-to-speech that runs in the browser, on the user's device, with word timings. No server: the model is
 downloaded once from Hugging Face, cached by the browser, and run with onnxruntime-web on WebGPU or WebAssembly.
@@ -84,8 +84,8 @@ onnxruntime-web module you pass in (also works in Node with onnxruntime-web's WA
 
 ## Licence
 
-Nutq's code is Apache-2.0. The espeak-ng WebAssembly modules and the G2P files of `kareem` and `nabra` are
+Nutuq's code is Apache-2.0. The espeak-ng WebAssembly modules and the G2P files of `kareem` and `nabra` are
 GPL-3.0-or-later; the `nipponjo` text front end and model are CC BY-NC 4.0 (non-commercial). Each model keeps its
 upstream licence. See [NOTICE.md](NOTICE.md).
 
-Source, export scripts and how each port was checked: [github.com/KhaledElAnsari/nutq](https://github.com/KhaledElAnsari/nutq).
+Source, export scripts and how each port was checked: [github.com/KhaledElAnsari/nutuq](https://github.com/KhaledElAnsari/nutuq).

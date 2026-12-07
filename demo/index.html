@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nutq · Arabic text-to-speech in your browser</title>
-<meta name="description" content="Nutq (نُطق) runs Arabic text-to-speech on your device, in the browser, with word timings. No server. Four open voices, one npm package.">
-<meta property="og:title" content="Nutq · Arabic text-to-speech in your browser">
+<title>Nutuq · Arabic text-to-speech in your browser</title>
+<meta name="description" content="Nutuq (نُطق) runs Arabic text-to-speech on your device, in the browser, with word timings. No server. Four open voices, one npm package.">
+<meta property="og:title" content="Nutuq · Arabic text-to-speech in your browser">
 <meta property="og:description" content="Arabic TTS that runs on your device, with word timings. No server.">
-<meta property="og:image" content="https://nutq.khaledelansari.com/brand/nutqtts-logo-1200.png">
-<meta property="og:url" content="https://nutq.khaledelansari.com/">
+<meta property="og:image" content="https://nutuq.khaledelansari.com/brand/nutqtts-logo-1200.png">
+<meta property="og:url" content="https://nutuq.khaledelansari.com/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,7 +22,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="logo" href="https://nutq.khaledelansari.com/">
+    <a class="logo" href="https://nutuq.khaledelansari.com/">
       <picture>
         <source srcset="brand/nutqtts-horizontal.svg" media="(prefers-color-scheme: dark)">
         <img src="brand/nutqtts-horizontal-light.svg" alt="نطق — Arabic Text to Speech" width="288" height="112">
@@ -32,15 +32,15 @@
       <a href="#use">Use it</a>
       <a href="#voices">Voices</a>
       <a href="docs.html">Docs</a>
-      <a href="https://github.com/KhaledElAnsari/nutq">GitHub</a>
-      <a href="https://huggingface.co/nutq-tts">Hugging Face</a>
-      <a href="https://www.npmjs.com/package/nutq">npm</a>
+      <a href="https://github.com/KhaledElAnsari/nutuq">GitHub</a>
+      <a href="https://huggingface.co/nutuq-tts">Hugging Face</a>
+      <a href="https://www.npmjs.com/package/nutuq">npm</a>
     </nav>
   </header>
 
   <div class="hero">
     <h1>Arabic speech, <em>made on your device</em>.</h1>
-    <p>Nutq runs Arabic text-to-speech models in the browser, with the timing of every word. Nothing is sent to a server:
+    <p>Nutuq runs Arabic text-to-speech models in the browser, with the timing of every word. Nothing is sent to a server:
       the voice downloads once, then works offline.</p>
   </div>
 
@@ -96,7 +96,7 @@
   </div>
 
   <section id="why">
-    <h2>Why Nutq</h2>
+    <h2>Why Nutuq</h2>
     <div class="points">
       <div><strong>On device</strong><p>The model runs in your browser with WebGPU or WebAssembly. Your text stays with you.</p></div>
       <div><strong>Word timings</strong><p>Every word comes with its start and end, from the model itself. Highlight as you read.</p></div>
@@ -136,26 +136,26 @@
       <table>
         <thead><tr><th>Model</th><th>Details</th><th>Download</th><th>Licence</th></tr></thead>
         <tbody>
-          <tr><td>Kareem</td><td><a href="https://huggingface.co/nutq-tts/piper-ar_JO-kareem-medium-ONNX">Piper ar_JO-kareem-medium</a> (VITS). Diacritizes by itself. Fastest.</td><td>37 MB</td><td>MIT</td></tr>
-          <tr><td>nipponjo</td><td><a href="https://huggingface.co/nutq-tts/tts-arabic-nipponjo-ONNX">Mixer-TTS-128 + Vocos</a>, four speakers.</td><td>39 MB</td><td>CC BY-NC 4.0 (non-commercial)</td></tr>
-          <tr><td>Nabra</td><td><a href="https://huggingface.co/nutq-tts/Nabra-82M-ONNX">Nabra-82M</a> (Kokoro, Modern Standard Arabic). Needs diacritized text.</td><td>156 MB</td><td>Apache-2.0</td></tr>
-          <tr><td>Bayan</td><td><a href="https://huggingface.co/nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX">Bayan Arabic TTS v1.0</a> (MagpieTTS), voice «مراد». Needs WebGPU.</td><td>708 MB</td><td>NVIDIA Open Model License</td></tr>
+          <tr><td>Kareem</td><td><a href="https://huggingface.co/nutuq-tts/piper-ar_JO-kareem-medium-ONNX">Piper ar_JO-kareem-medium</a> (VITS). Diacritizes by itself. Fastest.</td><td>37 MB</td><td>MIT</td></tr>
+          <tr><td>nipponjo</td><td><a href="https://huggingface.co/nutuq-tts/tts-arabic-nipponjo-ONNX">Mixer-TTS-128 + Vocos</a>, four speakers.</td><td>39 MB</td><td>CC BY-NC 4.0 (non-commercial)</td></tr>
+          <tr><td>Nabra</td><td><a href="https://huggingface.co/nutuq-tts/Nabra-82M-ONNX">Nabra-82M</a> (Kokoro, Modern Standard Arabic). Needs diacritized text.</td><td>156 MB</td><td>Apache-2.0</td></tr>
+          <tr><td>Bayan</td><td><a href="https://huggingface.co/nutuq-tts/Bayan-Arabic-TTS-v1.0-ONNX">Bayan Arabic TTS v1.0</a> (MagpieTTS), voice «مراد». Needs WebGPU.</td><td>708 MB</td><td>NVIDIA Open Model License</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Nutq is open source under the <a href="https://github.com/KhaledElAnsari/nutq/blob/main/LICENSE">Apache-2.0</a>
+    <p>Nutuq is open source under the <a href="https://github.com/KhaledElAnsari/nutuq/blob/main/LICENSE">Apache-2.0</a>
       licence. The original models have their own licences: learn more about them
-      <a href="https://github.com/KhaledElAnsari/nutq/blob/main/NOTICE.md">here</a>.</p>
+      <a href="https://github.com/KhaledElAnsari/nutuq/blob/main/NOTICE.md">here</a>.</p>
   </section>
 
   <footer>
-    Nutq is a personal project by <a href="https://khaledelansari.com">Khaled Al-Ansari</a> ·
-    <a href="https://github.com/KhaledElAnsari/nutq">GitHub</a> ·
-    <a href="https://huggingface.co/nutq-tts">Hugging Face</a> ·
-    <a href="https://www.npmjs.com/package/nutq">npm</a>
+    Nutuq is a personal project by <a href="https://khaledelansari.com">Khaled Al-Ansari</a> ·
+    <a href="https://github.com/KhaledElAnsari/nutuq">GitHub</a> ·
+    <a href="https://huggingface.co/nutuq-tts">Hugging Face</a> ·
+    <a href="https://www.npmjs.com/package/nutuq">npm</a>
   </footer>
 </div>
-<script>window.NUTQ_DEMO = { voices: ["kareem", "nipponjo", "nabra", "bayan"], maxLength: 2000 };</script>
+<script>window.NUTUQ_DEMO = { voices: ["kareem", "nipponjo", "nabra", "bayan"], maxLength: 2000 };</script>
 <script type="module" src="assets/demo.js"></script>
 <script type="module" src="assets/copy.js"></script>
 </body>

@@ -1,4 +1,4 @@
-# Model weights and exports: published on Hugging Face (nutq-tts), not in git
+# Model weights and exports: published on Hugging Face (nutuq-tts), not in git
 **/model
 **/original
 *.onnx

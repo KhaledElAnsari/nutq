@@ -1,15 +1,15 @@
 <p align="center">
   <picture>
-    <source srcset="assets/nutq-brand/logo/svg/nutqtts-horizontal.svg" media="(prefers-color-scheme: dark)">
-    <img src="assets/nutq-brand/logo/svg/nutqtts-horizontal-light.svg" width="640" alt="نطق — Arabic Text to Speech">
+    <source srcset="assets/nutuq-brand/logo/svg/nutqtts-horizontal.svg" media="(prefers-color-scheme: dark)">
+    <img src="assets/nutuq-brand/logo/svg/nutqtts-horizontal-light.svg" width="640" alt="نطق — Arabic Text to Speech">
   </picture>
 </p>
 
-# Nutq (NutqTTS)
+# Nutuq (NutuqTTS)
 
-**▶ Try it live at [nutq.khaledelansari.com](https://nutq.khaledelansari.com/?utm_source=github)**
+**▶ Try it live at [nutuq.khaledelansari.com](https://nutuq.khaledelansari.com/?utm_source=github)**
 
-Nutq runs Arabic text-to-speech in the browser, on the user's device, with word timings. There is no server: the
+Nutuq runs Arabic text-to-speech in the browser, on the user's device, with word timings. There is no server: the
 model downloads once from Hugging Face, the browser caches it, and onnxruntime-web runs it on WebGPU or WebAssembly.
 
 Each voice is a port of an open Arabic TTS model. Every port is checked against the original Python pipeline: same
@@ -17,11 +17,11 @@ phonemes, same durations, and where the model allows it, the same audio.
 
 ## Altered models
 
-Every model is altered to add what Nutq needs, mainly word timings and running well in a browser. The weights and
+Every model is altered to add what Nutuq needs, mainly word timings and running well in a browser. The weights and
 the voice stay the same.
 
 For example, `mixer128_dur.onnx` is an altered version of nipponjo's `mixer128.onnx`. In other words, "same same but
-different": same weights and same voice, patched to also output how long each sound lasts, which Nutq uses for word
+different": same weights and same voice, patched to also output how long each sound lasts, which Nutuq uses for word
 timings.
 
 | Voice | Altered how |
@@ -39,10 +39,10 @@ Each voice's `docs/PORT.md` shows the checks that the altered model still sounds
 
 | Voice | Original model | Hugging Face | Download | Licence |
 |---|---|---|---|---|
-| Kareem | Piper `ar_JO-kareem-medium` (VITS) | [nutq-tts/piper-ar_JO-kareem-medium-ONNX](https://huggingface.co/nutq-tts/piper-ar_JO-kareem-medium-ONNX) | 37 MB | MIT |
-| Nabra | [Nabra-82M](https://huggingface.co/oddadmix/Nabra-82M-v0.1) (Kokoro, MSA) | [nutq-tts/Nabra-82M-ONNX](https://huggingface.co/nutq-tts/Nabra-82M-ONNX) | 156 MB | Apache-2.0 |
-| nipponjo | [tts_arabic](https://github.com/nipponjo/tts_arabic) (Mixer-TTS + Vocos) | [nutq-tts/tts-arabic-nipponjo-ONNX](https://huggingface.co/nutq-tts/tts-arabic-nipponjo-ONNX) | 39 MB | CC BY-NC 4.0 |
-| Bayan | [Bayan v1.0](https://huggingface.co/anwar-dev/Bayan-Arabic-TTS-v1.0) (MagpieTTS) | [nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX](https://huggingface.co/nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX) | 708 MB | NVIDIA Open Model License |
+| Kareem | Piper `ar_JO-kareem-medium` (VITS) | [nutuq-tts/piper-ar_JO-kareem-medium-ONNX](https://huggingface.co/nutuq-tts/piper-ar_JO-kareem-medium-ONNX) | 37 MB | MIT |
+| Nabra | [Nabra-82M](https://huggingface.co/oddadmix/Nabra-82M-v0.1) (Kokoro, MSA) | [nutuq-tts/Nabra-82M-ONNX](https://huggingface.co/nutuq-tts/Nabra-82M-ONNX) | 156 MB | Apache-2.0 |
+| nipponjo | [tts_arabic](https://github.com/nipponjo/tts_arabic) (Mixer-TTS + Vocos) | [nutuq-tts/tts-arabic-nipponjo-ONNX](https://huggingface.co/nutuq-tts/tts-arabic-nipponjo-ONNX) | 39 MB | CC BY-NC 4.0 |
+| Bayan | [Bayan v1.0](https://huggingface.co/anwar-dev/Bayan-Arabic-TTS-v1.0) (MagpieTTS) | [nutuq-tts/Bayan-Arabic-TTS-v1.0-ONNX](https://huggingface.co/nutuq-tts/Bayan-Arabic-TTS-v1.0-ONNX) | 708 MB | NVIDIA Open Model License |
 
 ### What we changed in each voice
 
@@ -107,20 +107,20 @@ const { audio, sampleRate, words } = await voice.synthesize("السَّلَام�
 // audio: Float32Array · words: [{ text, start, end }] in seconds
 ```
 
-More in the [package README](packages/nutq/README.md).
+More in the [package README](packages/nutuq/README.md).
 
 ## What is here
 
 ```
-packages/nutq/       the npm package: voice registry, Web Worker, createVoice() / loadEngine()
+packages/nutuq/       the npm package: voice registry, Web Worker, createVoice() / loadEngine()
 voices/<voice>/      one folder per voice
   export/            Python scripts: original weights -> ONNX, and the checks against the original
   web/               the browser engine (and G2P), a test page, dev pages that compare backends
   docs/PORT.md       what was changed, fixed and added against the original, and how it was checked
   hf/README.md       the Hugging Face model card
   listen/            recordings for checking by ear (Nabra, Kareem)
-demo/                nutq.khaledelansari.com and the Hugging Face Space nutq-tts/demo
-assets/nutq-brand/   logo, icons, colours and fonts (see its README for which file to use where)
+demo/                nutuq.khaledelansari.com and the Hugging Face Space nutuq-tts/demo
+assets/nutuq-brand/   logo, icons, colours and fonts (see its README for which file to use where)
 tools/               fetch onnxruntime-web, build the sites, stage the Hugging Face repos, local server
 ```
 
@@ -137,8 +137,8 @@ Each voice also has its own test page: `tools/fetch-ort.sh`, then `python3 voice
 
 ## Licence
 
-Nutq's code is Apache-2.0 ([LICENSE](LICENSE)). The espeak-ng WebAssembly modules and the G2P code of Kareem and
+Nutuq's code is Apache-2.0 ([LICENSE](LICENSE)). The espeak-ng WebAssembly modules and the G2P code of Kareem and
 Nabra are GPL-3.0-or-later; the nipponjo text front end is CC BY-NC 4.0. Each model keeps its upstream licence.
 Details: [NOTICE.md](NOTICE.md).
 
-Nutq is a personal project by [Khaled Al-Ansari](https://khaledelansari.com).
+Nutuq is a personal project by [Khaled Al-Ansari](https://khaledelansari.com).

@@ -14,16 +14,16 @@ tags:
   - onnxruntime-web
   - webgpu
   - browser
-  - nutq
+  - nutuq
 ---
 
 # Nabra-82M, for the browser (ONNX)
 
-**▶ Try it live at [nutq.khaledelansari.com](https://nutq.khaledelansari.com/?utm_source=hf_model)**
+**▶ Try it live at [nutuq.khaledelansari.com](https://nutuq.khaledelansari.com/?utm_source=hf_model)**
 
 [oddadmix/Nabra-82M-v0.1](https://huggingface.co/oddadmix/Nabra-82M-v0.1) (Kokoro-82M fine-tuned for Modern
 Standard Arabic, voice `af_msa`, 24 kHz) exported to ONNX to run in the browser on the user's device with
-onnxruntime-web. Part of [Nutq](https://nutq.khaledelansari.com), Arabic text-to-speech in the browser with word
+onnxruntime-web. Part of [Nutuq](https://nutuq.khaledelansari.com), Arabic text-to-speech in the browser with word
 timings.
 
 The graph returns the model's own per-phoneme durations, which give word timings. The Arabic text-to-phoneme front
@@ -59,7 +59,7 @@ Nabra expects **diacritized** text; the camel-tools diacritizer of the original 
 
 ## Use it
 
-With the [`nutq`](https://www.npmjs.com/package/nutq) npm package (runs in a Web Worker, loads the files from this repo):
+With the [`nutuq`](https://www.npmjs.com/package/nutuq) npm package (runs in a Web Worker, loads the files from this repo):
 
 ```js
 import { createVoice } from "nutuq";
@@ -69,7 +69,7 @@ const { audio, sampleRate, words } = await voice.synthesize("السَّلَام�
 ```
 
 The engine on its own (`NabraEngine`, with the G2P and the espeak-ng WebAssembly module) is in
-[`voices/nabra/web`](https://github.com/KhaledElAnsari/nutq/tree/main/voices/nabra/web) on GitHub.
+[`voices/nabra/web`](https://github.com/KhaledElAnsari/nutuq/tree/main/voices/nabra/web) on GitHub.
 
 ## Re-run the export
 
@@ -77,13 +77,13 @@ The engine on its own (`NabraEngine`, with the G2P and the espeak-ng WebAssembly
 conda create -y -n nabra -c conda-forge python=3.12 && conda activate nabra
 pip install torch "git+https://github.com/Oddadmix/kokoro/" "misaki[en]>=0.9.4" "phonemizer-fork>=3.3.2" \
             soundfile numpy onnx onnxruntime onnxscript onnxconverter-common librosa
-cd voices/nabra/export          # in a clone of github.com/KhaledElAnsari/nutq
+cd voices/nabra/export          # in a clone of github.com/KhaledElAnsari/nutuq
 python export_nabra_onnx.py --fp16          # must end with ALL CHECKS PASSED
 python check_timings.py                     # must end with ALL TIMING CHECKS PASSED
 ```
 
 Details, and every check against the original, are in the
-[port notes](https://github.com/KhaledElAnsari/nutq/blob/main/voices/nabra/docs/PORT.md).
+[port notes](https://github.com/KhaledElAnsari/nutuq/blob/main/voices/nabra/docs/PORT.md).
 
 ## Licence and credits
 
@@ -91,4 +91,4 @@ Details, and every check against the original, are in the
   [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0).
 - The browser G2P is a port of the Python pipeline (misaki, phonemizer) and uses
   [espeak-ng](https://github.com/espeak-ng/espeak-ng); phonemizer and espeak-ng are GPL-3.0, and so is that code. The
-  rest of Nutq is Apache-2.0 ([NOTICE](https://github.com/KhaledElAnsari/nutq/blob/main/NOTICE.md)).
+  rest of Nutuq is Apache-2.0 ([NOTICE](https://github.com/KhaledElAnsari/nutuq/blob/main/NOTICE.md)).

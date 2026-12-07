@@ -14,16 +14,16 @@ tags:
   - onnxruntime-web
   - webgpu
   - browser
-  - nutq
+  - nutuq
 ---
 
 # nipponjo Arabic TTS (Mixer-TTS + Vocos), for the browser (ONNX)
 
-**▶ Try it live at [nutq.khaledelansari.com](https://nutq.khaledelansari.com/?utm_source=hf_model)**
+**▶ Try it live at [nutuq.khaledelansari.com](https://nutuq.khaledelansari.com/?utm_source=hf_model)**
 
 nipponjo's Arabic TTS from [tts_arabic](https://github.com/nipponjo/tts_arabic) (Mixer-TTS-128 acoustic model + Vocos
 22 kHz vocoder, four speakers, 22,050 Hz), ready to run in the browser on the user's device with onnxruntime-web.
-Part of [Nutq](https://nutq.khaledelansari.com), Arabic text-to-speech in the browser with word timings.
+Part of [Nutuq](https://nutuq.khaledelansari.com), Arabic text-to-speech in the browser with word timings.
 
 **Non-commercial use only** (CC BY-NC 4.0, as the original).
 
@@ -56,7 +56,7 @@ gives the same token ids as the Python original.
 
 ## Use it
 
-With the [`nutq`](https://www.npmjs.com/package/nutq) npm package (runs in a Web Worker, loads the files from this repo):
+With the [`nutuq`](https://www.npmjs.com/package/nutuq) npm package (runs in a Web Worker, loads the files from this repo):
 
 ```js
 import { createVoice } from "nutuq";
@@ -66,25 +66,25 @@ const { audio, sampleRate, words } = await voice.synthesize("اَلسَّلام�
 ```
 
 The engine on its own (`NipponjoEngine`, with the text front end) is in
-[`voices/nipponjo`](https://github.com/KhaledElAnsari/nutq/tree/main/voices/nipponjo) on GitHub.
+[`voices/nipponjo`](https://github.com/KhaledElAnsari/nutuq/tree/main/voices/nipponjo) on GitHub.
 
 ## Re-run the export
 
 ```bash
 pip install onnx onnxruntime numpy
-cd voices/nipponjo         # in a clone of github.com/KhaledElAnsari/nutq; nipponjo's files in original/
+cd voices/nipponjo         # in a clone of github.com/KhaledElAnsari/nutuq; nipponjo's files in original/
 python3 -I export/patch-durations.py original/mixer128.onnx model/mixer128_dur.onnx   # byte-identical to the file here
 python3 -I export/make_fp16.py                                                        # fp16 versions + checks
 python3 -I export/make-config.py                                                      # config + golden values
 ```
 
 Details, and every check against the original, are in the
-[port notes](https://github.com/KhaledElAnsari/nutq/blob/main/voices/nipponjo/docs/PORT.md).
+[port notes](https://github.com/KhaledElAnsari/nutuq/blob/main/voices/nipponjo/docs/PORT.md).
 
 ## Licence and credits
 
 - Models and text front end: [nipponjo/tts_arabic](https://github.com/nipponjo/tts_arabic)
   ([nipponjo/tts-arabic-onnx](https://huggingface.co/nipponjo/tts-arabic-onnx)), CC BY-NC 4.0. The front end is
   adapted from Nawar Halabi's Arabic-Phonetiser. The JavaScript port of the front end keeps that licence.
-- Nutq's own code (engine, export scripts) is Apache-2.0
-  ([NOTICE](https://github.com/KhaledElAnsari/nutq/blob/main/NOTICE.md)).
+- Nutuq's own code (engine, export scripts) is Apache-2.0
+  ([NOTICE](https://github.com/KhaledElAnsari/nutuq/blob/main/NOTICE.md)).

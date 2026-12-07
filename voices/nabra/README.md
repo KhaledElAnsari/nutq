@@ -3,7 +3,7 @@
 Runs `oddadmix/Nabra-82M-v0.1` (Kokoro-82M fine-tuned for MSA Arabic, voice `af_msa`) entirely on the user's
 device. No server. Word timings come from the model's own per-phoneme durations.
 
-Part of Nutq: it ports the model to ONNX, ports the Arabic text-to-phoneme front end to the browser
+Part of Nutuq: it ports the model to ONNX, ports the Arabic text-to-phoneme front end to the browser
 (espeak-ng as WebAssembly), checks both against the original Python pipeline, and ships a small engine and test
 page. What changed against the original is in [docs/PORT.md](docs/PORT.md).
 

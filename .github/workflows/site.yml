@@ -1,6 +1,6 @@
-# Builds dist/site/ with tools/build-site.sh and publishes it to GitHub Pages (nutq.khaledelansari.com).
-# Repo settings, once: Settings → Pages → Source: GitHub Actions; Custom domain: nutq.khaledelansari.com.
-# DNS: CNAME nutq → khaledelansari.github.io.
+# Builds dist/site/ with tools/build-site.sh and publishes it to GitHub Pages (nutuq.khaledelansari.com).
+# Repo settings, once: Settings → Pages → Source: GitHub Actions; Custom domain: nutuq.khaledelansari.com.
+# DNS: CNAME nutuq → khaledelansari.github.io.
 name: Site
 
 on:

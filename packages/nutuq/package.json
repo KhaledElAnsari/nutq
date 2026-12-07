@@ -33,13 +33,13 @@
     "browser",
     "word-timings"
   ],
-  "homepage": "https://nutq.khaledelansari.com",
+  "homepage": "https://nutuq.khaledelansari.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/KhaledElAnsari/nutq.git",
-    "directory": "packages/nutq"
+    "url": "git+https://github.com/KhaledElAnsari/nutuq.git",
+    "directory": "packages/nutuq"
   },
-  "bugs": "https://github.com/KhaledElAnsari/nutq/issues",
+  "bugs": "https://github.com/KhaledElAnsari/nutuq/issues",
   "author": "Khaled Al-Ansari",
   "license": "Apache-2.0 AND GPL-3.0-or-later AND CC-BY-NC-4.0",
   "sideEffects": false

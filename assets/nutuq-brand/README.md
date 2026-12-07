@@ -1,6 +1,6 @@
 # نطق — brand kit
 
-Logo, icons, colors and fonts for **نطق** (Nutq / NutqTTS), an Arabic text-to-speech product.
+Logo, icons, colors and fonts for **نطق** (Nutuq / NutuqTTS), an Arabic text-to-speech product.
 
 The mark is a white **ن** (Rakkas) inside a speech bubble with a sky → blue → violet gradient. The wordmark is **نطق** in Rakkas, with the English tagline "Arabic Text to Speech" in Readex Pro.
 
@@ -86,7 +86,7 @@ Both are free under the SIL Open Font License (`source/fonts/LICENSE-*.txt`) and
 - Keep clear space around the logo at least the height of the ن inside the bubble.
 - Smallest sizes: mark 16 px, horizontal lockup 120 px wide, square logo 96 px.
 - Circular crops (GitHub, some social apps) can clip the bubble's tail. Use `nutqtts-avatar-512.png`, which is padded for this.
-- The English name "NutqTTS" doesn't appear in the logo. Where non-Arabic readers need it, put it in text next to the logo (page title, alt text, tagline), not inside the logo files.
+- The English name "NutuqTTS" doesn't appear in the logo. Where non-Arabic readers need it, put it in text next to the logo (page title, alt text, tagline), not inside the logo files.
 
 ## Regenerating the files
 
