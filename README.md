@@ -141,4 +141,4 @@ Nutq's code is Apache-2.0 ([LICENSE](LICENSE)). The espeak-ng WebAssembly module
 Nabra are GPL-3.0-or-later; the nipponjo text front end is CC BY-NC 4.0. Each model keeps its upstream licence.
 Details: [NOTICE.md](NOTICE.md).
 
-Nutq is a personal project by [Khaled El Ansari](https://khaledelansari.com).
+Nutq is a personal project by [Khaled Al-Ansari](https://khaledelansari.com).
