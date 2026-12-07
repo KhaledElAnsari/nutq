@@ -1,0 +1,656 @@
+{
+ "meta": {
+  "phonemizer": "3.3.2",
+  "espeakng_loader_data": "/opt/homebrew/Caskroom/miniforge/base/envs/nabra/lib/python3.12/site-packages/espeakng_loader/espeak-ng-data"
+ },
+ "rows": [
+  {
+   "text": "عَلِيٌّ حَسَنٌ.",
+   "normalized": "عَلِيٌّ حَسَنٌ.",
+   "misaki": "ʕˈaliː ħˈasanˌun.",
+   "phonemes": "ʕˈaliː ħˈasanˌun.",
+   "words": {
+    "عَلِيٌّ": "ʕˈaliː",
+    "حَسَنٌ.": "ħˈasanˌun."
+   }
+  },
+  {
+   "text": "الطَّقْسُ اليَوْمَ مُشْمِسٌ، وَالسَّمَاءُ صَافِيَةٌ تَمَامًا.",
+   "normalized": "الطَّقْسُ اليَوْمَ مُشْمِسٌ، وَالسَّمَاءُ صَافِيَةٌ تَمَامًا.",
+   "misaki": "ʔat̪ːqsˈu ʔaljˈaumˌa mˈuʃmisˌun wassmˈaːʔu s̪a.ːfˈiːatˌun tˈamaːmˌan.",
+   "phonemes": "ʔatːqsˈu ʔaljˈaumˌa mˈuʃmisˌun wassmˈaːʔu saːfˈiːatˌun tˈamaːmˌan.",
+   "words": {
+    "الطَّقْسُ": "ʔatːqsˈu",
+    "اليَوْمَ": "ʔaljˈaumˌa",
+    "مُشْمِسٌ،": "mˈuʃmisˌun",
+    "وَالسَّمَاءُ": "wassmˈaːʔu",
+    "صَافِيَةٌ": "saːfˈiːatˌun",
+    "تَمَامًا.": "tˈamaːmˌan."
+   }
+  },
+  {
+   "text": "مَا هِيَ عَاصِمَةُ جُمْهُورِيَّةِ مِصْرَ العَرَبِيَّةِ؟",
+   "normalized": "مَا هِيَ عَاصِمَةُ جُمْهُورِيَّةِ مِصْرَ العَرَبِيَّةِ؟",
+   "misaki": "mˈaː hˈiːa ʕaːs̪ˈi.matˌu ʤumhˈuːriːtˌi mˈis̪ra ʔalʕarˈabiːtˌi",
+   "phonemes": "mˈaː hˈiːa ʕaːsˈimatˌu ʤumhˈuːriːtˌi mˈisra ʔalʕarˈabiːtˌi",
+   "words": {
+    "مَا": "mˈaː",
+    "هِيَ": "hˈiːa",
+    "عَاصِمَةُ": "ʕaːsˈimatˌu",
+    "جُمْهُورِيَّةِ": "ʤumhˈuːriːtˌi",
+    "مِصْرَ": "mˈisra",
+    "العَرَبِيَّةِ؟": "ʔalʕarˈabiːtˌi"
+   }
+  },
+  {
+   "text": "قَرَأْتُ كِتَابًا رَائِعًا عَنْ تَارِيخِ الحَضَارَةِ العَرَبِيَّةِ.",
+   "normalized": "قَرَأْتُ كِتَابًا رَائِعًا عَنْ تَارِيخِ الحَضَارَةِ العَرَبِيَّةِ.",
+   "misaki": "qˈaraʔtˌu kitˌaːban rˈaːʔiʕˌan ʕˈan tˈaːriːχˌi ʔalħadˤˈa.ːratˌi ʔalʕarˈabiːtˌi.",
+   "phonemes": "qˈaraʔtˌu kitˌaːban rˈaːʔiʕˌan ʕˈan tˈaːriːχˌi ʔalħadˈaːratˌi ʔalʕarˈabiːtˌi.",
+   "words": {
+    "قَرَأْتُ": "qˈaraʔtˌu",
+    "كِتَابًا": "kitˌaːban",
+    "رَائِعًا": "rˈaːʔiʕˌan",
+    "عَنْ": "ʕˈan",
+    "تَارِيخِ": "tˈaːriːχˌi",
+    "الحَضَارَةِ": "ʔalħadˈaːratˌi",
+    "العَرَبِيَّةِ.": "ʔalʕarˈabiːtˌi."
+   }
+  },
+  {
+   "text": "هَلْ يُمْكِنُكَ أَنْ تُرْشِدَنِي إِلَى أَقْرَبِ مَحَطَّةٍ لِلْقِطَارِ مِنْ فَضْلِكَ؟",
+   "normalized": "هَلْ يُمْكِنُكَ أَنْ تُرْشِدَنِي إِلَى أَقْرَبِ مَحَطَّةٍ لِلْقِطَارِ مِنْ فَضْلِكَ؟",
+   "misaki": "hˈal jumkˈinukˌa ʔˈan turʃˈidanˌiː ʔˈilaː ʔˈaqrabˌi mˈaħat̪ːtˌin lilqˌit̪a.ːrˌi mˈin fadˤlˌika",
+   "phonemes": "hˈal jumkˈinukˌa ʔˈan turʃˈidanˌiː ʔˈilaː ʔˈaqrabˌi mˈaħatːtˌin lilqˌitaːrˌi mˈin fadlˌika",
+   "words": {
+    "هَلْ": "hˈal",
+    "يُمْكِنُكَ": "jumkˈinukˌa",
+    "أَنْ": "ʔˈan",
+    "تُرْشِدَنِي": "turʃˈidanˌiː",
+    "إِلَى": "ʔˈilaː",
+    "أَقْرَبِ": "ʔˈaqrabˌi",
+    "مَحَطَّةٍ": "mˈaħatːtˌin",
+    "لِلْقِطَارِ": "lilqˌitaːrˌi",
+    "مِنْ": "mˈin",
+    "فَضْلِكَ؟": "fadlˌika"
+   }
+  },
+  {
+   "text": "اجْتَمَعَ العُلَمَاءُ لِمُنَاقَشَةِ أَحْدَثِ الاكْتِشَافَاتِ فِي مَجَالِ الذَّكَاءِ الاصْطِنَاعِيِّ.",
+   "normalized": "اجْتَمَعَ العُلَمَاءُ لِمُنَاقَشَةِ أَحْدَثِ الاكْتِشَافَاتِ فِي مَجَالِ الذَّكَاءِ الاصْطِنَاعِيِّ.",
+   "misaki": "aʤtˈamaʕˌa ʔalʕulˈamaːʔˌu limˌunaːqˌaʃatˌi ʔˈaħdaθˌi alˌaktiʃˈaːfaːtˌi fiː mˈaʤaːlˌi ʔaðððkˈaːʔi alas̪t̪ˈi.naːʕˌiː.",
+   "phonemes": "aʤtˈamaʕˌa ʔalʕulˈamaːʔˌu limˌunaːqˌaʃatˌi ʔˈaħdaθˌi alˌaktiʃˈaːfaːtˌi fiː mˈaʤaːlˌi ʔaðððkˈaːʔi alastˈinaːʕˌiː.",
+   "words": {
+    "اجْتَمَعَ": "aʤtˈamaʕˌa",
+    "العُلَمَاءُ": "ʔalʕulˈamaːʔˌu",
+    "لِمُنَاقَشَةِ": "limˌunaːqˌaʃatˌi",
+    "أَحْدَثِ": "ʔˈaħdaθˌi",
+    "الاكْتِشَافَاتِ": "alˌaktiʃˈaːfaːtˌi",
+    "فِي": "fiː",
+    "مَجَالِ": "mˈaʤaːlˌi",
+    "الذَّكَاءِ": "ʔaðððkˈaːʔi",
+    "الاصْطِنَاعِيِّ.": "alastˈinaːʕˌiː."
+   }
+  },
+  {
+   "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+   "normalized": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+   "misaki": "bismˌi ʔalllhˈi ʔarrrħmˈani ʔarrrħˈiːmi",
+   "phonemes": "bismˌi ʔalllhˈi ʔarrrħmˈani ʔarrrħˈiːmi",
+   "words": {
+    "بِسْمِ": "bismˌi",
+    "اللَّهِ": "ʔalllhˈi",
+    "الرَّحْمَنِ": "ʔarrrħmˈani",
+    "الرَّحِيمِ": "ʔarrrħˈiːmi"
+   }
+  },
+  {
+   "text": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+   "normalized": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+   "misaki": "alħˈamdu lillhˌi rˈabː alʕaːlˈamiːnˌa",
+   "phonemes": "alħˈamdu lillhˌi rˈabː alʕaːlˈamiːnˌa",
+   "words": {
+    "الْحَمْدُ": "alħˈamdu",
+    "لِلَّهِ": "lillhˌi",
+    "رَبِّ": "rˈabː",
+    "الْعَالَمِينَ": "alʕaːlˈamiːnˌa"
+   }
+  },
+  {
+   "text": "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+   "normalized": "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+   "misaki": "ʔˈinn mˈaʕa alʕˈusri jˈusran",
+   "phonemes": "ʔˈinn mˈaʕa alʕˈusri jˈusran",
+   "words": {
+    "إِنَّ": "ʔˈinn",
+    "مَعَ": "mˈaʕa",
+    "الْعُسْرِ": "alʕˈusri",
+    "يُسْرًا": "jˈusran"
+   }
+  },
+  {
+   "text": "ذَهَبَ الطَّالِبُ إِلَى المَدْرَسَةِ صَبَاحًا، ثُمَّ عَادَ إِلَى البَيْتِ ظُهْرًا.",
+   "normalized": "ذَهَبَ الطَّالِبُ إِلَى المَدْرَسَةِ صَبَاحًا، ثُمَّ عَادَ إِلَى البَيْتِ ظُهْرًا.",
+   "misaki": "ðˈahabˌa ʔat̪ːˈaːlibˌu ʔˈilaː ʔalmadrˈasatˌi s̪ˈa.baːħˌan θˈumm ʕˈaːda ʔˈilaː ʔalbaˌiti ðˈu.hran.",
+   "phonemes": "ðˈahabˌa ʔatːˈaːlibˌu ʔˈilaː ʔalmadrˈasatˌi sˈabaːħˌan θˈumm ʕˈaːda ʔˈilaː ʔalbaˌiti ðˈuhran.",
+   "words": {
+    "ذَهَبَ": "ðˈahabˌa",
+    "الطَّالِبُ": "ʔatːˈaːlibˌu",
+    "إِلَى": "ʔˈilaː",
+    "المَدْرَسَةِ": "ʔalmadrˈasatˌi",
+    "صَبَاحًا،": "sˈabaːħˌan",
+    "ثُمَّ": "θˈumm",
+    "عَادَ": "ʕˈaːda",
+    "البَيْتِ": "ʔalbaˌiti",
+    "ظُهْرًا.": "ðˈuhran."
+   }
+  },
+  {
+   "text": "ظَهَرَ الضَّوْءُ فِي الأُفُقِ البَعِيدِ!",
+   "normalized": "ظَهَرَ الضَّوْءُ فِي الأُفُقِ البَعِيدِ!",
+   "misaki": "ðˈa.harˌa ʔadˤdˤdˤwʔˈu fiː ʔalʔˈufuqˌi ʔalbaʕˌiːdi!",
+   "phonemes": "ðˈaharˌa ʔadddwʔˈu fiː ʔalʔˈufuqˌi ʔalbaʕˌiːdi!",
+   "words": {
+    "ظَهَرَ": "ðˈaharˌa",
+    "الضَّوْءُ": "ʔadddwʔˈu",
+    "فِي": "fiː",
+    "الأُفُقِ": "ʔalʔˈufuqˌi",
+    "البَعِيدِ!": "ʔalbaʕˌiːdi!"
+   }
+  },
+  {
+   "text": "يَا أَيُّهَا النَّاسُ: اتَّقُوا رَبَّكُمْ.",
+   "normalized": "يَا أَيُّهَا النَّاسُ: اتَّقُوا رَبَّكُمْ.",
+   "misaki": "jˈaː ʔaˈiuːhˌaː ʔannnˈaːsu: ˈatːquːˌaː rˈabːkum.",
+   "phonemes": "jˈaː ʔaˈiuːhˌaː ʔannnˈaːsu: ˈatːquːˌaː rˈabːkum.",
+   "words": {
+    "يَا": "jˈaː",
+    "أَيُّهَا": "ʔaˈiuːhˌaː",
+    "النَّاسُ:": "ʔannnˈaːsu:",
+    "اتَّقُوا": "ˈatːquːˌaː",
+    "رَبَّكُمْ.": "rˈabːkum."
+   }
+  },
+  {
+   "text": "قَالَ: «العِلْمُ نُورٌ».",
+   "normalized": "قَالَ: «العِلْمُ نُورٌ».",
+   "misaki": "qˈaːla: “ʔalʕˈilmu nˈuːrun”.",
+   "phonemes": "qˈaːla: “ʔalʕˈilmu nˈuːrun”.",
+   "words": {
+    "قَالَ:": "qˈaːla:",
+    "«العِلْمُ": "“ʔalʕˈilmu",
+    "نُورٌ».": "nˈuːrun”."
+   }
+  },
+  {
+   "text": "قَالَ لِي (بِهُدُوءٍ): لَا تَقْلَقْ.",
+   "normalized": "قَالَ لِي (بِهُدُوءٍ): لَا تَقْلَقْ.",
+   "misaki": "qˈaːla liː (bihˌuduːʔˌin): laː tˈaqlaq.",
+   "phonemes": "qˈaːla liː (bihˌuduːʔˌin): laː tˈaqlaq.",
+   "words": {
+    "قَالَ": "qˈaːla",
+    "لِي": "liː",
+    "(بِهُدُوءٍ):": "(bihˌuduːʔˌin):",
+    "لَا": "laː",
+    "تَقْلَقْ.": "tˈaqlaq."
+   }
+  },
+  {
+   "text": "الشَّمْسُ، وَالقَمَرُ، وَالنُّجُومُ؛ كُلُّهَا آيَاتٌ.",
+   "normalized": "الشَّمْسُ، وَالقَمَرُ، وَالنُّجُومُ؛ كُلُّهَا آيَاتٌ.",
+   "misaki": "ʔaʃʃmsˈu walqˈamarˌu wanˈuːʤuːmˌu kulˌuːhaː ʔaːˈiːaːtˌun.",
+   "phonemes": "ʔaʃʃmsˈu walqˈamarˌu wanˈuːʤuːmˌu kulˌuːhaː ʔaːˈiːaːtˌun.",
+   "words": {
+    "الشَّمْسُ،": "ʔaʃʃmsˈu",
+    "وَالقَمَرُ،": "walqˈamarˌu",
+    "وَالنُّجُومُ؛": "wanˈuːʤuːmˌu",
+    "كُلُّهَا": "kulˌuːhaː",
+    "آيَاتٌ.": "ʔaːˈiːaːtˌun."
+   }
+  },
+  {
+   "text": "هَلْ تَعْلَمُ؟ نَعَمْ! أَعْلَمُ...",
+   "normalized": "هَلْ تَعْلَمُ؟ نَعَمْ! أَعْلَمُ...",
+   "misaki": "hˈal tˈaʕlamˌu nˈaʕam! ʔˈaʕlamˌu...",
+   "phonemes": "hˈal tˈaʕlamˌu nˈaʕam! ʔˈaʕlamˌu.",
+   "words": {
+    "هَلْ": "hˈal",
+    "تَعْلَمُ؟": "tˈaʕlamˌu",
+    "نَعَمْ!": "nˈaʕam!",
+    "أَعْلَمُ...": "ʔˈaʕlamˌu."
+   }
+  },
+  {
+   "text": "وُلِدَ فِي عَامِ ١٩٨٥ فِي مَدِينَةِ القَاهِرَةِ.",
+   "normalized": "وُلِدَ فِي عَامِ ١٩٨٥ فِي مَدِينَةِ القَاهِرَةِ.",
+   "misaki": "wˈulidˌa fiː ʕˈaːmi ʔˈalf watˈisʕʕˌumiʔˌawa xˈamsawˌaθamaːnˈuːn fiː madˈiːnatˌi ʔalqaːhˈiratˌi.",
+   "phonemes": "wˈulidˌa fiː ʕˈaːmi ʔˈalf watˈisʕʕˌumiʔˌawa xˈamsawˌaθamaːnˈuːn fiː madˈiːnatˌi ʔalqaːhˈiratˌi.",
+   "words": {
+    "وُلِدَ": "wˈulidˌa",
+    "فِي": "fiː",
+    "عَامِ": "ʕˈaːmi",
+    "١٩٨٥": "ʔˈalf watˈisʕʕˌumiʔˌawa xˈamsawˌaθamaːnˈuːn",
+    "مَدِينَةِ": "madˈiːnatˌi",
+    "القَاهِرَةِ.": "ʔalqaːhˈiratˌi."
+   }
+  },
+  {
+   "text": "وُلِدَ فِي عَامِ 1985 فِي مَدِينَةِ القَاهِرَةِ.",
+   "normalized": "وُلِدَ فِي عَامِ 1985 فِي مَدِينَةِ القَاهِرَةِ.",
+   "misaki": "wˈulidˌa fiː ʕˈaːmi ʔˈalf watˈisʕʕˌumiʔˌawa xˈamsawˌaθamaːnˈuːn fiː madˈiːnatˌi ʔalqaːhˈiratˌi.",
+   "phonemes": "wˈulidˌa fiː ʕˈaːmi ʔˈalf watˈisʕʕˌumiʔˌawa xˈamsawˌaθamaːnˈuːn fiː madˈiːnatˌi ʔalqaːhˈiratˌi.",
+   "words": {
+    "وُلِدَ": "wˈulidˌa",
+    "فِي": "fiː",
+    "عَامِ": "ʕˈaːmi",
+    "1985": "ʔˈalf watˈisʕʕˌumiʔˌawa xˈamsawˌaθamaːnˈuːn",
+    "مَدِينَةِ": "madˈiːnatˌi",
+    "القَاهِرَةِ.": "ʔalqaːhˈiratˌi."
+   }
+  },
+  {
+   "text": "اشْتَرَيْتُ ٣ كُتُبٍ وَ12 قَلَمًا.",
+   "normalized": "اشْتَرَيْتُ ٣ كُتُبٍ وَ12 قَلَمًا.",
+   "misaki": "ˌaʃtarˈaitˌu θalˈaːθa kutˌubin wˈa ʔˈiθnˈaː ʕʕˌaʃar qˈalamˌan.",
+   "phonemes": "ˌaʃtarˈaitˌu θalˈaːθa kutˌubin wˈa ʔˈiθnˈaː ʕʕˌaʃar qˈalamˌan.",
+   "words": {
+    "اشْتَرَيْتُ": "ˌaʃtarˈaitˌu",
+    "٣": "θalˈaːθa",
+    "كُتُبٍ": "kutˌubin",
+    "وَ12": "wˈa ʔˈiθnˈaː ʕʕˌaʃar",
+    "قَلَمًا.": "qˈalamˌan."
+   }
+  },
+  {
+   "text": "يَعْمَلُ مُهَنْدِسًا فِي شَرِكَةِ Google مُنْذُ سَنَوَاتٍ.",
+   "normalized": "يَعْمَلُ مُهَنْدِسًا فِي شَرِكَةِ مُنْذُ سَنَوَاتٍ.",
+   "misaki": "jˈaʕmalˌu muhˈandisˌan fiː ʃarˈikatˌi mˈunðu sanˌauˌaːtin.",
+   "phonemes": "jˈaʕmalˌu muhˈandisˌan fiː ʃarˈikatˌi mˈunðu sanˌauˌaːtin.",
+   "words": {
+    "يَعْمَلُ": "jˈaʕmalˌu",
+    "مُهَنْدِسًا": "muhˈandisˌan",
+    "فِي": "fiː",
+    "شَرِكَةِ": "ʃarˈikatˌi",
+    "مُنْذُ": "mˈunðu",
+    "سَنَوَاتٍ.": "sanˌauˌaːtin."
+   }
+  },
+  {
+   "text": "ذَكَرَ المَرْجِعُ ذَلِكَ [12] فِي الفَصْلِ الأَوَّلِ.",
+   "normalized": "ذَكَرَ المَرْجِعُ ذَلِكَ فِي الفَصْلِ الأَوَّلِ.",
+   "misaki": "ðˈakarˌa ʔalmˈarʤiʕˌu ðˈalikˌa fiː ʔalfas̪lˌi ʔalʔˈauːlˌi.",
+   "phonemes": "ðˈakarˌa ʔalmˈarʤiʕˌu ðˈalikˌa fiː ʔalfaslˌi ʔalʔˈauːlˌi.",
+   "words": {
+    "ذَكَرَ": "ðˈakarˌa",
+    "المَرْجِعُ": "ʔalmˈarʤiʕˌu",
+    "ذَلِكَ": "ðˈalikˌa",
+    "فِي": "fiː",
+    "الفَصْلِ": "ʔalfaslˌi",
+    "الأَوَّلِ.": "ʔalʔˈauːlˌi."
+   }
+  },
+  {
+   "text": "  مَسَافَاتٌ   زَائِدَةٌ   هُنَا  ",
+   "normalized": "مَسَافَاتٌ زَائِدَةٌ هُنَا",
+   "misaki": "masˈaːfaːtˌun zaːʔˈidatˌun hˈunaː",
+   "phonemes": "masˈaːfaːtˌun zaːʔˈidatˌun hˈunaː",
+   "words": {
+    "مَسَافَاتٌ": "masˈaːfaːtˌun",
+    "زَائِدَةٌ": "zaːʔˈidatˌun",
+    "هُنَا": "hˈunaː"
+   }
+  },
+  {
+   "text": "سَطْرٌ أَوَّلُ\nسَطْرٌ ثَانٍ",
+   "normalized": "سَطْرٌ أَوَّلُ سَطْرٌ ثَانٍ",
+   "misaki": "sat̪rˌun ʔˈauːlˌu sat̪rˌun θˈaːnin",
+   "phonemes": "satrˌun ʔˈauːlˌu satrˌun θˈaːnin",
+   "words": {
+    "سَطْرٌ": "satrˌun",
+    "أَوَّلُ": "ʔˈauːlˌu",
+    "ثَانٍ": "θˈaːnin"
+   }
+  },
+  {
+   "text": "— بَدَأَ الحِوَارُ هَكَذَا —",
+   "normalized": "— بَدَأَ الحِوَارُ هَكَذَا —",
+   "misaki": "— badˌaʔa ʔalħˈiwaːrˌu hˈakaðˌaː —",
+   "phonemes": "— badˌaʔa ʔalħˈiwaːrˌu hˈakaðˌaː —",
+   "words": {
+    "—": "—",
+    "بَدَأَ": "badˌaʔa",
+    "الحِوَارُ": "ʔalħˈiwaːrˌu",
+    "هَكَذَا": "hˈakaðˌaː"
+   }
+  },
+  {
+   "text": "\"اقْتِبَاسٌ\" بَيْنَ عَلَامَتَيْنِ",
+   "normalized": "\"اقْتِبَاسٌ\" بَيْنَ عَلَامَتَيْنِ",
+   "misaki": "\"aqtˈibaːsˌun\" baˌina ʕˌalaːmatˈainˌi",
+   "phonemes": "\"aqtˈibaːsˌun\" baˌina ʕˌalaːmatˈainˌi",
+   "words": {
+    "\"اقْتِبَاسٌ\"": "\"aqtˈibaːsˌun\"",
+    "بَيْنَ": "baˌina",
+    "عَلَامَتَيْنِ": "ʕˌalaːmatˈainˌi"
+   }
+  },
+  {
+   "text": "؟!",
+   "normalized": "؟!",
+   "misaki": "!",
+   "phonemes": "!",
+   "words": {
+    "؟!": "!"
+   }
+  },
+  {
+   "text": "...",
+   "normalized": "...",
+   "misaki": "...",
+   "phonemes": "..",
+   "words": {
+    "...": ".."
+   }
+  },
+  {
+   "text": "مَرْحَبًا",
+   "normalized": "مَرْحَبًا",
+   "misaki": "mˈarħabˌan",
+   "phonemes": "mˈarħabˌan",
+   "words": {
+    "مَرْحَبًا": "mˈarħabˌan"
+   }
+  },
+  {
+   "text": "الطقس اليوم مشمس والسماء صافية تماما.",
+   "normalized": "الطقس اليوم مشمس والسماء صافية تماما.",
+   "misaki": "ʔat̪ˈaqs ʔaljˈawm mˈuʃmis wassˈamaːʔ s̪a.ːfˈijjah tmˈaːmaː.",
+   "phonemes": "ʔatˈaqs ʔaljˈawm mˈuʃmis wassˈamaːʔ saːfˈijjah tmˈaːmaː.",
+   "words": {
+    "الطقس": "ʔatˈaqs",
+    "اليوم": "ʔaljˈawm",
+    "مشمس": "mˈuʃmis",
+    "والسماء": "wassˈamaːʔ",
+    "صافية": "saːfˈijjah",
+    "تماما.": "tmˈaːmaː."
+   }
+  },
+  {
+   "text": "ما هي عاصمة جمهورية مصر العربية؟",
+   "normalized": "ما هي عاصمة جمهورية مصر العربية؟",
+   "misaki": "mˈaː hˈija ʕˈaːs̪ˌima ʤˌumhuːrˈijja mˈis̪r ʔalʕarˈabiːjˌa",
+   "phonemes": "mˈaː hˈija ʕˈaːsˌima ʤˌumhuːrˈijja mˈisr ʔalʕarˈabiːjˌa",
+   "words": {
+    "ما": "mˈaː",
+    "هي": "hˈija",
+    "عاصمة": "ʕˈaːsˌima",
+    "جمهورية": "ʤˌumhuːrˈijja",
+    "مصر": "mˈisr",
+    "العربية؟": "ʔalʕarˈabiːjˌa"
+   }
+  },
+  {
+   "text": "يبلغ عدد سكان العالم حوالي ثمانية مليارات نسمة.",
+   "normalized": "يبلغ عدد سكان العالم حوالي ثمانية مليارات نسمة.",
+   "misaki": "jblɣ ʕˈadad sˈukːaːn ʔalʕˈaːlam ħˈawaːlˌaj θmaːnˈijjah mlˈiːaːrˌaːt nˈasamˌa.",
+   "phonemes": "jblɣ ʕˈadad sˈukːaːn ʔalʕˈaːlam ħˈawaːlˌaj θmaːnˈijjah mlˈiːaːrˌaːt nˈasamˌa.",
+   "words": {
+    "يبلغ": "jblɣ",
+    "عدد": "ʕˈadad",
+    "سكان": "sˈukːaːn",
+    "العالم": "ʔalʕˈaːlam",
+    "حوالي": "ħˈawaːlˌaj",
+    "ثمانية": "θmaːnˈijjah",
+    "مليارات": "mlˈiːaːrˌaːt",
+    "نسمة.": "nˈasamˌa."
+   }
+  },
+  {
+   "text": "اجتمع العلماء لمناقشة أحدث الاكتشافات في مجال الذكاء الاصطناعي.",
+   "normalized": "اجتمع العلماء لمناقشة أحدث الاكتشافات في مجال الذكاء الاصطناعي.",
+   "misaki": "ˈiʤtamˌaʕ ʔalʕlmˈaːʔ lmnaːqʃt ʔˈaħdaθ alˈaktʃaːfˌaːt fˈiː maʤˈaːl ʔaððˈakaːʔ alis̪t̪ˈinaːʕˌiːj.",
+   "phonemes": "ˈiʤtamˌaʕ ʔalʕlmˈaːʔ lmnaːqʃt ʔˈaħdaθ alˈaktʃaːfˌaːt fˈiː maʤˈaːl ʔaððˈakaːʔ alistˈinaːʕˌiːj.",
+   "words": {
+    "اجتمع": "ˈiʤtamˌaʕ",
+    "العلماء": "ʔalʕlmˈaːʔ",
+    "لمناقشة": "lmnaːqʃt",
+    "أحدث": "ʔˈaħdaθ",
+    "الاكتشافات": "alˈaktʃaːfˌaːt",
+    "في": "fˈiː",
+    "مجال": "maʤˈaːl",
+    "الذكاء": "ʔaððˈakaːʔ",
+    "الاصطناعي.": "alistˈinaːʕˌiːj."
+   }
+  },
+  {
+   "text": "صَبَرَ ضَابِطٌ طَيِّبٌ ظَالِمًا.",
+   "normalized": "صَبَرَ ضَابِطٌ طَيِّبٌ ظَالِمًا.",
+   "misaki": "s̪ˈa.barˌa dˤˈa.ːbit̪ˌun t̪ˈa.i.ːbˌun ðˈa.ːlimˌan.",
+   "phonemes": "sˈabarˌa dˈaːbitˌun tˈaiːbˌun ðˈaːlimˌan.",
+   "words": {
+    "صَبَرَ": "sˈabarˌa",
+    "ضَابِطٌ": "dˈaːbitˌun",
+    "طَيِّبٌ": "tˈaiːbˌun",
+    "ظَالِمًا.": "ðˈaːlimˌan."
+   }
+  },
+  {
+   "text": "عَيْنٌ، حَاءٌ، هَاءٌ، هَمْزَةٌ: ءَ أَ إِ ؤُ ئِ آ.",
+   "normalized": "عَيْنٌ، حَاءٌ، هَاءٌ، هَمْزَةٌ: ءَ أَ إِ ؤُ ئِ آ.",
+   "misaki": "ʕˈainˌun ħˈaːʔun hˈaːʔun hˈamzatˌun: ʔˈa ʔˈa ʔˈi ʔˈu ʔˈi ˈalif.",
+   "phonemes": "ʕˈainˌun ħˈaːʔun hˈaːʔun hˈamzatˌun: ʔˈa ʔˈa ʔˈi ʔˈu ʔˈi ˈalif.",
+   "words": {
+    "عَيْنٌ،": "ʕˈainˌun",
+    "حَاءٌ،": "ħˈaːʔun",
+    "هَاءٌ،": "hˈaːʔun",
+    "هَمْزَةٌ:": "hˈamzatˌun:",
+    "ءَ": "ʔˈa",
+    "أَ": "ʔˈa",
+    "إِ": "ʔˈi",
+    "ؤُ": "ʔˈu",
+    "ئِ": "ʔˈi",
+    "آ.": "ˈalif."
+   }
+  },
+  {
+   "text": "مُسْتَشْفًى كَبِيرٌ، وَمَدْرَسَةٌ صَغِيرَةٌ، وَمَكْتَبَةٌ عَامَّةٌ.",
+   "normalized": "مُسْتَشْفًى كَبِيرٌ، وَمَدْرَسَةٌ صَغِيرَةٌ، وَمَكْتَبَةٌ عَامَّةٌ.",
+   "misaki": "mˈustaʃfˌa kabˌiːrun wˌamadrˈasatˌun s̪a.ɣˈiːratˌun wˌamaktˈabatˌun ʕˈaːmmtun.",
+   "phonemes": "mˈustaʃfˌa kabˌiːrun wˌamadrˈasatˌun saɣˈiːratˌun wˌamaktˈabatˌun ʕˈaːmmtun.",
+   "words": {
+    "مُسْتَشْفًى": "mˈustaʃfˌa",
+    "كَبِيرٌ،": "kabˌiːrun",
+    "وَمَدْرَسَةٌ": "wˌamadrˈasatˌun",
+    "صَغِيرَةٌ،": "saɣˈiːratˌun",
+    "وَمَكْتَبَةٌ": "wˌamaktˈabatˌun",
+    "عَامَّةٌ.": "ʕˈaːmmtun."
+   }
+  },
+  {
+   "text": "قَرَأَ القُرْآنَ بِتَرْتِيلٍ جَمِيلٍ.",
+   "normalized": "قَرَأَ القُرْآنَ بِتَرْتِيلٍ جَمِيلٍ.",
+   "misaki": "qˈaraʔˌa ʔalqˈurʔaːnˌa bitˌartiːlˌin ʤˈamiːlˌin.",
+   "phonemes": "qˈaraʔˌa ʔalqˈurʔaːnˌa bitˌartiːlˌin ʤˈamiːlˌin.",
+   "words": {
+    "قَرَأَ": "qˈaraʔˌa",
+    "القُرْآنَ": "ʔalqˈurʔaːnˌa",
+    "بِتَرْتِيلٍ": "bitˌartiːlˌin",
+    "جَمِيلٍ.": "ʤˈamiːlˌin."
+   }
+  },
+  {
+   "text": "فَسَيَكْفِيكَهُمُ اللَّهُ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+   "normalized": "فَسَيَكْفِيكَهُمُ اللَّهُ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+   "misaki": "fasˌaiˌakfiːkˌahumˌu ʔalllhˈu wˈahuːˌa ʔasssmˈiːʕu alʕˈaliːmˌu",
+   "phonemes": "fasˌaiˌakfiːkˌahumˌu ʔalllhˈu wˈahuːˌa ʔasssmˈiːʕu alʕˈaliːmˌu",
+   "words": {
+    "فَسَيَكْفِيكَهُمُ": "fasˌaiˌakfiːkˌahumˌu",
+    "اللَّهُ": "ʔalllhˈu",
+    "وَهُوَ": "wˈahuːˌa",
+    "السَّمِيعُ": "ʔasssmˈiːʕu",
+    "الْعَلِيمُ": "alʕˈaliːmˌu"
+   }
+  },
+  {
+   "text": "وَالَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَئِكَ أَصْحَابُ الْجَنَّةِ هُمْ فِيهَا خَالِدُونَ",
+   "normalized": "وَالَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَئِكَ أَصْحَابُ الْجَنَّةِ هُمْ فِيهَا خَالِدُونَ",
+   "misaki": "wˈaːllðiːnˌa ʔaːmˈanuːˌaː wˌaʕamˈiluːˌaː ʔas̪s̪ːaːlˈiħaːtˌi ʔuːlˈaʔikˌa ʔˈas̪ħaːbˌu alʤˈannti hˈum fiːhˌaː χaːlˈiduːnˌa",
+   "phonemes": "wˈaːllðiːnˌa ʔaːmˈanuːˌaː wˌaʕamˈiluːˌaː ʔassːaːlˈiħaːtˌi ʔuːlˈaʔikˌa ʔˈasħaːbˌu alʤˈannti hˈum fiːhˌaː χaːlˈiduːnˌa",
+   "words": {
+    "وَالَّذِينَ": "wˈaːllðiːnˌa",
+    "آمَنُوا": "ʔaːmˈanuːˌaː",
+    "وَعَمِلُوا": "wˌaʕamˈiluːˌaː",
+    "الصَّالِحَاتِ": "ʔassːaːlˈiħaːtˌi",
+    "أُولَئِكَ": "ʔuːlˈaʔikˌa",
+    "أَصْحَابُ": "ʔˈasħaːbˌu",
+    "الْجَنَّةِ": "alʤˈannti",
+    "هُمْ": "hˈum",
+    "فِيهَا": "fiːhˌaː",
+    "خَالِدُونَ": "χaːlˈiduːnˌa"
+   }
+  },
+  {
+   "text": "كَتَبَ الوَلَدُ الدَّرْسَ، وَقَرَأَتِ البِنْتُ القِصَّةَ.",
+   "normalized": "كَتَبَ الوَلَدُ الدَّرْسَ، وَقَرَأَتِ البِنْتُ القِصَّةَ.",
+   "misaki": "katˌaba ʔalwˈaladˌu ʔaddːrsˈa wˌaqarˈaʔatˌi ʔalbintˌu ʔalqˈis̪ːta.",
+   "phonemes": "katˌaba ʔalwˈaladˌu ʔaddːrsˈa wˌaqarˈaʔatˌi ʔalbintˌu ʔalqˈisːta.",
+   "words": {
+    "كَتَبَ": "katˌaba",
+    "الوَلَدُ": "ʔalwˈaladˌu",
+    "الدَّرْسَ،": "ʔaddːrsˈa",
+    "وَقَرَأَتِ": "wˌaqarˈaʔatˌi",
+    "البِنْتُ": "ʔalbintˌu",
+    "القِصَّةَ.": "ʔalqˈisːta."
+   }
+  },
+  {
+   "text": "سَأُسَافِرُ غَدًا إِنْ شَاءَ اللَّهُ.",
+   "normalized": "سَأُسَافِرُ غَدًا إِنْ شَاءَ اللَّهُ.",
+   "misaki": "saʔˌusaːfˌiru ɣˈadan ʔˈin ʃˈaːʔa ʔalllhˈu.",
+   "phonemes": "saʔˌusaːfˌiru ɣˈadan ʔˈin ʃˈaːʔa ʔalllhˈu.",
+   "words": {
+    "سَأُسَافِرُ": "saʔˌusaːfˌiru",
+    "غَدًا": "ɣˈadan",
+    "إِنْ": "ʔˈin",
+    "شَاءَ": "ʃˈaːʔa",
+    "اللَّهُ.": "ʔalllhˈu."
+   }
+  },
+  {
+   "text": "قَالَ: «العِلْمُ نُورٌ»، وَ١٢ قَلَمًا.",
+   "normalized": "قَالَ: «العِلْمُ نُورٌ»، وَ١٢ قَلَمًا.",
+   "misaki": "qˈaːla: “ʔalʕˈilmu nˈuːrun”wˈa ʔˈiθnˈaː ʕʕˌaʃar qˈalamˌan.",
+   "phonemes": "qˈaːla: “ʔalʕˈilmu nˈuːrun”wˈa ʔˈiθnˈaː ʕʕˌaʃar qˈalamˌan.",
+   "words": {
+    "قَالَ:": "qˈaːla:",
+    "«العِلْمُ": "“ʔalʕˈilmu",
+    "نُورٌ»،": "nˈuːrun”",
+    "وَ١٢": "wˈa ʔˈiθnˈaː ʕʕˌaʃar",
+    "قَلَمًا.": "qˈalamˌan."
+   }
+  },
+  {
+   "text": "وَ١٢ قَلَمًا",
+   "normalized": "وَ١٢ قَلَمًا",
+   "misaki": "wˈa ʔˈiθnˈaː ʕʕˌaʃar qˈalamˌan",
+   "phonemes": "wˈa ʔˈiθnˈaː ʕʕˌaʃar qˈalamˌan",
+   "words": {
+    "وَ١٢": "wˈa ʔˈiθnˈaː ʕʕˌaʃar",
+    "قَلَمًا": "qˈalamˌan"
+   }
+  },
+  {
+   "text": "١٢",
+   "normalized": "١٢",
+   "misaki": "ʔˈiθnˈaː ʕʕˌaʃar",
+   "phonemes": "ʔˈiθnˈaː ʕʕˌaʃar",
+   "words": {
+    "١٢": "ʔˈiθnˈaː ʕʕˌaʃar"
+   }
+  },
+  {
+   "text": "وَ١٢",
+   "normalized": "وَ١٢",
+   "misaki": "wˈa ʔˈiθnˈaː ʕʕˌaʃar",
+   "phonemes": "wˈa ʔˈiθnˈaː ʕʕˌaʃar",
+   "words": {
+    "وَ١٢": "wˈa ʔˈiθnˈaː ʕʕˌaʃar"
+   }
+  },
+  {
+   "text": "١٢ قَلَمًا",
+   "normalized": "١٢ قَلَمًا",
+   "misaki": "ʔˈiθnˈaː ʕʕˌaʃar qˈalamˌan",
+   "phonemes": "ʔˈiθnˈaː ʕʕˌaʃar qˈalamˌan",
+   "words": {
+    "١٢": "ʔˈiθnˈaː ʕʕˌaʃar",
+    "قَلَمًا": "qˈalamˌan"
+   }
+  },
+  {
+   "text": "«العِلْمُ نُورٌ»،",
+   "normalized": "«العِلْمُ نُورٌ»،",
+   "misaki": "“ʔalʕˈilmu nˈuːrun”",
+   "phonemes": "“ʔalʕˈilmu nˈuːrun”",
+   "words": {
+    "«العِلْمُ": "“ʔalʕˈilmu",
+    "نُورٌ»،": "nˈuːrun”"
+   }
+  },
+  {
+   "text": "عَدَدُهُمْ ٢٥٠ شَخْصًا.",
+   "normalized": "عَدَدُهُمْ ٢٥٠ شَخْصًا.",
+   "misaki": "ʕadˈaduhˌum mˌiʔatˈaːnwa xamsˈuːn ʃˈaχs̪a.n.",
+   "phonemes": "ʕadˈaduhˌum mˌiʔatˈaːnwa xamsˈuːn ʃˈaχsan.",
+   "words": {
+    "عَدَدُهُمْ": "ʕadˈaduhˌum",
+    "٢٥٠": "mˌiʔatˈaːnwa xamsˈuːn",
+    "شَخْصًا.": "ʃˈaχsan."
+   }
+  },
+  {
+   "text": "فِي السَّاعَةِ ٣:٣٠ مَسَاءً.",
+   "normalized": "فِي السَّاعَةِ ٣:٣٠ مَسَاءً.",
+   "misaki": "fiː ʔasssˈaːʕatˌi θalˈaːθa:θˌalaːθˈuːn mˈasaːʔˌan.",
+   "phonemes": "fiː ʔasssˈaːʕatˌi θalˈaːθa:θˌalaːθˈuːn mˈasaːʔˌan.",
+   "words": {
+    "فِي": "fiː",
+    "السَّاعَةِ": "ʔasssˈaːʕatˌi",
+    "٣:٣٠": "θalˈaːθa:θˌalaːθˈuːn",
+    "مَسَاءً.": "mˈasaːʔˌan."
+   }
+  },
+  {
+   "text": "النِّسْبَةُ ٥٠٪ تَقْرِيبًا.",
+   "normalized": "النِّسْبَةُ ٥٠٪ تَقْرِيبًا.",
+   "misaki": "ʔannnsbˈatu xamsˈuːn tˈaqriːbˌan.",
+   "phonemes": "ʔannnsbˈatu xamsˈuːn tˈaqriːbˌan.",
+   "words": {
+    "النِّسْبَةُ": "ʔannnsbˈatu",
+    "٥٠٪": "xamsˈuːn",
+    "تَقْرِيبًا.": "tˈaqriːbˌan."
+   }
+  },
+  {
+   "text": "الرَّقْمُ ٣٫١٤ مَشْهُورٌ.",
+   "normalized": "الرَّقْمُ ٣٫١٤ مَشْهُورٌ.",
+   "misaki": "ʔarrrqmˈu θalˈaːθa ʔarbˈaʕʕˌata ʕʕˌaʃar mˈaʃhuːrˌun.",
+   "phonemes": "ʔarrrqmˈu θalˈaːθa ʔarbˈaʕʕˌata ʕʕˌaʃar mˈaʃhuːrˌun.",
+   "words": {
+    "الرَّقْمُ": "ʔarrrqmˈu",
+    "٣٫١٤": "θalˈaːθa ʔarbˈaʕʕˌata ʕʕˌaʃar",
+    "مَشْهُورٌ.": "mˈaʃhuːrˌun."
+   }
+  },
+  {
+   "text": "سَنَةَ ٢٠٢٤م.",
+   "normalized": "سَنَةَ ٢٠٢٤م.",
+   "misaki": "sanˌata ʔalfˈaːn wa ʔˈarbaʕʕˌawaʕiʃrˈuːn mˈiːm.",
+   "phonemes": "sanˌata ʔalfˈaːn wa ʔˈarbaʕʕˌawaʕiʃrˈuːn mˈiːm.",
+   "words": {
+    "سَنَةَ": "sanˌata",
+    "٢٠٢٤م.": "ʔalfˈaːn wa ʔˈarbaʕʕˌawaʕiʃrˈuːn mˈiːm."
+   }
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+/* Colours and fonts from the brand kit (assets/nutq-brand/tokens). Blue is the UI accent; the sky → violet
+   gradient belongs to the logo's bubble only. Readex Pro for text (Latin and Arabic). */
+:root {
+  --bg: #0b1224;          /* navy */
+  --panel: #111a33;
+  --panel-2: #16213f;
+  --line: #24315a;
+  --text: #ffffff;
+  --muted: #94a3b8;       /* slate-400: secondary text on navy */
+  --accent: #3b82f6;      /* blue */
+  --link: #38bdf8;        /* sky, readable on navy */
+  --on: #fde68a;
+  --font: "Readex Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 14px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;        /* white: the light logo's own background */
+    --panel: #ffffff;
+    --panel-2: #f1f5f9;
+    --line: #d7deec;
+    --text: #0b1224;
+    --muted: #475569;     /* slate-600: secondary text on white */
+    --link: #2563eb;
+    --on: #fef08a;
+    color-scheme: light;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 var(--font);
+}
+a { color: var(--link); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+header.top { display: flex; align-items: center; gap: 12px; padding-block: 4px; }
+header.top .logo { display: block; line-height: 0; }
+/* The logo files carry their own clear space and background (navy / white, the same as the page). */
+header.top .logo img { height: 112px; width: auto; margin-inline-start: -64px; }
+header.top nav { margin-inline-start: auto; display: flex; gap: 16px; flex-wrap: wrap; }
+header.top nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+header.top nav a:hover { color: var(--text); }
+
+.hero { padding-block: 4px 20px; }
+.hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.2; margin: 0 0 12px; font-weight: 600; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin: 0; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.demo { margin-block: 12px 36px; }
+
+.voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.voice {
+  text-align: start; padding: 12px 14px; border-radius: 10px; cursor: pointer;
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--line); font: inherit;
+}
+.voice strong { display: block; }
+.voice span { color: var(--muted); font-size: 0.85rem; }
+.voice[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.note { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; min-height: 1.4em; }
+.settings { margin-bottom: 12px; }
+.settings .options { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.settings label, .controls label { color: var(--muted); font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
+.settings .note { margin: 6px 0 0; min-height: 0; }
+
+textarea {
+  width: 100%; min-height: 120px; resize: vertical; padding: 14px; border-radius: 10px;
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+  font: 1.2rem/1.9 var(--font);
+}
+textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.count { color: var(--muted); font-size: 0.8rem; text-align: end; margin-top: 4px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 12px; }
+select, input[type="range"] { accent-color: var(--accent); }
+select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }
+.buttons { margin-inline-start: auto; display: flex; gap: 10px; }
+button.primary, button.secondary {
+  font: inherit; font-weight: 600; border-radius: 10px; padding: 10px 22px; cursor: pointer; border: 0;
+}
+button.primary { background: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: #2563eb; }
+button.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
+button:disabled { opacity: 0.5; cursor: default; }
+
+.status { display: flex; align-items: center; gap: 12px; margin-top: 14px; min-height: 1.6em; color: var(--muted); font-size: 0.92rem; }
+.status progress { width: 160px; height: 6px; accent-color: var(--accent); }
+
+.words {
+  margin-top: 14px; min-height: 2.4em; padding: 12px 14px; border-radius: 10px; background: var(--panel-2);
+  font: 1.35rem/2.1 var(--font);
+}
+.words:empty { display: none; }
+.w { border-radius: 6px; padding: 0 2px; transition: background 0.08s, color 0.08s; }
+.w.done { color: var(--muted); }
+.w.on { background: var(--on); color: #0b1224; }
+.w.silent { opacity: 0.6; }
+
+section { margin-block: 36px; }
+section h2 { font-size: 1.35rem; margin: 0 0 12px; }
+pre {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto;
+  font: 0.9rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr;
+}
+/* Code sample colours: keyword, string, function, comment. */
+pre.code { --k: #c4b5fd; --s: #86efac; --f: #7dd3fc; --c: #64748b; }
+@media (prefers-color-scheme: light) {
+  pre.code { --k: #7c3aed; --s: #15803d; --f: #0369a1; --c: #64748b; }
+}
+pre.code .k { color: var(--k); }
+pre.code .s { color: var(--s); }
+pre.code .f { color: var(--f); }
+pre.code .c { color: var(--c); font-style: italic; }
+/* How it works: a small flow diagram. Wide screens read left to right, with the download feeding the model from
+   above; narrow screens read top to bottom, with the download beside the model. */
+.flow {
+  display: grid; gap: 8px; align-items: center; margin-bottom: 12px;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  grid-template-areas: ". . dl . ." ". . da . ." "t a1 m a2 o";
+}
+.flow .node {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; height: 100%;
+}
+.flow .node strong { display: block; margin-bottom: 2px; }
+.flow .node span { color: var(--muted); font-size: 0.88rem; }
+.flow .num {
+  display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; margin-inline-end: 8px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 0.8rem; vertical-align: 0.1em;
+}
+.flow .model { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.flow .side { border-style: dashed; }
+.flow .arrow { color: var(--muted); text-align: center; font-size: 1.3rem; line-height: 1; }
+.flow .arrow::before { content: "→"; }
+.flow .arrow.feed::before { content: "↓"; }
+@media (max-width: 640px) {
+  .flow {
+    grid-template-columns: 1fr auto 0.8fr;
+    grid-template-areas: "t . ." "a1 . ." "m da dl" "a2 . ." "o . .";
+  }
+  .flow .arrow::before { content: "↓"; }
+  .flow .arrow.feed::before { content: "←"; }
+}
+.copy {
+  display: inline-grid; place-items: center; padding: 3px; margin-inline-end: 8px; vertical-align: -4px;
+  background: none; border: 0; border-radius: 6px; color: var(--muted); cursor: pointer;
+}
+.copy:hover { color: var(--text); background: var(--panel-2); }
+.copy svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.copy.done { color: #22c55e; }
+/* The icon shows when the pointer is over the code (or it has keyboard focus); touch screens always show it. */
+@media (hover: hover) {
+  .copy { opacity: 0; transition: opacity 0.15s; }
+  pre:hover .copy, .copy:focus-visible, .copy.done { opacity: 1; }
+}
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+.points { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.points div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.points strong { display: block; margin-bottom: 4px; }
+.points p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* Docs page (built from the package README by tools/build-docs.mjs) */
+.docs { max-width: 860px; padding-block: 8px 20px; }
+.docs h1 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); margin: 0 0 12px; }
+.docs h2 { font-size: 1.35rem; margin: 36px 0 12px; }
+.docs h3 { font-size: 1.1rem; margin: 28px 0 10px; }
+.docs p, .docs li { line-height: 1.7; }
+.docs ul { padding-inline-start: 22px; }
+.docs :not(pre) > code {
+  font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 5px; padding: 1px 5px; white-space: nowrap;
+}
+.docs td code { white-space: normal; }
+
+footer { color: var(--muted); font-size: 0.9rem; padding-block: 28px 40px; border-top: 1px solid var(--line); margin-top: 40px; }
+footer a { color: var(--muted); }
+
+/* Hugging Face Space: the button that sends people to the full site */
+.more {
+  display: block; text-align: center; text-decoration: none; color: #fff; font-weight: 700; font-size: 1.15rem;
+  padding: 16px 20px; border-radius: var(--radius); margin-block: 16px;
+  background: var(--accent);
+}
+.more:hover { background: #2563eb; }
+.more small { display: block; font-weight: 500; opacity: 0.9; font-size: 0.9rem; }
+
+@media (max-width: 560px) {
+  header.top nav { display: none; }
+  header.top .logo img { height: 96px; margin-inline-start: -55px; }
+  .buttons { margin-inline-start: 0; width: 100%; }
+  .buttons button { flex: 1; }
+}

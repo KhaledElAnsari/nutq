@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabra — repeat test</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:24px} pre{white-space:pre-wrap;font-size:12px}</style>
+</head>
+<body>
+<h1>Nabra — repeat test</h1>
+<p>Synthesizes the same text many times and counts broken takes (NaN / silent waveform).
+URL: <code>?variants=webgpu:fp16,webgpu:fp32,wasm:fp16&amp;n=30&amp;shadda=1&amp;auto=1</code></p>
+<button id="run">Run</button>
+<pre id="log"></pre>
+<script type="module">
+import * as ort from "../vendor/ort/ort.webgpu.min.mjs";
+import { NabraEngine } from "../nabra-engine.js";
+import { NabraG2P } from "../nabra-g2p.js";
+
+ort.env.wasm.wasmPaths = new URL("../vendor/ort/", import.meta.url).href;
+ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+const q = new URLSearchParams(location.search);
+const TEXT = q.get("text") || "إِنَّ الْعِلْمَ نُورٌ يُضِيءُ طَرِيقَ الْإِنْسَانية وَالْكِتَابُ خَيْرُ جَلِيسٍ في الزَمَانِ.";
+const N = +(q.get("n") || 30);
+const shaddaFix = q.get("shadda") !== "0";
+const VARIANTS = (q.get("variants") || "webgpu:fp16,webgpu:fp32,wasm:fp16").split(",").map((s) => s.split(":"));
+const log = (s) => { document.getElementById("log").textContent += s + "\n"; console.log(s); };
+
+function inspect(a) {
+  let nan = 0, sq = 0, n = 0, maxAbs = 0, firstNan = -1;
+  for (let i = 0; i < a.length; i++) {
+    const v = a[i];
+    if (!Number.isFinite(v)) { nan++; if (firstNan < 0) firstNan = i; continue; }
+    sq += v * v; n++; maxAbs = Math.max(maxAbs, Math.abs(v));
+  }
+  return { nan, firstNan, rms: n ? Math.sqrt(sq / n) : 0, maxAbs };
+}
+
+async function run() {
+  const base = new URL("../model/", location.href).href;
+  const g2p = await NabraG2P.create(new URL("../vendor/espeak/espeak-ng.mjs", location.href).href);
+  const results = [];
+  for (const [device, precision] of VARIANTS) {
+    const e = new NabraEngine(ort);
+    await e.load({ baseUrl: base, device, precision, g2p });
+    let bad = 0;
+    const takes = [];
+    for (let k = 0; k < N; k++) {
+      const r = await e.synthesize(TEXT, { shaddaFix });
+      const s = inspect(r.audio);
+      const broken = s.nan > 0 || s.rms < 0.01;
+      if (broken) bad++;
+      takes.push({ ...s, broken, sec: r.audio.length / 24000 });
+      if (broken) log(`  ${device} ${precision} take ${k + 1}: BROKEN nan ${s.nan} (first at ${s.firstNan}) rms ${s.rms.toFixed(4)} max ${s.maxAbs.toFixed(3)}`);
+    }
+    log(`${device} ${precision}: ${bad}/${N} broken takes`);
+    results.push({ device, precision, bad, n: N, takes });
+  }
+  window.__result = results;
+}
+document.getElementById("run").onclick = run;
+if (q.get("auto")) run().catch((e) => { log("ERROR " + e.message); window.__result = { error: e.message }; });
+</script>
+</body>
+</html>

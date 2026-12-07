@@ -1,0 +1,310 @@
+use_lhotse: false
+model_type: decoder_ce
+use_text_conditioning_encoder: true
+text_conditioning_tokenizer_name: text_ce_tokenizer
+context_duration_min: 10.0
+context_duration_max: 10.0
+load_cached_codes_if_available: true
+prior_scaling_factor: null
+prior_end_step: 12000
+prior_scaledown_start_step: 8000
+indefinite_prior_prob: 0.0
+alignment_loss_scale: 0.0
+embedding_dim: 768
+codecmodel_path: nvidia/nemo-nano-codec-22khz-1.89kbps-21.5fps
+cfg_unconditional_prob: 0.1
+use_alignment_encoder: false
+use_prior_for_aligner: true
+alignment_encoder_loss_scale: 1.0
+binarize_prior_after_step: 10000
+binarize_attn_method: nemo_binarize
+prior_future_context: 2
+prior_past_context: 2
+prior_future_decay: 0.8
+prior_past_decay: 0.5
+binarize_repeat_audio_factor: 2
+binarized_prior_epsilon: 0.0
+aligner_encoder_train_steps: 50000
+local_transformer_type: autoregressive
+local_transformer_loss_scale: 1.0
+local_transformer_n_layers: 2
+local_transformer_n_heads: 12
+local_transformer_hidden_dim: 768
+text_context_remapping_json: null
+text_context_remapping_prob: 0.0
+text_tokenizers:
+  english_phoneme:
+    _target_: nemo.collections.common.tokenizers.text_to_speech.tts_tokenizers.IPATokenizer
+    punct: true
+    apostrophe: true
+    pad_with_space: false
+    g2p:
+      _target_: nemo.collections.tts.g2p.models.i18n_ipa.IpaG2p
+      phoneme_dict: nemo:a17fcbe1402043e388d306e110ae100d_dc7d60d6b15a4651b21c9ca2932b62c6_ipa_cmudict-0.7b_nv23.01.txt
+      heteronyms: nemo:3304067a94c7470d9da70e2e85008bd2_61d57a4ccb064d1e8e3d9f871c571932_heteronyms-052722
+      phoneme_probability: 0.8
+      ignore_ambiguous_words: false
+      use_chars: true
+      use_stresses: true
+  text_ce_tokenizer:
+    _target_: AutoTokenizer
+    pretrained_model: google/byt5-small
+  spanish_phoneme:
+    _target_: nemo.collections.common.tokenizers.text_to_speech.tts_tokenizers.IPATokenizer
+    locale: es-ES
+    punct: true
+    apostrophe: true
+    pad_with_space: true
+    g2p:
+      _target_: nemo.collections.tts.g2p.models.i18n_ipa.IpaG2p
+      locale: es-ES
+      phoneme_dict: nemo:0571213f895a4a8bb266dc77f632b9c3_7dbc31751f224f2486090d59dc95b9f7_es_ES_nv230301.dict
+      phoneme_probability: 0.8
+      ignore_ambiguous_words: false
+      use_chars: true
+      use_stresses: true
+  german_phoneme:
+    _target_: nemo.collections.common.tokenizers.text_to_speech.tts_tokenizers.IPATokenizer
+    locale: de-DE
+    punct: true
+    apostrophe: true
+    pad_with_space: true
+    g2p:
+      _target_: nemo.collections.tts.g2p.models.i18n_ipa.IpaG2p
+      locale: de-DE
+      phoneme_dict: nemo:77a8a6f92778422f833fce2cb0a65098_cf01ab5c48c84f3282ef7888263361e5_de_nv230119.dict
+      heteronyms: nemo:536a4e96100640d0b53c179ef4454be1_c5e4ec2af5a14ce294f4b9edcc936535_de_nv230119.heteronym
+      phoneme_probability: 0.8
+      ignore_ambiguous_words: false
+      use_chars: true
+      use_stresses: true
+      grapheme_case: mixed
+      grapheme_prefix: '#'
+  mandarin_phoneme:
+    _target_: nemo.collections.common.tokenizers.text_to_speech.tts_tokenizers.ChinesePhonemesTokenizer
+    punct: true
+    apostrophe: true
+    pad_with_space: true
+    g2p:
+      _target_: nemo.collections.tts.g2p.models.zh_cn_pinyin.ChineseG2p
+      phoneme_dict: nemo:b4573668c047425684f33e11c7d8bd97_74b3e832fe914a569fcd42b51d06b2f1_ipa_dict_nv23.05.txt
+      word_segmenter: jieba
+      phoneme_prefix: ''
+      phoneme_case: lower
+      tone_prefix: '#'
+      ascii_letter_prefix: ''
+      ascii_letter_case: upper
+  japanese_phoneme:
+    _target_: nemo.collections.common.tokenizers.text_to_speech.tts_tokenizers.JapanesePhonemeTokenizer
+    punct: true
+    apostrophe: false
+    pad_with_space: true
+    g2p:
+      _target_: nemo.collections.tts.g2p.models.ja_jp_ipa.JapaneseKatakanaAccentG2p
+      ascii_letter_prefix: ''
+      ascii_letter_case: lower
+  portuguese_Brazilian_phoneme:
+    _target_: nemo.collections.common.tokenizers.text_to_speech.tts_tokenizers.IPATokenizer
+    locale: pt-BR
+    punct: true
+    apostrophe: true
+    pad_with_space: true
+    g2p:
+      _target_: nemo.collections.tts.g2p.models.i18n_ipa.IpaG2p
+      locale: pt-BR
+      phoneme_dict: nemo:59a6bc7eee78438bbbbbf4baa5b70ed0_05adc40366e149b69319acd4b28a4919_pt_br_prondict-v1.0.dict
+      phoneme_probability: 0.8
+      ignore_ambiguous_words: false
+      use_chars: true
+      use_stresses: true
+      grapheme_case: upper
+      grapheme_prefix: '#'
+    locale_specific_punct: false
+  hindi_phoneme:
+    _target_: nemo.collections.common.tokenizers.text_to_speech.tts_tokenizers.IPATokenizer
+    locale: hi-IN
+    punct: true
+    apostrophe: true
+    pad_with_space: true
+    g2p:
+      _target_: nemo.collections.tts.g2p.models.i18n_ipa.IpaG2p
+      _convert_: all
+      locale: hi-IN
+      phoneme_dict: nemo:ea3bdfd8ede24ca19c739542a76601b3_339da71c54b046f98cbcf38ef6d4ff67_hindi_phoneme_merged_phoneme_dict.dict
+      phoneme_probability: 0.8
+      ignore_ambiguous_words: false
+      use_chars: true
+      use_stresses: true
+      grapheme_case: upper
+      grapheme_prefix: ''
+  arabic_AE_chartokenizer:
+    _target_: nemo.collections.common.tokenizers.text_to_speech.tts_tokenizers.ArabicCharsTokenizer
+    punct: true
+    apostrophe: true
+    pad_with_space: true
+    charset_version: 1
+  arabic_SA_chartokenizer:
+    _target_: nemo.collections.common.tokenizers.text_to_speech.tts_tokenizers.ArabicCharsTokenizer
+    punct: true
+    apostrophe: true
+    pad_with_space: true
+    charset_version: 1
+  arabic_MSA_chartokenizer:
+    _target_: nemo.collections.common.tokenizers.text_to_speech.tts_tokenizers.ArabicCharsTokenizer
+    punct: true
+    apostrophe: true
+    pad_with_space: true
+    charset_version: 1
+  french_chartokenizer:
+    _target_: AutoTokenizer
+    pretrained_model: google/byt5-small
+  italian_chartokenizer:
+    _target_: AutoTokenizer
+    pretrained_model: google/byt5-small
+  vietnamese_chartokenizer:
+    _target_: AutoTokenizer
+    pretrained_model: google/byt5-small
+  korean_chartokenizer:
+    _target_: AutoTokenizer
+    pretrained_model: google/byt5-small
+language_to_tokenizer_mapping:
+  en:
+  - english_phoneme
+  de:
+  - german_phoneme
+  es:
+  - spanish_phoneme
+  fr:
+  - french_chartokenizer
+  it:
+  - italian_chartokenizer
+  vi:
+  - vietnamese_chartokenizer
+  zh:
+  - mandarin_phoneme
+  hi:
+  - hindi_phoneme
+  ja:
+  - japanese_phoneme
+  pt-BR:
+  - portuguese_Brazilian_phoneme
+  ko:
+  - korean_chartokenizer
+  ar-AE:
+  - arabic_AE_chartokenizer
+  ar-SA:
+  - arabic_SA_chartokenizer
+  ar-MSA:
+  - arabic_MSA_chartokenizer
+encoder:
+  n_layers: 6
+  d_model: 768
+  d_ffn: 3072
+  sa_n_heads: 12
+  kernel_size: 3
+  p_dropout: 0.1
+  p_dropout_out: 0.0
+  has_xattn: false
+  is_causal: true
+  apply_norm_out: true
+  max_length_causal_mask: 2048
+  use_learnable_pos_emb: true
+context_encoder:
+  n_layers: 1
+  d_model: 768
+  d_ffn: 3072
+  sa_n_heads: 12
+  kernel_size: 3
+  p_dropout: 0.1
+  p_dropout_out: 0.0
+  has_xattn: false
+  is_causal: false
+  apply_norm_out: true
+  max_length_causal_mask: 2048
+  use_learnable_pos_emb: true
+decoder:
+  n_layers: 12
+  d_model: 768
+  d_ffn: 3072
+  sa_n_heads: 12
+  kernel_size: 1
+  p_dropout: 0.1
+  p_dropout_out: 0.0
+  has_xattn: true
+  xa_d_head: 128
+  xa_d_memory: 768
+  xa_n_heads: 1
+  is_causal: true
+  apply_norm_to_cond: true
+  apply_norm_out: true
+  max_length_causal_mask: 2048
+  use_learnable_pos_emb: true
+  make_prior_window_strict: false
+optim:
+  _target_: torch.optim.AdamW
+  lr: 0.0001
+  weight_decay: 0.01
+  betas:
+  - 0.9
+  - 0.98
+  eps: 1.0e-08
+frame_stacking_factor: 2
+train_shuffle_context_embedding_prob: 0.1
+target: nemo.collections.tts.models.magpietts.MagpieTTSModel
+nemo_version: 2.8.0rc0
+legacy_text_conditioning: false
+inference_parameters:
+  max_decoder_steps: 500
+  temperature: 0.6
+  topk: 80
+  cfg_scale: 2.5
+  apply_attention_prior: true
+  attention_prior_epsilon: 0.1
+  estimate_alignment_from_layers:
+  - 4
+  - 5
+  - 8
+  - 9
+  apply_prior_to_layers:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  start_prior_after_n_audio_steps: 0
+  ignore_finished_sentence_tracking: true
+  eos_detection_method: argmax_or_multinomial_any
+  attention_sink_threshold: 4
+  history_len_heuristic: 1
+  prior_weights_init:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  prior_weights:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 0.2
+  - 0.2
+  finished_limit_with_eot: 1
+  finished_limit_without_eot: 1
+  finished_limit_first_chunk: 1
+  forceful_chunk_end_threshold: 1
+  argmax_temperature: 0.01
+  short_sentence_threshold: 35
+  chunked_attention_sink_threshold: 3
+  near_end_threshold: 3
+  attention_prior_lookahead_window: 6
+max_epochs: 200
+steps_per_epoch: null

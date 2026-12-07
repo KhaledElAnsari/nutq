@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabra — backend check</title>
+<style>
+  body{font:14px/1.5 system-ui,sans-serif;margin:24px;max-width:980px}
+  table{border-collapse:collapse;margin:12px 0;font-size:13px} td,th{border:1px solid #ccc;padding:4px 8px;text-align:right}
+  th{background:#f3f0ea} td:first-child,th:first-child{text-align:left}
+  .ok{color:#2f7a3c;font-weight:600} .bad{color:#a4501a;font-weight:600}
+  pre{white-space:pre-wrap;color:#555;font-size:12px}
+</style>
+</head>
+<body>
+<h1>Nabra — backend check</h1>
+<p>Runs the exporter's test sentences on every backend/precision and compares each with the CPU reference
+(WASM fp32, the build that matches Python). The model adds random noise in its sine source, so two runs never match
+sample for sample; spectra are compared against the spread between two CPU runs (the "floor").
+A fault shared by fp16 and fp32 on the same GPU can only be seen this way (Bayan lesson: the WebGPU codec buzz).</p>
+<p>URL options: <code>?variants=webgpu:fp32,webgpu:fp16,wasm:fp16</code> · <code>&amp;runs=1</code></p>
+<button id="run">Run</button>
+<div id="out"></div>
+<pre id="log"></pre>
+<script type="module">
+import * as ort from "../vendor/ort/ort.webgpu.min.mjs";
+import { NabraEngine } from "../nabra-engine.js";
+import { NabraG2P } from "../nabra-g2p.js";
+
+ort.env.wasm.wasmPaths = new URL("../vendor/ort/", import.meta.url).href;
+ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+const q = new URLSearchParams(location.search);
+const VARIANTS = (q.get("variants") || (navigator.gpu ? "webgpu:fp32,webgpu:fp16,wasm:fp16" : "wasm:fp16"))
+  .split(",").map((s) => { const [device, precision] = s.split(":"); return { device, precision }; });
+const log = (s) => { document.getElementById("log").textContent += s + "\n"; console.log(s); };
+
+// ---- log-magnitude spectrogram distance (n_fft 1024, hop 256, Hann) ----
+function fftMag(frame) {
+  const n = frame.length, re = Float64Array.from(frame), im = new Float64Array(n);
+  for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; } }
+  for (let len = 2; len <= n; len <<= 1) {
+    const a = -2 * Math.PI / len, wr = Math.cos(a), wi = Math.sin(a);
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < len / 2; k++) {
+        const ur = re[i + k], ui = im[i + k];
+        const vr = re[i + k + len / 2] * cr - im[i + k + len / 2] * ci, vi = re[i + k + len / 2] * ci + im[i + k + len / 2] * cr;
+        re[i + k] = ur + vr; im[i + k] = ui + vi; re[i + k + len / 2] = ur - vr; im[i + k + len / 2] = ui - vi;
+        [cr, ci] = [cr * wr - ci * wi, cr * wi + ci * wr];
+      }
+    }
+  }
+  const m = new Float64Array(n / 2 + 1);
+  for (let k = 0; k <= n / 2; k++) m[k] = Math.hypot(re[k], im[k]);
+  return m;
+}
+function logSpec(x, n = 1024, hop = 150) {
+  const win = Float64Array.from({ length: n }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / n));
+  const out = [];
+  for (let s = 0; s + n <= x.length; s += hop) {
+    const f = new Float64Array(n);
+    for (let i = 0; i < n; i++) f[i] = x[s + i] * win[i];
+    out.push(fftMag(f).map((v) => Math.log(v + 1e-4)));
+  }
+  return out;
+}
+// Spectral distance of test audio b against reference a. When the durations differ (fp16 can flip a rounding,
+// shifting everything after that token by 25 ms), each reference frame is compared with the test frame at the
+// same relative position inside the same token, so a harmless shift is not counted as a difference.
+function specDistance(a, b, durA = null, durB = null, hop = 150, n = 1024) {
+  const A = logSpec(a, n, hop), B = logSpec(b, n, hop);
+  const SPF = 600;
+  let map = (t) => t;
+  if (durA && durB && durA.length === durB.length && durA.some((d, k) => d !== durB[k])) {
+    const ca = [0], cb = [0];
+    durA.forEach((d, k) => { ca.push(ca[k] + d); cb.push(cb[k] + durB[k]); });
+    map = (t) => {
+      const s = t * hop + n / 2, f = s / SPF;
+      let k = 0; while (k < durA.length - 1 && ca[k + 1] <= f) k++;
+      const fb = cb[k] + (f - ca[k]) * (durB[k] / durA[k]);
+      return Math.round((fb * SPF - n / 2) / hop);
+    };
+  }
+  let sum = 0, cnt = 0;
+  const loud = Math.log(1e-2);
+  for (let t = 0; t < A.length; t++) {
+    const u = map(t);
+    if (u < 0 || u >= B.length) continue;
+    for (let k = 0; k < A[t].length; k++)
+      if (A[t][k] > loud || B[u][k] > loud) { sum += Math.abs(A[t][k] - B[u][k]); cnt++; }
+  }
+  return cnt ? sum / cnt : 0;
+}
+const rms = (a) => { let s = 0; for (const v of a) s += v * v; return Math.sqrt(s / a.length); };
+const finite = (a) => a.every(Number.isFinite);
+
+async function run() {
+  document.getElementById("run").disabled = true;
+  const base = new URL("../model/", location.href).href;
+  const g2p = await NabraG2P.create(new URL("../vendor/espeak/espeak-ng.mjs", location.href).href);
+  const ref = new NabraEngine(ort);
+  await ref.load({ baseUrl: base, device: "wasm", precision: "fp32", g2p });
+  const tests = ref.cfg.tests;
+  log(`reference: WASM fp32 (${ort.env.wasm.numThreads} threads); ${tests.length} sentences`);
+  const refOut = [];
+  window.__audio = {};
+  for (const t of tests) {
+    const a = await ref.synthesize(t.text, { speed: 1, shaddaFix: false, trimBreath: false, emphatics: "plain" }), b = await ref.synthesize(t.text, { speed: 1, shaddaFix: false, trimBreath: false, emphatics: "plain" });
+    window.__audio[`wasm_fp32ref_${refOut.length}`] = a.audio;
+    refOut.push({ a, floor: specDistance(a.audio, b.audio, a.durations, b.durations) });
+  }
+  const results = [];
+  for (const v of VARIANTS) {
+    const e = new NabraEngine(ort);
+    const t0 = performance.now();
+    try { await e.load({ baseUrl: base, device: v.device, precision: v.precision, g2p }); }
+    catch (err) { log(`${v.device} ${v.precision}: load failed: ${err.message}`); results.push({ ...v, ok: false, error: err.message }); continue; }
+    const loadMs = performance.now() - t0;
+    await e.synthesize(tests[1].text, { speed: 1, shaddaFix: false, trimBreath: false, emphatics: "plain" }); // warm-up
+    const rows = [];
+    for (let i = 0; i < tests.length; i++) {
+      const t = tests[i], r = await e.synthesize(t.text, { speed: 1, shaddaFix: false, trimBreath: false, emphatics: "plain" });
+      const same = r.durations.length === t.durations.length ? r.durations.filter((d, k) => d === t.durations[k]).length : 0;
+      const dist = specDistance(refOut[i].a.audio, r.audio, refOut[i].a.durations, r.durations);
+      const level = rms(r.audio);
+      const durOk = v.precision === "fp32" ? same === t.durations.length : same / t.durations.length >= 0.9;
+      const ok = durOk && finite(r.audio) && Math.abs(level - t.rms) / t.rms < 0.25 && dist < 2 * refOut[i].floor + 0.15;
+      (window.__audio ??= {})[`${v.device}_${v.precision}_${i}`] = r.audio;
+      rows.push({ same, total: t.durations.length, dist, floor: refOut[i].floor, level, ref: t.rms, ms: r.timings.model, sec: r.audio.length / 24000, ok });
+    }
+    const ok = rows.every((x) => x.ok);
+    results.push({ ...v, ok, loadMs, rows });
+    log(`${v.device} ${v.precision}: ${ok ? "PASS" : "FAIL"}`);
+  }
+  render(results);
+  window.__result = results;
+  try { localStorage.setItem("nabra-check", JSON.stringify(results.map(({ device, precision, ok }) => ({ device, precision, ok })))); } catch {}
+  document.getElementById("run").disabled = false;
+}
+
+function render(results) {
+  const f = (x, d = 3) => x.toFixed(d);
+  let h = "";
+  for (const r of results) {
+    h += `<h3>${r.device} · ${r.precision}: <span class="${r.ok ? "ok" : "bad"}">${r.ok ? "PASS" : "FAIL"}</span>`
+      + (r.loadMs ? ` <small>(session ${f(r.loadMs / 1000, 1)} s)</small>` : "") + `</h3>`;
+    if (r.error) { h += `<p class="bad">${r.error}</p>`; continue; }
+    h += `<table><tr><th>sentence</th><th>durations = Python</th><th>spectra vs CPU</th><th>CPU floor</th><th>level (Python)</th><th>model ms</th><th>RTF</th><th></th></tr>`;
+    r.rows.forEach((x, i) => {
+      h += `<tr><td>${i + 1} (${f(x.sec, 2)} s)</td><td>${x.same}/${x.total}</td><td>${f(x.dist)}</td><td>${f(x.floor)}</td>`
+        + `<td>${f(x.level)} (${x.ref})</td><td>${f(x.ms, 0)}</td><td>${f(x.ms / 1000 / x.sec)}</td><td class="${x.ok ? "ok" : "bad"}">${x.ok ? "ok" : "FAIL"}</td></tr>`;
+    });
+    const sec = r.rows.reduce((a, x) => a + x.sec, 0), ms = r.rows.reduce((a, x) => a + x.ms, 0);
+    h += `</table><p>overall model RTF ${f(ms / 1000 / sec)} (${f(ms, 0)} ms for ${f(sec, 1)} s of audio)</p>`;
+  }
+  document.getElementById("out").innerHTML = h;
+}
+
+document.getElementById("run").onclick = run;
+if (q.get("auto")) run().catch((e) => { log("ERROR " + e.message); window.__result = { error: e.message }; });
+</script>
+</body>
+</html>

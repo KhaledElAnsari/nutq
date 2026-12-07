@@ -1,0 +1,8 @@
+1b40690667e1e9aa1ba5e5234773c799e7e72ea751426e5150423d53c3f24fa2  phontab
+a0b643b155cb6b12628d9e7865b57d9fca0d35844614f2594a5e009c80c80bb4  phondata
+384e5fa6f714ba5356c58008249b78699c31c1ad044b243068d263fb806b7d73  phonindex
+031a105bf6bb2ebcd73a2c579ccfb42469b27266db0078af65ae298fd3588b21  intonations
+72316426e797777fe4df9420935a3b6a79b37d7e3f3948537ba71cd7b21b2541  ar_dict
+1053f74a34af38abb6fbd64b7838dacbc655a687c48ce1bb663d364a127b05de  en_dict
+43f418f8140e5a7bd7096963da20ccba9247f6be1fcdb08cb53dd7967dd72eee  lang/sem/ar
+built from espeak-ng 1.52.0 + data in /opt/homebrew/Caskroom/miniforge/base/envs/nabra/lib/python3.12/site-packages/espeakng_loader/espeak-ng-data

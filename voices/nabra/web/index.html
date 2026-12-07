@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نبرة — نطق عربي داخل المتصفح</title>
+<style>
+  :root{ --bg:#f6f2ea; --card:#fffdf8; --ink:#1f1b16; --muted:#6f655a; --line:#e3dbcd;
+         --accent:#7a3b16; --accent-ink:#fff; --warn:#a4501a; --ok:#2f7a3c; }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14120f; --card:#1d1a16; --ink:#f1ebe0; --muted:#a59a8b; --line:#332d26;
+           --accent:#e0a070; --accent-ink:#1d120a; --warn:#e08a4f; --ok:#7cc48a; } }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+  h1{font:700 44px/1 "Amiri","Noto Naskh Arabic",serif;margin:0}
+  h1 small{font:400 15px system-ui;color:var(--muted);margin-inline-start:10px}
+  .status{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--muted)} .dot.ready{background:var(--ok)} .dot.error{background:var(--warn)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  textarea{width:100%;min-height:180px;resize:vertical;border:0;outline:0;background:transparent;color:var(--ink);font:22px/2 "Amiri","Noto Naskh Arabic",serif}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .grow{flex:1}
+  button,select,input[type=text]{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px}
+  button{font-weight:600;cursor:pointer} button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  input[type=text]{direction:ltr;min-width:200px}
+  label{font-size:14px;color:var(--muted)}
+  details{margin-top:12px;font-size:14px;color:var(--muted)}
+  details .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:10px}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+  .meta{font-size:13px;color:var(--muted);margin-top:6px}
+  .warn{color:var(--warn)}
+  #chunks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  #chunks li{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-radius:10px;border:1px solid transparent;cursor:pointer}
+  #chunks li:hover{border-color:var(--line)}
+  #chunks li.playing{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:var(--accent)}
+  #chunks .txt{flex:1;font:19px/1.9 "Amiri","Noto Naskh Arabic",serif}
+  #chunks .st{font-size:12px;color:var(--muted);min-width:70px;text-align:left;padding-top:6px;direction:ltr}
+  #chunks li.err .st{color:var(--warn)}
+  #chunks .w{border-radius:6px;transition:background .06s} #chunks .w.on{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+  #chunks .ph{display:block;font:12px/1.5 ui-monospace,monospace;color:var(--muted);direction:ltr;text-align:left}
+  pre#log{font-size:12px;color:var(--muted);direction:ltr;text-align:left;white-space:pre-wrap;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>نبرة<small>Nabra-82M · داخل المتصفح</small></h1>
+    <div class="status"><span class="dot" id="dot"></span><span id="stateTxt">لم يُحمَّل النموذج</span></div>
+  </header>
+
+  <section class="card">
+    <div class="row" style="margin-top:0">
+      <label>مجلد النموذج <input type="text" id="base" value="./model/"></label>
+      <label>المعالج <select id="device"><option value="webgpu">WebGPU</option><option value="wasm">CPU (WASM)</option></select></label>
+      <label>الدقة <select id="precision"><option value="fp16">fp16 (156 MB)</option><option value="fp32">fp32 (310 MB، الأدق)</option></select></label>
+      <span class="grow"></span>
+      <button class="primary" id="load">تحميل النموذج</button>
+      <button id="selftest" disabled>اختبار ذاتي</button>
+      <button id="bench" disabled>قياس السرعة</button>
+    </div>
+    <div class="bar"><i id="loadProg"></i></div>
+    <div class="meta" id="loadMeta">التحميل الأول ينزّل الملفات مرة واحدة ثم تُحفظ في المتصفح.</div>
+    <pre id="log"></pre>
+  </section>
+
+  <section class="card">
+    <textarea id="text">إِنَّ الْعِلْمَ نُورٌ يُضِيءُ طَرِيقَ الْإِنْسَانية وَالْكِتَابُ خَيْرُ جَلِيسٍ في الزَمَانِ.</textarea>
+    <div class="meta warn" id="tashkeel" hidden>النص غير مشكول: النطق سيخمّن الحركات (وقد يخطئ). المشكول أدق.</div>
+    <div class="row">
+      <button class="primary" id="go" disabled>استمع</button>
+      <button id="stop" disabled>إيقاف</button>
+      <button id="dl" disabled>تنزيل WAV</button>
+      <label title="Silence between sentences, in seconds (0 = back to back)">الصمت بين الجمل <input type="number" id="gap" min="0" max="2" step="0.1" style="width:4.5em"> ث</label>
+    </div>
+    <details>
+      <summary>إعدادات</summary>
+      <div class="grid">
+        <label>السرعة: <b id="spV">0.90</b><input type="range" id="sp" min="0.6" max="1.6" step="0.05" value="0.9"></label>
+        <label>ع / ح <select id="vocab">
+          <option value="trained">كما دُرِّب النموذج (ع و ح لهما رمزان) — الصحيح</option>
+          <option value="demo">مثل صفحة العرض على HF (خطأ فيها: تُحذف ع و ح)</option></select></label>
+        <label><input type="checkbox" id="shadda" checked> إصلاح الشدة و«ال» (لا تضيع الحركة بعد الشدة، ولا لام «ال» بعد فَ بِ كَ لِ)</label>
+        <label>ض ط ص <select id="emph">
+          <option value="dark" selected>تفخيم الحركة المجاورة (الافتراضي)</option>
+          <option value="plain">بدون (تُنطق د ت س كالأصل)</option></select></label>
+        <label><input type="checkbox" id="breath" checked> حذف النَّفَس قبل أول كلمة</label>
+        <label><input type="checkbox" id="showPh"> إظهار الرموز الصوتية</label>
+      </div>
+    </details>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <ol id="chunks"></ol>
+</main>
+
+<script type="module">
+import { SENTENCE_GAP } from "./nabra-engine.js";
+const $ = (id) => document.getElementById(id);
+const worker = new Worker(new URL("./nabra-worker.js", import.meta.url), { type: "module" });
+let SR = 24000, ac = null, chunks = [], playIdx = -1, runId = 0, srcNode = null, reqId = 0;
+const pending = new Map();
+const FAIL_MSG = "something went wrong, please try again";
+const TASHKEEL = /[ً-ْٰ]/g, LETTER = /[ء-ي]/g;
+const diacritized = (t) => { const l = (t.match(LETTER) || []).length; return l > 0 && (t.match(TASHKEEL) || []).length / l >= 0.2; };
+
+if (!navigator.gpu) { $("device").value = "wasm"; $("device").options[0].disabled = true; }
+$("sp").oninput = () => $("spV").textContent = (+$("sp").value).toFixed(2);
+$("text").oninput = () => $("tashkeel").hidden = !$("text").value.trim() || diacritized($("text").value);
+const log = (s) => { $("log").textContent += s + "\n"; };
+const call = (msg) => new Promise((res, rej) => { const id = ++reqId; pending.set(id, { res, rej }); worker.postMessage({ ...msg, id }); });
+
+worker.onmessage = ({ data: m }) => {
+  if (m.type === "progress") {
+    if (m.stage === "download") {
+      const frac = m.totalBytes ? m.loaded / m.totalBytes : 0;
+      $("loadProg").style.width = ((m.index + frac) / m.total * 100) + "%";
+      $("loadMeta").textContent = `تنزيل ${m.file}` + (m.totalBytes ? ` — ${(m.loaded/2**20).toFixed(0)} / ${(m.totalBytes/2**20).toFixed(0)} MB` : "");
+    } else if (m.stage === "session") $("loadMeta").textContent = `تهيئة ${m.file}…`;
+    return;
+  }
+  const p = pending.get(m.id);
+  if (!p) { if (m.type === "error") log("ERROR: " + m.error); return; }
+  pending.delete(m.id);
+  m.type === "error" ? p.rej(new Error(m.error)) : p.res(m);
+};
+
+const device = () => $("device").value, precision = () => $("precision").value;
+let loadSeconds = null;
+$("load").onclick = async () => {
+  const t0 = performance.now();
+  $("load").disabled = true; $("log").textContent = ""; $("stateTxt").textContent = "جارٍ التحميل…";
+  try {
+    const m = await call({ type: "load", baseUrl: $("base").value, pageUrl: location.href, device: device(), precision: precision() });
+    SR = m.cfg.sample_rate;
+    $("dot").className = "dot ready"; $("stateTxt").textContent = "جاهز"; $("loadProg").style.width = "100%";
+    $("loadMeta").textContent = `جاهز · ${device() === "webgpu" ? "WebGPU" : `WASM (${m.threads} threads)`} · ${precision()} · تحميل ${((performance.now()-t0)/1000).toFixed(1)}ث`;
+    for (const b of ["go", "selftest", "bench"]) $(b).disabled = false;
+    loadSeconds = (performance.now() - t0) / 1000;
+  } catch (e) {
+    $("dot").className = "dot error"; $("stateTxt").textContent = "خطأ"; log("ERROR: " + e.message); $("load").disabled = false;
+  }
+};
+
+async function playBuffer(a) {
+  ac ??= new AudioContext({ sampleRate: SR }); await ac.resume();
+  const b = ac.createBuffer(1, a.length, SR); b.copyToChannel(a, 0);
+  const n = ac.createBufferSource(); n.buffer = b; n.connect(ac.destination); n.start();
+}
+
+async function selfTest(play = true) {
+  $("selftest").disabled = true; log(`self-test (${device()}, ${precision()})…`);
+  let pass = false;
+  try {
+    const { result: r } = await call({ type: "selftest" });
+    pass = true;
+    for (const g of r.g2p) { pass &&= g.ok; log(`g2p ${g.ok ? "OK  " : "FAIL"} ${g.text}`); }
+    for (const m of r.model) {
+      // fp32 durations must equal Python's exactly; fp16 may flip a rounding now and then.
+      // Level: real speech here is ~0.08-0.11; Bayan's WebGPU buzz was 0.006.
+      const exact = m.durSame === m.durTotal;
+      const ok = (precision() === "fp32" ? exact : m.durSame / m.durTotal >= 0.9) && m.lengthOk && m.finite
+        && Math.abs(m.rms - m.rmsRef) / m.rmsRef < 0.25;
+      pass &&= ok;
+      log(`model ${ok ? "OK  " : "FAIL"} durations ${m.durSame}/${m.durTotal} = Python, ${(m.samples/SR).toFixed(2)} s, level ${m.rms.toFixed(3)} (Python ${m.rmsRef}), ${m.ms.toFixed(0)} ms`);
+    }
+    log(`VERDICT: ${pass ? "PASS — playing the longest test sentence, listen" : "FAIL"}`);
+    if (play) playBuffer(r.model[r.model.length - 1].audio);
+  } catch (e) { log("ERROR: " + e.message); pass = false; }
+  $("selftest").disabled = false;
+  return pass;
+}
+$("selftest").onclick = () => selfTest();
+
+async function bench() {
+  $("bench").disabled = true;
+  const texts = [
+    "عَلِيٌّ حَسَنٌ.",
+    "الطَّقْسُ اليَوْمَ مُشْمِسٌ، وَالسَّمَاءُ صَافِيَةٌ تَمَامًا.",
+    "هَلْ يُمْكِنُكَ أَنْ تُرْشِدَنِي إِلَى أَقْرَبِ مَحَطَّةٍ لِلْقِطَارِ مِنْ فَضْلِكَ؟",
+    "اجْتَمَعَ العُلَمَاءُ لِمُنَاقَشَةِ أَحْدَثِ الاكْتِشَافَاتِ فِي مَجَالِ الذَّكَاءِ الاصْطِنَاعِيِّ.",
+  ];
+  log(`benchmark (${device()}, ${precision()}): 1 warm-up, then 3 runs per sentence`);
+  await call({ type: "synth", text: texts[1] });
+  const rows = [];
+  for (const t of texts) {
+    const runs = [];
+    for (let k = 0; k < 3; k++) {
+      const t0 = performance.now();
+      const r = await call({ type: "synth", text: t });
+      runs.push({ wall: performance.now() - t0, model: r.timings.model, g2p: r.timings.g2p, sec: r.audio.length / SR });
+    }
+    const med = (f) => runs.map(f).sort((a, b) => a - b)[1];
+    rows.push({ sec: runs[0].sec, wall: med((x) => x.wall), model: med((x) => x.model), g2p: med((x) => x.g2p) });
+    const x = rows[rows.length - 1];
+    log(`  ${x.sec.toFixed(2)} s audio: ${x.wall.toFixed(0)} ms total (model ${x.model.toFixed(0)}, g2p ${x.g2p.toFixed(1)}) -> RTF ${(x.wall/1000/x.sec).toFixed(3)}`);
+  }
+  const tot = rows.reduce((a, x) => ({ sec: a.sec + x.sec, wall: a.wall + x.wall }), { sec: 0, wall: 0 });
+  log(`  overall RTF ${(tot.wall/1000/tot.sec).toFixed(3)} (below 1 = faster than real time)`);
+  console.table(rows);
+  $("bench").disabled = false;
+  return { rows, rtf: tot.wall / 1000 / tot.sec };
+}
+$("bench").onclick = () => bench();
+
+// ---------- generation ----------
+$("go").onclick = async () => {
+  const text = $("text").value.trim(); if (!text) return;
+  const my = ++runId;
+  stopPlayback();
+  ac ??= new AudioContext({ sampleRate: SR }); await ac.resume();
+  $("go").disabled = true; $("stop").disabled = false; $("dl").disabled = true;
+  const tStart = performance.now();
+  const { chunks: parts } = await call({ type: "split", text });
+  chunks = parts.map((t) => ({ text: t })); render();
+  let gen = 0, aud = 0, failed = false, first = null;
+  for (let i = 0; i < chunks.length; i++) {
+    if (my !== runId) return;
+    setSt(i, "يُولَّد…");
+    try {
+      const t0 = performance.now();
+      const r = await call({ type: "synth", text: chunks[i].text, params: { speed: +$("sp").value, vocab: $("vocab").value, shaddaFix: $("shadda").checked, trimBreath: $("breath").checked, emphatics: $("emph").value } });
+      if (my !== runId) return;
+      first ??= performance.now() - tStart;
+      const g = (performance.now() - t0) / 1000, a = r.audio.length / SR;
+      gen += g; aud += a;
+      Object.assign(chunks[i], { audio: r.audio, words: r.words, phonemes: r.phonemes });
+      renderWords(i);
+      setSt(i, a.toFixed(1) + "s");
+      $("meta").textContent = `${i+1}/${chunks.length} · الصوت ${aud.toFixed(1)}ث · التوليد ${gen.toFixed(2)}ث · RTF ${(gen/aud).toFixed(3)}`
+        + ` · أول صوت بعد ${(first/1000).toFixed(2)}ث`;
+      if (playIdx === -1 || chunks[playIdx]?.waiting) play(playIdx === -1 ? i : playIdx);
+    } catch (e) {
+      if (my !== runId) return;
+      console.error("synthesis failed:", e.message);
+      setSt(i, "خطأ"); $("chunks").children[i].classList.add("err"); $("chunks").children[i].title = e.message;
+      failed = true;
+    }
+    $("prog").style.width = ((i + 1) / chunks.length * 100) + "%";
+  }
+  if (my === runId) {
+    if (failed) $("meta").textContent = FAIL_MSG;
+    $("go").disabled = false; $("dl").disabled = !chunks.some((c) => c.audio);
+  }
+};
+$("stop").onclick = () => { runId++; stopPlayback(); $("go").disabled = false; $("stop").disabled = true; };
+
+$("gap").value = SENTENCE_GAP;
+const gapSec = () => Math.max(0, Number($("gap").value) || 0);
+function play(i, afterPrevious = false) {
+  if (i >= chunks.length) { playIdx = -1; mark(-1); return; }
+  const c = chunks[i];
+  playIdx = i; mark(i);
+  if (!c.audio) { c.waiting = true; return; }
+  c.waiting = false;
+  const buf = ac.createBuffer(1, c.audio.length, SR); buf.copyToChannel(c.audio, 0);
+  srcNode = ac.createBufferSource(); srcNode.buffer = buf; srcNode.connect(ac.destination);
+  srcNode.onended = () => { highlight(i, -1); if (srcNode?.buffer === buf) play(i + 1, true); };
+  const t0 = ac.currentTime + 0.02 + (afterPrevious ? gapSec() : 0), node = srcNode;  // silence between sentences
+  srcNode.start(t0);
+  // Word highlight from the model's own durations (exact frames; no lead correction needed).
+  const tick = () => {
+    if (srcNode !== node || !c.words) return;
+    const pos = ac.currentTime - t0 - (ac.outputLatency || 0);
+    highlight(i, c.words.findIndex((w) => w.end > w.start && pos >= w.start && pos < w.end));
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function highlight(i, k) {
+  const spans = $("chunks").children[i]?.querySelectorAll(".w") || [];
+  spans.forEach((s, j) => s.classList.toggle("on", j === k));
+}
+function stopPlayback() { document.querySelectorAll("#chunks .w.on").forEach((s) => s.classList.remove("on")); if (srcNode) { srcNode.onended = null; try { srcNode.stop(); } catch {} } srcNode = null; playIdx = -1; mark(-1); }
+function render() {
+  $("chunks").innerHTML = ""; $("prog").style.width = "0";
+  chunks.forEach((c, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="txt"></span><span class="st">…</span>`;
+    li.querySelector(".txt").textContent = c.text;
+    li.onclick = () => { stopPlayback(); play(i); };
+    $("chunks").appendChild(li);
+  });
+}
+// one span per word the engine timed (words with a letter or digit; punctuation-only chunks stay plain)
+function renderWords(i) {
+  const c = chunks[i], txt = $("chunks").children[i].querySelector(".txt");
+  txt.textContent = "";
+  let k = 0;
+  c.text.trim().split(/\s+/u).forEach((w, j) => {
+    if (j) txt.append(" ");
+    if (/\p{L}|\p{N}/u.test(w) && k < c.words.length) {
+      const s = Object.assign(document.createElement("span"), { className: "w", textContent: w });
+      const t = c.words[k++]; s.title = `${t.start.toFixed(2)}–${t.end.toFixed(2)} s`;
+      txt.append(s);
+    } else txt.append(w);
+  });
+  if ($("showPh").checked) txt.append(Object.assign(document.createElement("span"), { className: "ph", textContent: c.phonemes }));
+}
+const setSt = (i, s) => { $("chunks").children[i].querySelector(".st").textContent = s; };
+const mark = (i) => [...$("chunks").children].forEach((li, j) => li.classList.toggle("playing", j === i));
+
+$("dl").onclick = () => {
+  const gap = new Float32Array(Math.round(SR * gapSec())), parts = [];
+  for (const c of chunks) if (c.audio) parts.push(...(parts.length ? [gap] : []), c.audio);
+  const n = parts.reduce((s, a) => s + a.length, 0), pcm = new Int16Array(n);
+  let o = 0; for (const a of parts) for (let j = 0; j < a.length; j++) pcm[o++] = Math.max(-1, Math.min(1, a[j])) * 32767;
+  const b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (p, s) => [...s].forEach((ch, i) => v.setUint8(p + i, ch.charCodeAt(0)));
+  w(0,"RIFF"); v.setUint32(4,36+n*2,true); w(8,"WAVE"); w(12,"fmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,SR,true); v.setUint32(28,SR*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,n*2,true);
+  new Int16Array(b, 44).set(pcm);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([b], { type: "audio/wav" })); a.download = "nabra.wav"; a.click();
+};
+
+// ?auto=1[&device=webgpu|wasm][&precision=fp16|fp32]: load, self-test, benchmark and read the text box,
+// then leave a summary in window.__result (used by export/run_in_chrome.mjs).
+const qp = new URLSearchParams(location.search);
+if (qp.get("auto")) (async () => {
+  if (qp.get("device")) $("device").value = qp.get("device");
+  if (qp.get("precision")) $("precision").value = qp.get("precision");
+  await $("load").onclick();
+  if (loadSeconds === null) { window.__result = { error: $("log").textContent }; return; }
+  const selftest = await selfTest(false);
+  const b = await bench();
+  const t0 = performance.now();
+  const { chunks: parts } = await call({ type: "split", text: $("text").value });
+  const read = [];
+  for (const t of parts) {
+    const r = await call({ type: "synth", text: t });
+    read.push({ text: t, seconds: r.audio.length / SR, aligned: r.aligned,
+                words: r.words.map((w) => [w.text, +w.start.toFixed(3), +w.end.toFixed(3)]) });
+  }
+  window.__result = { device: device(), precision: precision(), loadSeconds, selftest, rtf: b.rtf, bench: b.rows,
+                      readMs: performance.now() - t0, read };
+})();
+</script>
+</body>
+</html>

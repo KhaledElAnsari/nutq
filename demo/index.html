@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutq · Arabic text-to-speech in your browser</title>
+<meta name="description" content="Nutq (نُطق) runs Arabic text-to-speech on your device, in the browser, with word timings. No server. Four open voices, one npm package.">
+<meta property="og:title" content="Nutq · Arabic text-to-speech in your browser">
+<meta property="og:description" content="Arabic TTS that runs on your device, with word timings. No server.">
+<meta property="og:image" content="https://nutq.khaledelansari.com/brand/nutqtts-logo-1200.png">
+<meta property="og:url" content="https://nutq.khaledelansari.com/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0B1224">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@400;600&display=swap" crossorigin>
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="https://nutq.khaledelansari.com/">
+      <picture>
+        <source srcset="brand/nutqtts-horizontal.svg" media="(prefers-color-scheme: dark)">
+        <img src="brand/nutqtts-horizontal-light.svg" alt="نطق — Arabic Text to Speech" width="288" height="112">
+      </picture>
+    </a>
+    <nav>
+      <a href="#use">Use it</a>
+      <a href="#voices">Voices</a>
+      <a href="docs.html">Docs</a>
+      <a href="https://github.com/KhaledElAnsari/nutq">GitHub</a>
+      <a href="https://huggingface.co/nutq-tts">Hugging Face</a>
+      <a href="https://www.npmjs.com/package/nutq">npm</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Arabic speech, <em>made on your device</em>.</h1>
+    <p>Nutq runs Arabic text-to-speech models in the browser, with the timing of every word. Nothing is sent to a server:
+      the voice downloads once, then works offline.</p>
+  </div>
+
+  <div class="card demo">
+    <div class="settings">
+      <div class="options">
+        <label>Precision
+          <select id="precision" title="fp16: half the download. fp32: exact, twice the size.">
+            <option value="fp16">fp16 (smaller)</option>
+            <option value="fp32">fp32 (exact)</option>
+          </select>
+        </label>
+        <label>Device
+          <select id="device">
+            <option value="webgpu">WebGPU</option>
+            <option value="wasm">CPU (WebAssembly)</option>
+          </select>
+        </label>
+        <label id="speaker-row" hidden>Speaker
+          <select id="speaker">
+            <option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option>
+          </select>
+        </label>
+      </div>
+      <p class="note"><b>Note:</b> first play downloads the whole files of the model, then it is cached.</p>
+    </div>
+    <div class="voices" id="voices" role="radiogroup" aria-label="Voice"></div>
+    <p class="note" id="voice-note"></p>
+    <textarea id="text" aria-label="Arabic text" dir="rtl" lang="ar" spellcheck="false"></textarea>
+    <div class="count" id="count"></div>
+    <div class="controls">
+      <label>Speed
+        <input id="speed" type="range" min="0.6" max="1.6" step="0.1" value="1">
+        <output id="speed-out">1.0×</output>
+      </label>
+      <label title="Silence between sentences">Pause
+        <select id="gap">
+          <option value="0">none</option>
+          <option value="0.1">0.1 s</option>
+          <option value="0.2" selected>0.2 s</option>
+          <option value="0.3">0.3 s</option>
+          <option value="0.5">0.5 s</option>
+        </select>
+      </label>
+      <div class="buttons">
+        <button class="secondary" id="stop" type="button" disabled>Stop</button>
+        <button class="secondary" id="regenerate" type="button" hidden title="Make a new take of this text">Regenerate · أعد التوليد</button>
+        <button class="primary" id="play" type="button">Listen · استمع</button>
+      </div>
+    </div>
+    <div class="status"><progress id="bar" max="1" hidden></progress><span id="status"></span></div>
+    <div class="words" id="words" dir="rtl" lang="ar" aria-live="polite"></div>
+  </div>
+
+  <section id="why">
+    <h2>Why Nutq</h2>
+    <div class="points">
+      <div><strong>On device</strong><p>The model runs in your browser with WebGPU or WebAssembly. Your text stays with you.</p></div>
+      <div><strong>Word timings</strong><p>Every word comes with its start and end, from the model itself. Highlight as you read.</p></div>
+      <div><strong>Benchmarked and enhanced</strong><p>Open models built for servers, tuned to run in the browser with better quality, and measured against the originals.</p></div>
+    </div>
+  </section>
+
+  <section id="use">
+    <h2>Use it in your app</h2>
+<pre class="code"><code><button class="copy" type="button" data-copy="npm install nutq" aria-label="Copy" title="Copy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button><span class="f">npm</span> install nutq</code></pre>
+<pre class="code"><code><span class="k">import</span> { createVoice } <span class="k">from</span> <span class="s">"nutq"</span>;
+
+<span class="k">const</span> voice = <span class="k">await</span> <span class="f">createVoice</span>(<span class="s">"kareem"</span>);   <span class="c">// downloads once, then cached</span>
+<span class="k">const</span> { audio, sampleRate, words } = <span class="k">await</span> voice.<span class="f">synthesize</span>(<span class="s">"السَّلَامُ عَلَيْكُمْ"</span>);
+<span class="c">// audio: Float32Array · words: [{ text, start, end }] in seconds</span></code></pre>
+    <p>Long text? <code>for await (const part of voice.stream(text))</code> gives you each sentence as soon as it
+      is ready. Options and details are in the <a href="docs.html">docs</a>.</p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="flow" role="img" aria-label="You type Arabic text, your browser turns it into speech, and you hear it with each word highlighted. The voice downloads once, then works offline.">
+      <div class="node" style="grid-area: t"><strong><b class="num">1</b>✍️ You type</strong><span>any Arabic text</span></div>
+      <div class="arrow" style="grid-area: a1"></div>
+      <div class="node model" style="grid-area: m"><strong><b class="num">3</b>💻 Your browser speaks it</strong><span>right on your device</span></div>
+      <div class="arrow" style="grid-area: a2"></div>
+      <div class="node" style="grid-area: o"><strong><b class="num">4</b>🔊 You listen</strong><span>and follow each word as it is said</span></div>
+      <div class="arrow feed" style="grid-area: da"></div>
+      <div class="node side" style="grid-area: dl"><strong><b class="num">2</b>⬇️ The voice downloads once</strong><span>the first time only, then it works offline</span></div>
+    </div>
+    <p>Nothing you type leaves your device.</p>
+  </section>
+
+  <section id="voices">
+    <h2>Voices</h2>
+    <div class="table">
+      <table>
+        <thead><tr><th>Model</th><th>Details</th><th>Download</th><th>Licence</th></tr></thead>
+        <tbody>
+          <tr><td>Kareem</td><td><a href="https://huggingface.co/nutq-tts/piper-ar_JO-kareem-medium-ONNX">Piper ar_JO-kareem-medium</a> (VITS). Diacritizes by itself. Fastest.</td><td>37 MB</td><td>MIT</td></tr>
+          <tr><td>nipponjo</td><td><a href="https://huggingface.co/nutq-tts/tts-arabic-nipponjo-ONNX">Mixer-TTS-128 + Vocos</a>, four speakers.</td><td>39 MB</td><td>CC BY-NC 4.0 (non-commercial)</td></tr>
+          <tr><td>Nabra</td><td><a href="https://huggingface.co/nutq-tts/Nabra-82M-ONNX">Nabra-82M</a> (Kokoro, Modern Standard Arabic). Needs diacritized text.</td><td>156 MB</td><td>Apache-2.0</td></tr>
+          <tr><td>Bayan</td><td><a href="https://huggingface.co/nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX">Bayan Arabic TTS v1.0</a> (MagpieTTS), voice «مراد». Needs WebGPU.</td><td>708 MB</td><td>NVIDIA Open Model License</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nutq is open source under the <a href="https://github.com/KhaledElAnsari/nutq/blob/main/LICENSE">Apache-2.0</a>
+      licence. The original models have their own licences: learn more about them
+      <a href="https://github.com/KhaledElAnsari/nutq/blob/main/NOTICE.md">here</a>.</p>
+  </section>
+
+  <footer>
+    Nutq is a personal project by <a href="https://khaledelansari.com">Khaled Al-Ansari</a> ·
+    <a href="https://github.com/KhaledElAnsari/nutq">GitHub</a> ·
+    <a href="https://huggingface.co/nutq-tts">Hugging Face</a> ·
+    <a href="https://www.npmjs.com/package/nutq">npm</a>
+  </footer>
+</div>
+<script>window.NUTQ_DEMO = { voices: ["kareem", "nipponjo", "nabra", "bayan"], maxLength: 2000 };</script>
+<script type="module" src="assets/demo.js"></script>
+<script type="module" src="assets/copy.js"></script>
+</body>
+</html>

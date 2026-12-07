@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nabra — NaN debug</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:24px} pre{white-space:pre-wrap;font-size:12px}</style>
+</head>
+<body>
+<h1>Nabra — where does NaN start?</h1>
+<p>Needs <code>model/_debug.onnx</code> + <code>_debug.json</code> from <code>tools/debug_nan_graph.py</code>.
+Runs the text until the waveform is non-finite, then lists the first internal tensors with NaN/Inf, and the
+largest values of a good take for comparison. <code>?device=webgpu&amp;max=60&amp;auto=1</code></p>
+<pre id="log"></pre>
+<script type="module">
+import * as ort from "../vendor/ort/ort.webgpu.min.mjs";
+import { NabraEngine } from "../nabra-engine.js";
+
+ort.env.wasm.wasmPaths = new URL("../vendor/ort/", import.meta.url).href;
+const q = new URLSearchParams(location.search);
+const TEXT = q.get("text") || "إِنَّ الْعِلْمَ نُورٌ يُضِيءُ طَرِيقَ الْإِنْسَانية وَالْكِتَابُ خَيْرُ جَلِيسٍ في الزَمَانِ.";
+const log = (s) => { document.getElementById("log").textContent += s + "\n"; console.log(s); };
+const f16 = (h) => { const s = h >> 15, e = (h >> 10) & 31, f = h & 1023;
+  return (s ? -1 : 1) * (e === 0 ? f / 1024 * 2 ** -14 : e === 31 ? (f ? NaN : Infinity) : (1 + f / 1024) * 2 ** (e - 15)); };
+function stats(t) {
+  const d = t.data, half = t.type === "float16" && d instanceof Uint16Array;
+  let nan = 0, inf = 0, max = 0;
+  for (let i = 0; i < d.length; i++) {
+    const v = half ? f16(d[i]) : d[i];
+    if (Number.isNaN(v)) nan++; else if (!Number.isFinite(v)) inf++; else max = Math.max(max, Math.abs(v));
+  }
+  return { nan, inf, max, n: d.length, type: t.type };
+}
+
+async function run() {
+  const base = new URL("../model/", location.href).href;
+  const e = new NabraEngine(ort);
+  await e.load({ baseUrl: base, device: "wasm", precision: "fp32" }); // for G2P + voice only
+  const picked = await (await fetch(base + "_debug.json")).json();
+  const sess = await ort.InferenceSession.create(base + "_debug.onnx", { executionProviders: [q.get("device") || "webgpu"] });
+  const p = e.prepare(TEXT);
+  const feeds = () => ({
+    input_ids: new ort.Tensor("int64", BigInt64Array.from(p.ids, BigInt), [1, p.ids.length]),
+    style: new ort.Tensor("float32", e.styleFor(p.phonemes).slice(), [1, 256]),
+    speed: new ort.Tensor("float32", new Float32Array([1]), [1]),
+  });
+  let good = null, bad = null;
+  const max = +(q.get("max") || 60);
+  for (let k = 1; k <= max && !bad; k++) {
+    const out = await sess.run(feeds());
+    const w = stats(out.waveform);
+    if (w.nan || w.inf) { bad = out; log(`take ${k}: waveform non-finite (${w.nan} NaN)`); }
+    else if (!good) good = out;
+  }
+  if (!bad) { log(`no broken take in ${max} runs`); window.__result = { broken: false }; return; }
+  const rows = [];
+  for (const p of picked) {
+    const b = stats(bad[p.name]), g = good ? stats(good[p.name]) : null;
+    rows.push({ ...p, bad: b, goodMax: g?.max });
+  }
+  const firstBad = rows.findIndex((r) => r.bad.nan || r.bad.inf);
+  log(`first non-finite tensor: #${firstBad} of ${rows.length}`);
+  for (const r of rows.slice(Math.max(0, firstBad - 6), firstBad + 6))
+    log(`  ${r.op.padEnd(22)} ${r.node.padEnd(60)} ${r.bad.type} nan ${r.bad.nan} inf ${r.bad.inf} / ${r.bad.n}  max(bad) ${r.bad.max.toExponential(2)}  max(good) ${r.goodMax?.toExponential(2)}`);
+  // tensors close to the fp16 limit in the good take
+  const near = rows.filter((r) => r.bad.type === "float16" && r.goodMax > 2e4).map((r) => `${r.node} ${r.goodMax.toExponential(2)}`);
+  log("fp16 tensors above 2e4 in a good take: " + (near.join(" | ") || "none"));
+  window.__result = { broken: true, firstBad, rows: rows.slice(Math.max(0, firstBad - 6), firstBad + 6) };
+}
+if (q.get("auto")) run().catch((err) => { log("ERROR " + err.message); window.__result = { error: err.message }; });
+</script>
+</body>
+</html>

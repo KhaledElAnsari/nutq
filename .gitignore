@@ -1,6 +1,6 @@
 # Model weights and exports: published on Hugging Face (nutq-tts), not in git
-**/model/
-**/original/
+**/model
+**/original
 *.onnx
 *.nemo
 *.pth
@@ -14,7 +14,7 @@ dist/
 node_modules/
 
 # onnxruntime-web is fetched, not committed (tools/fetch-ort.sh)
-**/vendor/ort/
+**/vendor/ort
 
 # Python
 __pycache__/
