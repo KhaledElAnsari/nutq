@@ -2,8 +2,8 @@
 // Shared by the site (all voices) and the Hugging Face Space (one voice); the page sets window.NUTQ_DEMO.
 //
 // Listen generates the audio; once it is there, the same button replays it without generating again. Regenerate
-// makes a new take on purpose. Any change to the text or a setting (voice, device, precision, speed, speaker) means
-// the kept audio no longer matches, so the button goes back to Listen.
+// makes a new take on purpose. Any change to the text or a setting (voice, device, precision, speed, pause, speaker)
+// means the kept audio no longer matches, so the button goes back to Listen.
 import { createVoice, VOICES, defaultDevice } from "../nutq/src/index.js";
 
 const cfg = { voices: Object.keys(VOICES), maxLength: 2000, ...(window.NUTQ_DEMO || {}) };
@@ -21,7 +21,7 @@ const $ = (id) => document.getElementById(id);
 const els = {
   voices: $("voices"), text: $("text"), play: $("play"), regenerate: $("regenerate"), stop: $("stop"),
   status: $("status"), bar: $("bar"), words: $("words"), device: $("device"), precision: $("precision"),
-  speed: $("speed"), speedOut: $("speed-out"), speaker: $("speaker"), speakerRow: $("speaker-row"),
+  speed: $("speed"), speedOut: $("speed-out"), gap: $("gap"), speaker: $("speaker"), speakerRow: $("speaker-row"),
   count: $("count"), note: $("voice-note"),
 };
 
@@ -44,6 +44,7 @@ function options() {
   // The slider is relative to each voice's own default pace (Nabra reads at 0.9).
   const o = { speed: Number(els.speed?.value || 1) * (selected === "nabra" ? 0.9 : 1) };
   if (VOICES[selected].speakers && els.speaker) o.speaker = Number(els.speaker.value);
+  if (els.gap) o.sentenceGap = Number(els.gap.value);  // silence between sentences (the package default is 0.2 s)
   return o;
 }
 
@@ -279,6 +280,7 @@ els.device?.addEventListener("change", () => {
 });
 els.precision?.addEventListener("change", () => { renderVoices(); refresh(); });
 els.speaker?.addEventListener("change", refresh);
+els.gap?.addEventListener("change", refresh);
 els.speed?.addEventListener("input", () => { els.speedOut.textContent = `${Number(els.speed.value).toFixed(1)}×`; refresh(); });
 renderVoices();
 refresh();
