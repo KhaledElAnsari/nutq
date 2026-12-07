@@ -44,26 +44,36 @@
   </div>
 
   <div class="card demo">
+    <div class="settings">
+      <div class="options">
+        <label>Precision
+          <select id="precision" title="fp16: half the download. fp32: exact, twice the size.">
+            <option value="fp16">fp16 (smaller)</option>
+            <option value="fp32">fp32 (exact)</option>
+          </select>
+        </label>
+        <label>Device
+          <select id="device">
+            <option value="webgpu">WebGPU</option>
+            <option value="wasm">CPU (WebAssembly)</option>
+          </select>
+        </label>
+        <label id="speaker-row" hidden>Speaker
+          <select id="speaker">
+            <option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option>
+          </select>
+        </label>
+      </div>
+      <p class="note"><b>Note:</b> first play downloads the whole files of the model, then it is cached.</p>
+    </div>
     <div class="voices" id="voices" role="radiogroup" aria-label="Voice"></div>
     <p class="note" id="voice-note"></p>
     <textarea id="text" aria-label="Arabic text" dir="rtl" lang="ar" spellcheck="false"></textarea>
     <div class="count" id="count"></div>
     <div class="controls">
-      <label>Device
-        <select id="device">
-          <option value="webgpu">WebGPU</option>
-          <option value="wasm">CPU (WebAssembly)</option>
-        </select>
-      </label>
       <label>Speed
         <input id="speed" type="range" min="0.6" max="1.6" step="0.1" value="1">
         <output id="speed-out">1.0×</output>
-      </label>
-      <label>Precision
-        <select id="precision" title="fp16: half the download. fp32: exact, twice the size.">
-          <option value="fp16">fp16 (smaller)</option>
-          <option value="fp32">fp32 (exact)</option>
-        </select>
       </label>
       <label title="Silence between sentences">Pause
         <select id="gap">
@@ -72,11 +82,6 @@
           <option value="0.2" selected>0.2 s</option>
           <option value="0.3">0.3 s</option>
           <option value="0.5">0.5 s</option>
-        </select>
-      </label>
-      <label id="speaker-row" hidden>Speaker
-        <select id="speaker">
-          <option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option>
         </select>
       </label>
       <div class="buttons">
@@ -114,8 +119,8 @@ const { audio, sampleRate, words } = await voice.synthesize("السَّلَام�
         <thead><tr><th>Voice</th><th>Model</th><th>Download</th><th>Licence</th></tr></thead>
         <tbody>
           <tr><td>Kareem</td><td><a href="https://huggingface.co/nutq-tts/piper-ar_JO-kareem-medium-ONNX">Piper ar_JO-kareem-medium</a> (VITS). Diacritizes by itself. Fastest.</td><td>37 MB</td><td>MIT</td></tr>
-          <tr><td>Nabra</td><td><a href="https://huggingface.co/nutq-tts/Nabra-82M-ONNX">Nabra-82M</a> (Kokoro, Modern Standard Arabic). Needs diacritized text.</td><td>156 MB</td><td>Apache-2.0</td></tr>
           <tr><td>nipponjo</td><td><a href="https://huggingface.co/nutq-tts/tts-arabic-nipponjo-ONNX">Mixer-TTS-128 + Vocos</a>, four speakers.</td><td>39 MB</td><td>CC BY-NC 4.0 (non-commercial)</td></tr>
+          <tr><td>Nabra</td><td><a href="https://huggingface.co/nutq-tts/Nabra-82M-ONNX">Nabra-82M</a> (Kokoro, Modern Standard Arabic). Needs diacritized text.</td><td>156 MB</td><td>Apache-2.0</td></tr>
           <tr><td>Bayan</td><td><a href="https://huggingface.co/nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX">Bayan Arabic TTS v1.0</a> (MagpieTTS), voice «مراد». Needs WebGPU.</td><td>645 MB</td><td>NVIDIA Open Model License</td></tr>
         </tbody>
       </table>
@@ -131,7 +136,7 @@ const { audio, sampleRate, words } = await voice.synthesize("السَّلَام�
     <a href="https://www.npmjs.com/package/nutq">npm</a>
   </footer>
 </div>
-<script>window.NUTQ_DEMO = { voices: ["kareem", "nabra", "nipponjo", "bayan"], maxLength: 2000 };</script>
+<script>window.NUTQ_DEMO = { voices: ["kareem", "nipponjo", "nabra", "bayan"], maxLength: 2000 };</script>
 <script type="module" src="assets/demo.js"></script>
 </body>
 </html>

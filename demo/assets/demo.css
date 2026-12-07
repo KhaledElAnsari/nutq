@@ -63,6 +63,10 @@ header.top nav a:hover { color: var(--text); }
 .voice span { color: var(--muted); font-size: 0.85rem; }
 .voice[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .note { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; min-height: 1.4em; }
+.settings { margin-bottom: 12px; }
+.settings .options { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.settings label, .controls label { color: var(--muted); font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
+.settings .note { margin: 6px 0 0; min-height: 0; }
 
 textarea {
   width: 100%; min-height: 120px; resize: vertical; padding: 14px; border-radius: 10px;
@@ -73,7 +77,6 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .count { color: var(--muted); font-size: 0.8rem; text-align: end; margin-top: 4px; }
 
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 12px; }
-.controls label { color: var(--muted); font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
 select, input[type="range"] { accent-color: var(--accent); }
 select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }
 .buttons { margin-inline-start: auto; display: flex; gap: 10px; }

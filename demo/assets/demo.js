@@ -3,7 +3,8 @@
 //
 // Listen generates the audio; once it is there, the same button replays it without generating again. Regenerate
 // makes a new take on purpose. Any change to the text or a setting (voice, device, precision, speed, pause, speaker)
-// means the kept audio no longer matches, so the button goes back to Listen.
+// means the kept audio no longer matches, so the button goes back to Listen. The precision picker applies to every
+// voice: the voice buttons show their sizes for it.
 import { createVoice, VOICES, defaultDevice } from "../nutq/src/index.js";
 
 const cfg = { voices: Object.keys(VOICES), maxLength: 2000, ...(window.NUTQ_DEMO || {}) };
@@ -64,7 +65,7 @@ function renderVoices() {
     b.setAttribute("aria-checked", String(name === selected));
     b.innerHTML = `<strong></strong><span></span>`;
     b.querySelector("strong").textContent = v.name;
-    b.querySelector("span").textContent = v.download[name === selected ? precision() : "fp16"] ?? Object.values(v.download)[0];
+    b.querySelector("span").textContent = v.download[precision()] ?? Object.values(v.download)[0];
     b.addEventListener("click", () => selectVoice(name));
     els.voices.append(b);
   }
@@ -74,8 +75,7 @@ function selectVoice(name) {
   if (name === selected) return;
   stop();
   if (!els.text.value.trim() || cfg.voices.some((n) => sampleFor(n) === els.text.value)) els.text.value = sampleFor(name);
-  selected = name;
-  if (els.precision) els.precision.value = VOICES[name].precision[device()];
+  selected = name;  // the precision picker is shared by all voices: it keeps its value
   renderVoices();
   refresh();
 }
@@ -84,7 +84,9 @@ function refresh() {
   const v = VOICES[selected];
   const size = v.download[precision()] ?? Object.values(v.download)[0];
   const ready = loaded?.key === voiceKey();
-  els.note.textContent = `${v.description} ${ready ? "Loaded." : `First play downloads ${size}, then it is cached.`}`;
+  // With a precision picker the download note sits under it, and each voice button shows its size.
+  const download = els.precision ? "" : `First play downloads ${size}, then it is cached.`;
+  els.note.textContent = `${v.description} ${ready ? "Loaded." : download}`.trim();
   if (els.speakerRow) els.speakerRow.hidden = !v.speakers;
   if (els.count) els.count.textContent = `${els.text.value.length} / ${cfg.maxLength}`;
   updateButtons();
@@ -273,11 +275,7 @@ if (els.device && !navigator.gpu) {
 }
 if (els.device && VOICES[selected].device) els.device.value = VOICES[selected].device;
 if (els.precision) els.precision.value = VOICES[selected].precision[device()];
-els.device?.addEventListener("change", () => {
-  if (els.precision) els.precision.value = VOICES[selected].precision[device()];
-  renderVoices();
-  refresh();
-});
+els.device?.addEventListener("change", refresh);
 els.precision?.addEventListener("change", () => { renderVoices(); refresh(); });
 els.speaker?.addEventListener("change", refresh);
 els.gap?.addEventListener("change", refresh);
