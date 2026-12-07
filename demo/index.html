@@ -39,7 +39,7 @@
 
   <div class="hero">
     <h1>Arabic speech, <em>made on your device</em>.</h1>
-    <p>Nutq runs Arabic text-to-speech in the browser, with the timing of every word. Nothing is sent to a server:
+    <p>Nutq runs Arabic text-to-speech models in the browser, with the timing of every word. Nothing is sent to a server:
       the voice downloads once, then works offline.</p>
   </div>
 
@@ -94,11 +94,14 @@
     <div class="words" id="words" dir="rtl" lang="ar" aria-live="polite"></div>
   </div>
 
-  <div class="points">
-    <div><strong>On device</strong><p>The model runs in your browser with WebGPU or WebAssembly. Your text stays with you.</p></div>
-    <div><strong>Word timings</strong><p>Every word comes with its start and end, from the model itself. Highlight as you read.</p></div>
-    <div><strong>Checked against the originals</strong><p>Each port is compared with the original Python model: same phonemes, same durations.</p></div>
-  </div>
+  <section id="why">
+    <h2>Why Nutq</h2>
+    <div class="points">
+      <div><strong>On device</strong><p>The model runs in your browser with WebGPU or WebAssembly. Your text stays with you.</p></div>
+      <div><strong>Word timings</strong><p>Every word comes with its start and end, from the model itself. Highlight as you read.</p></div>
+      <div><strong>Benchmarked and enhanced</strong><p>Open models built for servers, tuned to run in the browser with better quality, and measured against the originals.</p></div>
+    </div>
+  </section>
 
   <section id="use">
     <h2>Use it in your app</h2>
@@ -112,11 +115,25 @@
       is ready. Options and details are in the <a href="https://github.com/KhaledElAnsari/nutq/tree/main/packages/nutq">package README</a>.</p>
   </section>
 
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="flow" role="img" aria-label="You type Arabic text, your browser turns it into speech, and you hear it with each word highlighted. The voice downloads once, then works offline.">
+      <div class="node" style="grid-area: t"><strong><b class="num">1</b>✍️ You type</strong><span>any Arabic text</span></div>
+      <div class="arrow" style="grid-area: a1"></div>
+      <div class="node model" style="grid-area: m"><strong><b class="num">3</b>💻 Your browser speaks it</strong><span>right on your device</span></div>
+      <div class="arrow" style="grid-area: a2"></div>
+      <div class="node" style="grid-area: o"><strong><b class="num">4</b>🔊 You listen</strong><span>and follow each word as it is said</span></div>
+      <div class="arrow feed" style="grid-area: da"></div>
+      <div class="node side" style="grid-area: dl"><strong><b class="num">2</b>⬇️ The voice downloads once</strong><span>the first time only, then it works offline</span></div>
+    </div>
+    <p>Nothing you type leaves your device.</p>
+  </section>
+
   <section id="voices">
     <h2>Voices</h2>
     <div class="table">
       <table>
-        <thead><tr><th>Voice</th><th>Model</th><th>Download</th><th>Licence</th></tr></thead>
+        <thead><tr><th>Model</th><th>Details</th><th>Download</th><th>Licence</th></tr></thead>
         <tbody>
           <tr><td>Kareem</td><td><a href="https://huggingface.co/nutq-tts/piper-ar_JO-kareem-medium-ONNX">Piper ar_JO-kareem-medium</a> (VITS). Diacritizes by itself. Fastest.</td><td>37 MB</td><td>MIT</td></tr>
           <tr><td>nipponjo</td><td><a href="https://huggingface.co/nutq-tts/tts-arabic-nipponjo-ONNX">Mixer-TTS-128 + Vocos</a>, four speakers.</td><td>39 MB</td><td>CC BY-NC 4.0 (non-commercial)</td></tr>
@@ -125,8 +142,9 @@
         </tbody>
       </table>
     </div>
-    <p>Each model keeps its author's licence; the links credit the original models. The G2P code of Kareem and Nabra
-      is GPL-3.0, the rest of Nutq is Apache-2.0 (<a href="https://github.com/KhaledElAnsari/nutq/blob/main/NOTICE.md">details</a>).</p>
+    <p>Nutq is open source under the <a href="https://github.com/KhaledElAnsari/nutq/blob/main/LICENSE">Apache-2.0</a>
+      licence. The original models have their own licences: learn more about them
+      <a href="https://github.com/KhaledElAnsari/nutq/blob/main/NOTICE.md">here</a>.</p>
   </section>
 
   <footer>
