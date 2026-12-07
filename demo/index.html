@@ -102,12 +102,12 @@
 
   <section id="use">
     <h2>Use it in your app</h2>
-<pre><code>npm install nutq</code></pre>
-<pre><code>import { createVoice } from "nutq";
+<pre class="code"><code><span class="c">$</span> <span class="f">npm</span> install nutq</code></pre>
+<pre class="code"><code><span class="k">import</span> { createVoice } <span class="k">from</span> <span class="s">"nutq"</span>;
 
-const voice = await createVoice("kareem");          // downloads once, then cached
-const { audio, sampleRate, words } = await voice.synthesize("السَّلَامُ عَلَيْكُمْ");
-// audio: Float32Array · words: [{ text, start, end }] in seconds</code></pre>
+<span class="k">const</span> voice = <span class="k">await</span> <span class="f">createVoice</span>(<span class="s">"kareem"</span>);   <span class="c">// downloads once, then cached</span>
+<span class="k">const</span> { audio, sampleRate, words } = <span class="k">await</span> voice.<span class="f">synthesize</span>(<span class="s">"السَّلَامُ عَلَيْكُمْ"</span>);
+<span class="c">// audio: Float32Array · words: [{ text, start, end }] in seconds</span></code></pre>
     <p>Long text? <code>for await (const part of voice.stream(text))</code> gives you each sentence as soon as it
       is ready. Options and details are in the <a href="https://github.com/KhaledElAnsari/nutq/tree/main/packages/nutq">package README</a>.</p>
   </section>

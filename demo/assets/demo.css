@@ -107,6 +107,15 @@ pre {
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto;
   font: 0.9rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr;
 }
+/* Code sample colours: keyword, string, function, comment. */
+pre.code { --k: #c4b5fd; --s: #86efac; --f: #7dd3fc; --c: #64748b; }
+@media (prefers-color-scheme: light) {
+  pre.code { --k: #7c3aed; --s: #15803d; --f: #0369a1; --c: #64748b; }
+}
+pre.code .k { color: var(--k); }
+pre.code .s { color: var(--s); }
+pre.code .f { color: var(--f); }
+pre.code .c { color: var(--c); font-style: italic; }
 .table { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
