@@ -66,6 +66,8 @@ repo, licence, sample rate and default precision.
 
 Options per call (`synthesize(text, options)` / `stream(text, options)`):
 
+- every voice: `sentenceGap` (0.2): seconds of silence between sentences; 0 for none. In `stream()` each sentence
+  after the first starts with it (word times included), so parts played one after another keep it.
 - `kareem`: `speed` (1), `noiseScale`, `noiseW`, `tashkeel` (true)
 - `nabra`: `speed` (0.9)
 - `nipponjo`: `speed` (1), `speaker` (0–3)

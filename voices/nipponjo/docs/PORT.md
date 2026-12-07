@@ -89,8 +89,9 @@ The inputs and defaults follow `tts_arabic/models/tts_models.py`:
 - Vocoder: `mel_spec` + `denoise` (0.005, the Python default) → `[1, samples]` at 22,050 Hz.
 - Output is peak-normalized to 0.9 with the same 1e-5 epsilon as the Python package.
 - These values come from `tts_models.py` and were not tuned.
-- No sentence splitting: the whole text goes to the model in one call (Bayan, Nabra and Kareem read one sentence
-  at a time).
+- One model call per sentence (split at . ! ? ؟ … and line breaks), like the other voices, so the first sentence
+  plays sooner on long texts and sentences get the same 0.2 s of silence between them (`sentenceGap`). The model
+  still makes its own pause at a full stop.
 - Feeds the model doesn't declare are left out, so variants without pitch controls still run.
 - The two sessions are created one after the other, not in parallel: two WebGPU session builds at once compete
   for shader compilation.

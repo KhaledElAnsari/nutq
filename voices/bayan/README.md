@@ -63,6 +63,12 @@ Open it in **Chrome** (or Safari 26+), then:
 
 Diacritized (مشكول) text sounds much better — that's how the voice was trained.
 
+## Silence between sentences
+
+The engine reads one sentence at a time. Played or joined one after another, sentences get 0.2 s of silence between
+them: `SENTENCE_GAP` and `joinSentences(parts, sampleRate, gap)` in `web/bayan-engine.js`. The page has a field for it
+(«الصمت بين الجمل», 0 = back to back), used for playback and the WAV download.
+
 ## What's exact and what isn't
 
 - Same math as NeMo: tokenizer, text encoder, decoder, local transformer, sampling rules, attention prior,

@@ -29,6 +29,28 @@ export function wordTimings(durations, wordOfId, wordCount, hop, sampleRate) {
   return words;
 }
 
+/** Silence between sentences when they are joined or played one after another (seconds). 0 = back to back. */
+export const SENTENCE_GAP = 0.2;
+
+/**
+ * Joins sentences' audio with `gap` seconds of silence between them; word times move with their sentence.
+ * parts: [{ audio: Float32Array, words?: [{ text, start, end }] }] -> { audio, words }
+ */
+export function joinSentences(parts, sampleRate, gap = SENTENCE_GAP) {
+  const silence = Math.max(0, Math.round(gap * sampleRate));
+  const audio = new Float32Array(parts.reduce((n, p) => n + p.audio.length, 0) + silence * Math.max(0, parts.length - 1));
+  const words = [];
+  let offset = 0;
+  parts.forEach((p, i) => {
+    if (i > 0) offset += silence;
+    audio.set(p.audio, offset);
+    const t = offset / sampleRate;
+    for (const w of p.words || []) words.push({ ...w, start: w.start + t, end: w.end + t });
+    offset += p.audio.length;
+  });
+  return { audio, words };
+}
+
 export const DEFAULTS = {
   speed: 1.0,          // 1 / length_scale (piper: length_scale 1)
   noiseScale: 0.667,   // piper / model config
@@ -37,9 +59,10 @@ export const DEFAULTS = {
   tashkeelFix: true,   // fix: the diacritizer's marks only on letters (else «...» is read "fatha", «!!» "sukūn")
   ellipsisPause: true, // fix: «...» / «…» -> a pause (espeak ignores it and runs the words together)
   normalize: true,     // piper: peak-normalize each sentence
+  sentenceGap: SENTENCE_GAP, // seconds of silence between sentences (piper: none)
 };
 // exactly piper-tts 1.8.0 (self-test, dev/check.html, parity checks)
-export const PIPER = { ...DEFAULTS, tashkeelFix: false, ellipsisPause: false };
+export const PIPER = { ...DEFAULTS, tashkeelFix: false, ellipsisPause: false, sentenceGap: 0 };
 
 export class KareemEngine {
   constructor(ort) { this.ort = ort; }
@@ -127,7 +150,8 @@ export class KareemEngine {
 
   /**
    * Text (or one prepared sentence) -> { audio, words: [{text, start, end}], sentences, durations, ... }.
-   * Whole text: sentences are generated one after the other and joined, word times are from the start of the audio.
+   * Whole text: sentences are generated one after the other and joined with `sentenceGap` seconds of silence
+   * (default 0.2); word times are from the start of the audio.
    */
   async synthesize(text, opts = {}) {
     if (typeof text !== "string") return this.synthesizeSentence(text, opts);
@@ -136,15 +160,7 @@ export class KareemEngine {
     const g2pMs = performance.now() - t0;
     const parts = [];
     for (const s of prep.sentences) parts.push(await this.synthesizeSentence(s, opts));
-    const audio = new Float32Array(parts.reduce((a, r) => a + r.audio.length, 0));
-    const words = [];
-    let off = 0;
-    for (const r of parts) {
-      audio.set(r.audio, off);
-      const t = off / this.cfg.sample_rate;
-      for (const w of r.words) words.push({ text: w.text, start: w.start + t, end: w.end + t });
-      off += r.audio.length;
-    }
+    const { audio, words } = joinSentences(parts, this.cfg.sample_rate, opts.sentenceGap ?? DEFAULTS.sentenceGap);
     return {
       audio, words, sentences: parts, aligned: prep.aligned, diacritized: prep.diacritized,
       phonemes: parts.map((r) => r.phonemes).join(" "), durations: parts.flatMap((r) => r.durations),

@@ -67,6 +67,28 @@ export function trimLeadingBreath(audio, padFrames, spf = 600) {
 const SENTENCE_RE =/[^.!?؟…\n]+[.!?؟…]*/gu;
 const CLAUSE_RE = /[^،,؛;:]+[،,؛;:]?/gu;
 
+/** Silence between sentences when they are joined or played one after another (seconds). 0 = back to back. */
+export const SENTENCE_GAP = 0.2;
+
+/**
+ * Joins sentences' audio with `gap` seconds of silence between them; word times move with their sentence.
+ * parts: [{ audio: Float32Array, words?: [{ text, start, end }] }] -> { audio, words }
+ */
+export function joinSentences(parts, sampleRate, gap = SENTENCE_GAP) {
+  const silence = Math.max(0, Math.round(gap * sampleRate));
+  const audio = new Float32Array(parts.reduce((n, p) => n + p.audio.length, 0) + silence * Math.max(0, parts.length - 1));
+  const words = [];
+  let offset = 0;
+  parts.forEach((p, i) => {
+    if (i > 0) offset += silence;
+    audio.set(p.audio, offset);
+    const t = offset / sampleRate;
+    for (const w of p.words || []) words.push({ ...w, start: w.start + t, end: w.end + t });
+    offset += p.audio.length;
+  });
+  return { audio, words };
+}
+
 export class NabraEngine {
   constructor(ort) { this.ort = ort; }
 

@@ -75,6 +75,7 @@
       <button class="primary" id="go" disabled>استمع</button>
       <button id="stop" disabled>إيقاف</button>
       <button id="dl" disabled>تنزيل WAV</button>
+      <label title="Silence between sentences, in seconds (0 = back to back)">الصمت بين الجمل <input type="number" id="gap" min="0" max="2" step="0.1" style="width:4.5em"> ث</label>
     </div>
     <details>
       <summary>إعدادات</summary>
@@ -99,6 +100,7 @@
 </main>
 
 <script type="module">
+import { SENTENCE_GAP } from "./nabra-engine.js";
 const $ = (id) => document.getElementById(id);
 const worker = new Worker(new URL("./nabra-worker.js", import.meta.url), { type: "module" });
 let SR = 24000, ac = null, chunks = [], playIdx = -1, runId = 0, srcNode = null, reqId = 0;
@@ -248,7 +250,9 @@ $("go").onclick = async () => {
 };
 $("stop").onclick = () => { runId++; stopPlayback(); $("go").disabled = false; $("stop").disabled = true; };
 
-function play(i) {
+$("gap").value = SENTENCE_GAP;
+const gapSec = () => Math.max(0, Number($("gap").value) || 0);
+function play(i, afterPrevious = false) {
   if (i >= chunks.length) { playIdx = -1; mark(-1); return; }
   const c = chunks[i];
   playIdx = i; mark(i);
@@ -256,8 +260,8 @@ function play(i) {
   c.waiting = false;
   const buf = ac.createBuffer(1, c.audio.length, SR); buf.copyToChannel(c.audio, 0);
   srcNode = ac.createBufferSource(); srcNode.buffer = buf; srcNode.connect(ac.destination);
-  srcNode.onended = () => { highlight(i, -1); if (srcNode?.buffer === buf) play(i + 1); };
-  const t0 = ac.currentTime + 0.02, node = srcNode;
+  srcNode.onended = () => { highlight(i, -1); if (srcNode?.buffer === buf) play(i + 1, true); };
+  const t0 = ac.currentTime + 0.02 + (afterPrevious ? gapSec() : 0), node = srcNode;  // silence between sentences
   srcNode.start(t0);
   // Word highlight from the model's own durations (exact frames; no lead correction needed).
   const tick = () => {
@@ -302,8 +306,8 @@ const setSt = (i, s) => { $("chunks").children[i].querySelector(".st").textConte
 const mark = (i) => [...$("chunks").children].forEach((li, j) => li.classList.toggle("playing", j === i));
 
 $("dl").onclick = () => {
-  const gap = new Float32Array(Math.round(SR * 0.2)), parts = [];
-  for (const c of chunks) if (c.audio) parts.push(c.audio, gap);
+  const gap = new Float32Array(Math.round(SR * gapSec())), parts = [];
+  for (const c of chunks) if (c.audio) parts.push(...(parts.length ? [gap] : []), c.audio);
   const n = parts.reduce((s, a) => s + a.length, 0), pcm = new Int16Array(n);
   let o = 0; for (const a of parts) for (let j = 0; j < a.length; j++) pcm[o++] = Math.max(-1, Math.min(1, a[j])) * 32767;
   const b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (p, s) => [...s].forEach((ch, i) => v.setUint8(p + i, ch.charCodeAt(0)));

@@ -73,6 +73,12 @@ espeak-ng WASM (only if rebuilding): `brew install emscripten cmake && espeak/bu
 
 Text → phonemes takes under 1 ms per sentence. For comparison, Bayan on the same machine: RTF ≈ 0.95.
 
+## Silence between sentences
+
+The engine reads one sentence at a time. Played or joined one after another, sentences get 0.2 s of silence between
+them: `SENTENCE_GAP` and `joinSentences(parts, sampleRate, gap)` in `web/nabra-engine.js`. The page has a field for it
+(«الصمت بين الجمل», 0 = back to back), used for playback and the WAV download.
+
 ## What's exact and what isn't
 
 - **G2P:** identical to the Python pipeline (51/51 sentences, 240/240 words), same espeak-ng version and data

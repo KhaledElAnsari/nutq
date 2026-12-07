@@ -43,3 +43,25 @@ for (const voice of ["nipponjo", "kareem", "nabra"]) {
     r.words.forEach((w, k) => assert.ok(w.end >= w.start && (k === 0 || w.start >= r.words[k - 1].start), `word ${k} in order`));
   });
 }
+
+for (const voice of ["nipponjo", "kareem", "nabra"]) {
+  test(`${voice}: 0.2 s of silence between sentences by default, none with sentenceGap: 0`, { skip: !ortDir || !modelDir(voice) }, async () => {
+    const v = await loadEngine(voice, { ort: await ort(), device: "wasm", baseUrl: modelDir(voice) });
+    const text = "السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟";
+    // Kareem and Nabra add noise, so compare lengths and word times with noise-free settings where there are any.
+    const quiet = voice === "kareem" ? { noiseScale: 0, noiseW: 0 } : {};
+    const parts = (o) => (async () => { const out = []; for await (const p of v.stream(text, { ...quiet, ...o })) out.push(p); return out; })();
+    const plain = await parts({ sentenceGap: 0 });
+    const gapped = await parts({});
+    assert.equal(plain.length, 2, "two sentences");
+    const silence = Math.round(0.2 * v.sampleRate);
+    assert.equal(gapped[1].audio.length - plain[1].audio.length, silence, "the second sentence starts with 0.2 s of silence");
+    assert.ok(gapped[1].audio.subarray(0, silence).every((x) => x === 0), "that silence is silent");
+    if (voice !== "nabra") {  // Nabra's durations can move by a frame between runs (its noise), the others are fixed
+      assert.ok(Math.abs(gapped[1].words[0].start - plain[1].words[0].start - 0.2) < 1e-3, "word times move with it");
+    }
+    const joined = await v.synthesize(text, { ...quiet, sentenceGap: 0.5 });
+    const firstLen = joined.audio.length - (gapped[1].audio.length - silence) - Math.round(0.5 * v.sampleRate);
+    assert.ok(firstLen > 0, "synthesize() uses the gap it is given");
+  });
+}

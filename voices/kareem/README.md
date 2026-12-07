@@ -55,6 +55,7 @@ const e = new KareemEngine(ort);
 await e.load({ baseUrl: "./model/", device: "webgpu", precision: "fp16" });
 const { audio, words } = await e.synthesize("السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟");  // 22,050 Hz, words: [{text, start, end}]
 // streaming: const { sentences } = await e.prepare(text); for (const s of sentences) await e.synthesize(s);
+// sentences are joined with 0.2 s of silence: e.synthesize(text, { sentenceGap: 0 }) for none (as Piper), or any seconds
 ```
 
 ## Re-export (only needed if the voice changes)

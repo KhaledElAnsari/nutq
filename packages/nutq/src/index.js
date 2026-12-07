@@ -6,9 +6,9 @@
 //   for await (const part of voice.stream(longText)) play(part.audio, part.sampleRate);
 //
 // Each voice runs in a Web Worker. onnxruntime-web is loaded from `ortUrl` (default: jsDelivr, pinned version).
-import { VOICES, voiceBaseUrl, defaultDevice, splitFor, synthesizePiece } from "./voices.js";
+import { VOICES, SENTENCE_GAP, voiceBaseUrl, defaultDevice, splitFor, synthesizePiece, withLeadingGap } from "./voices.js";
 
-export { VOICES, voiceBaseUrl, defaultDevice };
+export { VOICES, SENTENCE_GAP, voiceBaseUrl, defaultDevice };
 
 export const ORT_VERSION = "1.31.1";
 export const ORT_URL = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/ort.webgpu.min.mjs`;
@@ -54,12 +54,17 @@ export class NutqVoice {
     return next;
   }
 
-  /** Yields { index, count, text, audio, sampleRate, words } piece by piece, each as soon as it is ready. */
+  /**
+   * Yields { index, count, text, audio, sampleRate, words } sentence by sentence, each as soon as it is ready.
+   * Every sentence after the first starts with `options.sentenceGap` seconds of silence (default 0.2; 0 = none), and
+   * its word times include it, so pieces played one after another keep the gap.
+   */
   async *stream(text, options = {}) {
     const { pieces } = await this.run(() => NutqVoice.call(this.worker, { type: "split", text, options }));
     for (let index = 0; index < pieces.length; index++) {
       const r = await this.run(() => NutqVoice.call(this.worker, { type: "synth", index, options }));
-      yield { index, count: pieces.length, text: r.text, audio: r.audio, sampleRate: this.sampleRate, words: r.words };
+      const part = { index, count: pieces.length, text: r.text, audio: r.audio, sampleRate: this.sampleRate, words: r.words };
+      yield index === 0 ? part : withLeadingGap(part, options.sentenceGap, this.sampleRate);
     }
   }
 
@@ -119,7 +124,8 @@ export async function loadEngine(voice, { ort, device = "wasm", precision, baseU
     const pieces = await splitFor(voice, engine, text, options);
     for (let index = 0; index < pieces.length; index++) {
       const r = await synthesizePiece(voice, engine, pieces[index], options);
-      yield { index, count: pieces.length, ...r, sampleRate };
+      const part = { index, count: pieces.length, ...r, sampleRate };
+      yield index === 0 ? part : withLeadingGap(part, options.sentenceGap, sampleRate);
     }
   }
   async function synthesize(text, options = {}) {

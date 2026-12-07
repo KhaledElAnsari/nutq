@@ -74,7 +74,10 @@ export function defaultDevice() {
   return typeof navigator !== "undefined" && navigator.gpu ? "webgpu" : "wasm";
 }
 
-/** Sentences (or the one piece of text) each voice says per model call, as its own test page does. */
+/** Silence between sentences, in seconds, unless an app passes another `sentenceGap` (0 = back to back). */
+export const SENTENCE_GAP = 0.2;
+
+/** Sentences each voice says per model call, as its own test page does. */
 export async function splitFor(voice, engine, text, options = {}) {
   if (voice === "bayan") {
     const { splitText } = await import("../voices/bayan/web/bayan-engine.js");
@@ -82,10 +85,23 @@ export async function splitFor(voice, engine, text, options = {}) {
   }
   if (voice === "nabra") return engine.split(text);
   if (voice === "kareem") return (await engine.prepare(text, options)).sentences;
-  return [text];
+  return engine.split(text);  // nipponjo
 }
 
 /** One piece from splitFor -> { audio, words: [{ text, start, end }] } (times in seconds from the piece's start). */
+/**
+ * Puts `gap` seconds of silence before a piece of audio and moves its word times to match
+ * (every sentence after the first gets one, so playing pieces one after another leaves the gap between them).
+ */
+export function withLeadingGap(part, gap, sampleRate) {
+  const silence = Math.max(0, Math.round((gap ?? SENTENCE_GAP) * sampleRate));
+  if (silence === 0) return part;
+  const audio = new Float32Array(silence + part.audio.length);
+  audio.set(part.audio, silence);
+  const t = silence / sampleRate;
+  return { ...part, audio, words: part.words.map((w) => ({ ...w, start: w.start + t, end: w.end + t })) };
+}
+
 export async function synthesizePiece(voice, engine, piece, options = {}) {
   const r = await engine.synthesize(piece, options);
   // Words as the reader typed them: Bayan leaves the text out, Nabra gives its normalized spelling (shadda first).
