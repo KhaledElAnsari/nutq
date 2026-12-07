@@ -41,9 +41,9 @@ export const VOICES = {
     upstream: "nipponjo/tts_arabic (nipponjo/tts-arabic-onnx)",
     license: "CC-BY-NC-4.0 (model and text front end)",
     sampleRate: 22050,
-    precision: { webgpu: "fp32", wasm: "fp32" },
+    precision: { webgpu: "fp16", wasm: "fp16" },
     device: "wasm",  // faster on the CPU than on WebGPU (Chrome, M4 Pro: RTF 0.02 vs 0.07)
-    download: { fp32: "73 MB" },
+    download: { fp16: "39 MB", fp32: "73 MB" },
     diacritics: "recommended",
     speakers: [0, 1, 2, 3],
     engine: () => import("../voices/nipponjo/web/nipponjo-engine.js").then((m) => m.NipponjoEngine),

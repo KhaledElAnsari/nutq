@@ -37,7 +37,7 @@ gives the same token ids as the Python original.
 |---|---|---|
 | Runs | Python (onnxruntime or PyTorch) | Any modern browser, on device |
 | Speed (Apple M4 Pro, Chrome) | — | WASM: **about 45× faster than real time** (RTF 0.02); WebGPU: RTF 0.07 |
-| Files | `mixer128.onnx` (14 MB) + `vocos22.onnx` (59 MB) | same files; `mixer128_dur.onnx` replaces `mixer128.onnx` (+95 bytes) |
+| Files | `mixer128.onnx` (14 MB) + `vocos22.onnx` (59 MB) | same files; `mixer128_dur.onnx` replaces `mixer128.onnx` (+95 bytes); fp16 versions 39 MB in total |
 | Audio | — | **identical**: mel output equal to the stock model (max difference 0) |
 | Word timings | none | **per word, from the model's own frame counts** |
 | Text to token ids | Python `text/` package | **JavaScript port, identical ids** on 40 test sentences |
@@ -50,8 +50,9 @@ gives the same token ids as the Python original.
 |---|---|
 | `onnx/mixer128_dur.onnx` | Mixer-TTS-128 + a `durations` output (same weights) |
 | `onnx/vocos22.onnx` | Vocos 22 kHz vocoder, as published |
+| `onnx/mixer128_dur_fp16.onnx`, `onnx/vocos22_fp16.onnx` | fp16, WebGPU-safe (durations and the inverse STFT kept in fp32); 39 MB in total, the default |
 | `onnx/nipponjo_config.json` | sample rate, speakers, inference defaults, golden test values |
-| `export/` | the durations patch, the config generator and the checks against Python |
+| `export/` | the durations patch, the fp16 converter, the config generator and the checks against Python |
 
 ## Use it
 
@@ -73,6 +74,7 @@ The engine on its own (`NipponjoEngine`, with the text front end) is in
 pip install onnx onnxruntime numpy
 cd voices/nipponjo         # in a clone of github.com/KhaledElAnsari/nutq; nipponjo's files in original/
 python3 -I export/patch-durations.py original/mixer128.onnx model/mixer128_dur.onnx   # byte-identical to the file here
+python3 -I export/make_fp16.py                                                        # fp16 versions + checks
 python3 -I export/make-config.py                                                      # config + golden values
 ```
 

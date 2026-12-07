@@ -156,6 +156,7 @@ export class NipponjoEngine {
       res.model.push({
         text: t.text, durSame: same, durTotal: t.durations.length, samples: r.audio.length, samplesRef: t.samples,
         rms: Math.sqrt(sq / r.audio.length), rmsRef: t.rms, words: r.words.length, ms: r.timings.model, audio: r.audio,
+        durations: r.durations,
       });
     }
     return res;

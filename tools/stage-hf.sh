@@ -25,7 +25,7 @@ files_of() {
     bayan) (cd "$(model_dir_of bayan)" && ls bayan_config.json voice_ctx.bin bos_emb.bin {text_encoder,decoder_step,lt_sample,codec_decoder}{,_fp16,_fp16gpu}.onnx) ;;
     nabra) echo nabra_config.json voice_af_msa.bin nabra.onnx nabra_fp16.onnx ;;
     kareem) echo kareem_config.json kareem.onnx kareem_fp16.onnx tashkeel ;;
-    nipponjo) echo nipponjo_config.json mixer128_dur.onnx vocos22.onnx ;;
+    nipponjo) echo nipponjo_config.json mixer128_dur.onnx vocos22.onnx mixer128_dur_fp16.onnx vocos22_fp16.onnx ;;
   esac
 }
 copy() { cp -cRL "$1" "$2" 2>/dev/null || cp -RL "$1" "$2"; }

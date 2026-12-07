@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MODEL = os.path.join(ROOT, 'model')
 ACOUSTIC, VOCODER = 'mixer128_dur.onnx', 'vocos22.onnx'
+ACOUSTIC16, VOCODER16 = 'mixer128_dur_fp16.onnx', 'vocos22_fp16.onnx'
 SAMPLE_RATE = 22050
 PACE, DENOISE, PEAK = 1.0, 0.005, 0.9
 SPEAKERS = [0, 1, 2, 3]
@@ -34,6 +35,14 @@ def vocoder_path():
         if os.path.exists(os.path.join(d, VOCODER)):
             return os.path.join(d, VOCODER)
     raise SystemExit(f'{VOCODER} not found in model/ or original/')
+
+
+def variants():
+    """fp32 always; fp16 when export/make_fp16.py has made its two files."""
+    out = {'fp32': {'acoustic': ACOUSTIC, 'vocoder': VOCODER}}
+    if all(os.path.exists(os.path.join(MODEL, f)) for f in (ACOUSTIC16, VOCODER16)):
+        out['fp16'] = {'acoustic': ACOUSTIC16, 'vocoder': VOCODER16}
+    return out
 
 
 def main():
@@ -67,7 +76,7 @@ def main():
     config = {
         'model': 'nipponjo/tts_arabic (Mixer-TTS-128 + Vocos 22 kHz), mixer128 with a durations output',
         'sample_rate': SAMPLE_RATE,
-        'variants': {'fp32': {'acoustic': ACOUSTIC, 'vocoder': VOCODER}},
+        'variants': variants(),
         'speakers': SPEAKERS,
         'durations_output': 'durations',
         'inference': {'pace': PACE, 'denoise': DENOISE, 'peak': PEAK, 'speaker': 0},

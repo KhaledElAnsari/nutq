@@ -41,7 +41,7 @@ Each voice's `docs/PORT.md` shows the checks that the altered model still sounds
 |---|---|---|---|---|
 | Kareem | Piper `ar_JO-kareem-medium` (VITS) | [nutq-tts/piper-ar_JO-kareem-medium-ONNX](https://huggingface.co/nutq-tts/piper-ar_JO-kareem-medium-ONNX) | 37 MB | MIT |
 | Nabra | [Nabra-82M](https://huggingface.co/oddadmix/Nabra-82M-v0.1) (Kokoro, MSA) | [nutq-tts/Nabra-82M-ONNX](https://huggingface.co/nutq-tts/Nabra-82M-ONNX) | 156 MB | Apache-2.0 |
-| nipponjo | [tts_arabic](https://github.com/nipponjo/tts_arabic) (Mixer-TTS + Vocos) | [nutq-tts/tts-arabic-nipponjo-ONNX](https://huggingface.co/nutq-tts/tts-arabic-nipponjo-ONNX) | 73 MB | CC BY-NC 4.0 |
+| nipponjo | [tts_arabic](https://github.com/nipponjo/tts_arabic) (Mixer-TTS + Vocos) | [nutq-tts/tts-arabic-nipponjo-ONNX](https://huggingface.co/nutq-tts/tts-arabic-nipponjo-ONNX) | 39 MB | CC BY-NC 4.0 |
 | Bayan | [Bayan v1.0](https://huggingface.co/anwar-dev/Bayan-Arabic-TTS-v1.0) (MagpieTTS) | [nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX](https://huggingface.co/nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX) | 645 MB | NVIDIA Open Model License |
 
 ### What we changed in each voice
@@ -77,6 +77,7 @@ Each voice's `docs/PORT.md` shows the checks that the altered model still sounds
 - 🌐 Rewrote the text front end in JavaScript, with the same result as the Python original.
 - 🔇 Latin letters are skipped instead of read as random Arabic sounds («MIT» used to come out as ط).
 - ⏸️ Arabic punctuation «، ؛ ؟ :» now makes a pause.
+- 🪶 Added a half-size fp16 version (39 MB instead of 73 MB).
 
 📖 [The full story](voices/nipponjo/docs/PORT.md)
 

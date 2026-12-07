@@ -15,7 +15,7 @@ added text-cleanup step, and word timings.
 | | Original (`tts_arabic`, Python) | This port |
 |---|---|---|
 | Runs | Python (onnxruntime or PyTorch) | Any modern browser, on device |
-| Files | `mixer128.onnx` (14 MB) + `vocos22.onnx` (59 MB) | same files; `mixer128_dur.onnx` replaces `mixer128.onnx` (+95 bytes) |
+| Files | `mixer128.onnx` (14 MB) + `vocos22.onnx` (59 MB) | same files; `mixer128_dur.onnx` replaces `mixer128.onnx` (+95 bytes); fp16 versions 39 MB in total |
 | Audio | — | **identical**: mel output equal to the stock model (max difference 0) |
 | Word timings | none | **per word, from the model's own frame counts** |
 | Text to token ids | Python `text/` package | **JavaScript port, identical ids** on 40 test sentences |
@@ -36,6 +36,17 @@ graph changes.
 - `mel_spec` is identical to the stock model's: max difference 0 on 10 test sentences × speakers 0–3.
 - The frame counts always add up to the mel length.
 - The script rebuilds the file in this folder byte for byte from `original/mixer128.onnx`.
+
+### fp16 versions (`export/make_fp16.py`)
+`mixer128_dur_fp16.onnx` (9 MB) and `vocos22_fp16.onnx` (30 MB): half the download. fp16 weights and math, fp32
+inputs and outputs, made safe for WebGPU the same way as Kareem's and Nabra's. Kept in fp32: the duration predictor
+and the step that turns its output into frames (the word timings), the vocoder's inverse STFT (Exp, Cos, Sin,
+ConvTranspose), and every operation whose values leave the fp16 range on real sentences.
+
+- Durations: 1,137 of 1,141 tokens identical to fp32 on the 40 golden sentences, the others 1 frame (11.6 ms) off.
+- Sound: 0.13 dB mean spectral distance from fp32 (60 dB floor); the vocoder alone adds 0.02 dB. The largest
+  differences (up to 1.1 dB) are the sentences where one sound moved by a frame.
+- In the browser engine (Node, WASM): 194 of 195 durations identical to Python's fp32, rms within 1%.
 
 ### Word timings
 One frame = 256 samples = 11.6 ms. The runtime does not hard-code that: it uses
@@ -119,7 +130,8 @@ No Unicode NFKC normalization: it moves shadda after fatha, and the phonetiser d
 
 ## 4. Not done yet
 
-- No fp16 variant, test page of its own or by-ear `listen/` files, as the other ports have.
+- No test page of its own or by-ear `listen/` files, as the other ports have. The fp16 versions have not been
+  compared by ear yet.
 - No speed or quality measurements in the browser (in Node, WASM, one thread: RTF ≈ 0.06 on an M4 Pro). An earlier measurement found Mixer-TTS + Vocos faster on the CPU
   (WASM) than on WebGPU on an Apple M3 Pro.
 - No diacritizer: undiacritized text is read, but the phonetiser has to guess the vowels.

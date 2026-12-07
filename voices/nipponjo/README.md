@@ -9,7 +9,9 @@ What changed against nipponjo's original is in [docs/PORT.md](docs/PORT.md).
 ```
 original/   (not in git) nipponjo's published files, unchanged: mixer128.onnx (14 MB), vocos22.onnx (59 MB)
 model/      (not in git, on Hugging Face) mixer128_dur.onnx   mixer128 + a `durations` output (same weights, same mel output)
+            mixer128_dur_fp16.onnx, vocos22_fp16.onnx   fp16 versions (9 + 30 MB), WebGPU-safe
 export/     patch-durations.py        original/mixer128.onnx -> model/mixer128_dur.onnx, then checks it
+            make_fp16.py              both graphs -> fp16 (WebGPU-safe), then fp16 vs fp32 on 40 sentences
             make-config.py            model/nipponjo_config.json: settings + golden values from a Python run
             gen-phonetiser-golden.py  reference output of nipponjo's Python text front end (40 sentences)
             check_engine.mjs          the browser engine in Node (WASM) vs the golden values
@@ -39,8 +41,10 @@ Or through the `nutq` package, which runs it in a worker: see [../../packages/nu
 
 ```bash
 node --test frontend/tokenize.test.js            # front end vs Python: 40 sentences
+python3 -I export/make_fp16.py                   # fp16 versions; ends with ALL FP16 CHECKS PASSED
 python3 -I export/make-config.py                 # needs model/mixer128_dur.onnx and vocos22.onnx (model/ or original/)
-node export/check_engine.mjs                     # engine vs Python: ids, durations, length, rms; word timings
+node export/check_engine.mjs fp32                # engine vs Python: ids, durations, length, rms; word timings
+node export/check_engine.mjs fp16                # the same with the fp16 files (durations within 1 frame)
 ```
 
 `check_engine.mjs` needs onnxruntime-web 1.31.1 in `web/vendor/ort/` (`../../tools/fetch-ort.sh voices/nipponjo/web`).
@@ -67,7 +71,7 @@ Needs only the Python standard library: it imports `tts_arabic`'s `text` package
 ## Not here yet
 
 Unlike the Bayan, Nabra and Kareem folders, there is no test page of its own (the demo in `../../demo` plays it),
-fp16 variant or `listen/` folder.
+or `listen/` folder.
 
 ## Licence
 

@@ -44,7 +44,7 @@ src.start();
 |---|---|---|---|---|
 | `kareem` | Piper `ar_JO-kareem-medium` (VITS) | 37 MB | WebGPU RTF 0.01 | diacritized automatically |
 | `nabra` | Nabra-82M (Kokoro, MSA) | 156 MB | WebGPU RTF 0.07 | needs diacritized text |
-| `nipponjo` | Mixer-TTS-128 + Vocos, 4 speakers | 73 MB | WASM RTF 0.02 (default: faster than WebGPU) | best diacritized; **non-commercial only** |
+| `nipponjo` | Mixer-TTS-128 + Vocos, 4 speakers | 39 MB | WASM RTF 0.02 (default: faster than WebGPU) | best diacritized; **non-commercial only** |
 | `bayan` | Bayan v1.0 (MagpieTTS) | 645 MB | WebGPU RTF 0.95 | best diacritized; slow without WebGPU |
 
 RTF = generation time ÷ audio length; below 1 is faster than real time. `VOICES` (exported) lists each voice's
@@ -57,7 +57,7 @@ repo, licence, sample rate and default precision.
 | Option | Default | |
 |---|---|---|
 | `device` | `"webgpu"` when the browser has it, else `"wasm"`; `"wasm"` for nipponjo | |
-| `precision` | per voice (`"fp16"` for most) | `"fp32"` is exact but twice the download |
+| `precision` | `"fp16"` (Bayan on the CPU: `"fp32"`) | every voice has `"fp16"` and `"fp32"`; fp32 is exact but about twice the download |
 | `revision` | `"main"` | Hugging Face branch, tag or commit to load the model from |
 | `baseUrl` | the voice's Hugging Face repo, `onnx/` folder | serve the model files yourself |
 | `ortUrl` | onnxruntime-web 1.31.1 on jsDelivr | URL of `ort.webgpu.min.mjs` |
