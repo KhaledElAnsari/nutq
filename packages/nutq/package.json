@@ -1,5 +1,5 @@
 {
-  "name": "nutq",
+  "name": "nutuq",
   "version": "0.1.0",
   "description": "Arabic text-to-speech in the browser, on the user's device, with word timings.",
   "type": "module",

@@ -5,7 +5,7 @@ How each public piece of Nutq is made from this repository. Everything below nee
 | Where | Name | Made by |
 |---|---|---|
 | Hugging Face | org `nutq-tts`: 4 model repos, collection "Nutq", Space `nutq-tts/demo` | `tools/stage-hf.sh`, `tools/build-site.sh` |
-| npm | `nutq` | `packages/nutq` |
+| npm | `nutuq` | `packages/nutq` |
 | Website | `nutq.khaledelansari.com` | `tools/build-site.sh` → `dist/site/` |
 | GitHub | `KhaledElAnsari/nutq` | this repository |
 

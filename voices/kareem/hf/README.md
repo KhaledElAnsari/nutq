@@ -58,7 +58,7 @@ same phonemes as piper-tts 1.8.0.
 With the [`nutq`](https://www.npmjs.com/package/nutq) npm package (runs in a Web Worker, loads the files from this repo):
 
 ```js
-import { createVoice } from "nutq";
+import { createVoice } from "nutuq";
 const voice = await createVoice("kareem");
 const { audio, sampleRate, words } = await voice.synthesize("السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟");
 // audio: Float32Array at 22,050 Hz; words: [{ text, start, end }] in seconds

@@ -64,7 +64,7 @@ uses the fp32 codec: it runs on the CPU, where fp32 is exact and a bit faster th
 With the [`nutq`](https://www.npmjs.com/package/nutq) npm package (runs in a Web Worker, loads the files from this repo):
 
 ```js
-import { createVoice } from "nutq";
+import { createVoice } from "nutuq";
 const voice = await createVoice("bayan", { device: "webgpu" });
 const { audio, sampleRate, words } = await voice.synthesize("مَرْحَبًا بِكُمْ.");
 // audio: Float32Array at 22,050 Hz; words: [{ text, start, end }] in seconds

@@ -96,11 +96,11 @@ Each voice's `docs/PORT.md` shows the checks that the altered model still sounds
 ## Quick start
 
 ```bash
-npm install nutq
+npm install nutuq
 ```
 
 ```js
-import { createVoice } from "nutq";
+import { createVoice } from "nutuq";
 
 const voice = await createVoice("kareem");
 const { audio, sampleRate, words } = await voice.synthesize("السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟");

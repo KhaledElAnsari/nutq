@@ -1,6 +1,6 @@
 // Nutq: Arabic text-to-speech in the browser, on the user's device, with word timings.
 //
-//   import { createVoice } from "nutq";
+//   import { createVoice } from "nutuq";
 //   const voice = await createVoice("kareem");                  // downloads the model once, then it is cached
 //   const { audio, sampleRate, words } = await voice.synthesize("السَّلَامُ عَلَيْكُمْ");
 //   for await (const part of voice.stream(longText)) play(part.audio, part.sampleRate);

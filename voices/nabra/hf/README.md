@@ -62,7 +62,7 @@ Nabra expects **diacritized** text; the camel-tools diacritizer of the original 
 With the [`nutq`](https://www.npmjs.com/package/nutq) npm package (runs in a Web Worker, loads the files from this repo):
 
 ```js
-import { createVoice } from "nutq";
+import { createVoice } from "nutuq";
 const voice = await createVoice("nabra");
 const { audio, sampleRate, words } = await voice.synthesize("السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟");
 // audio: Float32Array at 24,000 Hz; words: [{ text, start, end }] in seconds

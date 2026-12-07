@@ -6,11 +6,11 @@ Arabic text-to-speech that runs in the browser, on the user's device, with word 
 downloaded once from Hugging Face, cached by the browser, and run with onnxruntime-web on WebGPU or WebAssembly.
 
 ```bash
-npm install nutq
+npm install nutuq
 ```
 
 ```js
-import { createVoice } from "nutq";
+import { createVoice } from "nutuq";
 
 const voice = await createVoice("kareem", {
   onProgress: (p) => console.log(p.stage, p.file, p.loaded, p.totalBytes),
