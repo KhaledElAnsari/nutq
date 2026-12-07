@@ -45,7 +45,7 @@ src.start();
 | `kareem` | Piper `ar_JO-kareem-medium` (VITS) | 37 MB | WebGPU RTF 0.01 | diacritized automatically |
 | `nabra` | Nabra-82M (Kokoro, MSA) | 156 MB | WebGPU RTF 0.07 | needs diacritized text |
 | `nipponjo` | Mixer-TTS-128 + Vocos, 4 speakers | 39 MB | WASM RTF 0.02 (default: faster than WebGPU) | best diacritized; **non-commercial only** |
-| `bayan` | Bayan v1.0 (MagpieTTS) | 645 MB | WebGPU RTF 0.95 | best diacritized; slow without WebGPU |
+| `bayan` | Bayan v1.0 (MagpieTTS) | 708 MB | WebGPU RTF 0.95 | best diacritized; slow without WebGPU |
 
 RTF = generation time ÷ audio length; below 1 is faster than real time. `VOICES` (exported) lists each voice's
 repo, licence, sample rate and default precision.

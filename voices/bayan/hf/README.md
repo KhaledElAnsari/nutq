@@ -36,7 +36,7 @@ NeMo's own cached inference path does.
 |---|---|---|
 | Runs | Python + NeMo, GPU server | Any modern browser, on device |
 | Speed (Apple M4 Pro, Chrome) | — | WebGPU: just faster than real time (RTF ≈ 0.95) |
-| Download | 1.4 GB .nemo | 645 MB (fp16) or 1,275 MB (fp32), cached after the first load |
+| Download | 1.4 GB .nemo | 708 MB (fp16) or 1,275 MB (fp32), cached after the first load |
 | Word timings | not provided | **per word, from the model's attention, ±0.1–0.2 s** |
 | Sentences cut short (~1 take in 5) | happens in NeMo too | **detected and generated again automatically** |
 | WebGPU buzz in the audio codec | — | **avoided** (codec runs on WASM) |
@@ -56,7 +56,8 @@ Bayan is large and samples its output step by step: it needs WebGPU to run near 
 | `onnx/bayan_config.json` | tokenizer, inference settings, file names per precision, golden test values |
 | `export/` | the scripts that make these files from the `.nemo`, and the checks against NeMo |
 
-No suffix = fp32. `_fp16gpu` = fp16 for WebGPU (the default). `_fp16` = fp16 for the CPU only.
+No suffix = fp32. `_fp16gpu` = fp16 for WebGPU (the default). `_fp16` = fp16 for the CPU only. Every variant
+uses the fp32 codec: it runs on the CPU, where fp32 is exact and a bit faster than fp16.
 
 ## Use it
 

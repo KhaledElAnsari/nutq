@@ -109,7 +109,7 @@ export function wordTimings({ attSteps, tokenWords, wordCount, frames, audio, fr
 }
 
 // Every take of a sentence ended early (or never ended). The page shows a plain "try again" message.
-// Split long text into chunks the model can say in one go (never inside a word).
+// Split text into takes: one sentence each; a sentence over `max` letters at clauses, then words (never inside a word).
 const HARAKAT = /[ؐ-ًؚ-ٰٟۖ-ۭ]/g;
 const letters = (s) => s.replace(/\s+/g, "").replace(HARAKAT, "").length;
 function pack(parts, max) {
@@ -129,7 +129,9 @@ export function splitText(text, max = 180) {
   const chunks = [];
   for (const para of text.replace(/ـ/g, "").split(/\n+/)) {
     const sents = para.match(/[^.!?؟۔…]+[.!?؟۔…]*/g) || [];
-    for (const s of pack(sents, max)) {
+    // One sentence per take, never packed together: two-sentence takes end early more often (and a retry then
+    // redoes both), and the first sentence plays sooner.
+    for (const s of sents.map((x) => x.trim()).filter(Boolean)) {
       if (letters(s) <= max) { chunks.push(s); continue; }
       for (const c of pack(s.match(/[^،,؛;:]+[،,؛;:]?/g) || [s], max))
         chunks.push(...(letters(c) <= max ? [c] : pack(c.split(" "), max)));

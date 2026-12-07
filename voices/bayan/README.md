@@ -52,7 +52,7 @@ python3 serve.py          # http://localhost:8000/
 
 Open it in **Chrome** (or Safari 26+), then:
 
-1. Device **WebGPU**, precision **fp16** → «تحميل النموذج». The first load downloads ~645 MB from your own
+1. Device **WebGPU**, precision **fp16** → «تحميل النموذج». The first load downloads ~708 MB from your own
    machine and caches it in the browser; later loads are fast. (On a new GPU, run `dev/fp16-check.html` once:
    it checks every part in fp16 on that GPU and saves the result for precision **auto**.)
 2. «اختبار ذاتي» → should show 5× `tokenizer OK` and, for fp32, `golden codes: 192/192 identical`. With fp16 the
@@ -76,7 +76,8 @@ them: `SENTENCE_GAP` and `joinSentences(parts, sampleRate, gap)` in `web/bayan-e
 - One deliberate difference: the browser keeps a KV cache (NeMo's `do_tts` recomputes the whole sequence
   every step, far too slow for a browser). The attention prior therefore only affects the newest step, exactly
   like NeMo's own cached path (`infer_batch` with `use_kv_cache_for_inference`).
-- Long text is split into sentences (≤180 letters), each generated independently; NeMo's do_tts carries a
+- Long text is read one sentence per take (a sentence over 180 letters is split at clauses, then words), each
+  generated independently; NeMo's do_tts carries a
   little text history across chunks instead.
 - Random sampling uses a seeded PRNG + inverse-CDF instead of `torch.multinomial`: same distribution, different
   random numbers.

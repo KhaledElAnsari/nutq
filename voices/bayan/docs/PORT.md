@@ -16,7 +16,7 @@ timings.
 |---|---|---|
 | Runs | Python + NeMo, GPU server | Any modern browser, on device |
 | Speed (Apple M4 Pro, Chrome) | — | WebGPU: just faster than real time (RTF ≈ 0.95) |
-| Download | 1.4 GB .nemo | 645 MB (fp16) or 1,275 MB (fp32), cached after the first load |
+| Download | 1.4 GB .nemo | 708 MB (fp16) or 1,275 MB (fp32), cached after the first load |
 | Word timings | not provided | **per word, from the model's attention, ±0.1–0.2 s** |
 | Sentences cut short (~1 take in 5) | happens in NeMo too | **detected and generated again automatically** |
 | WebGPU buzz in the audio codec | — | **avoided** (codec runs on WASM) |
@@ -31,9 +31,11 @@ timings.
 - A JavaScript generation engine that follows NeMo's `do_tts`: the Arabic character tokenizer, text encoder,
   decoder, local transformer, sampling rules (temperature 0.6, top-k 80, classifier-free guidance 2.5),
   attention prior, end-of-speech rules and codec.
-- **fp16 variant** (645 MB, half the size), made safe for WebGPU (see §3).
-- Long text is split into chunks of up to 180 letters at sentence, then clause, then word boundaries. Each chunk
-  plays as soon as it is ready.
+- **fp16 variant** (708 MB), made safe for WebGPU (see §3). The codec stays fp32 in every variant: it runs on WASM
+  (see §3), where fp32 is exact and a bit faster than fp16.
+- Long text is read one sentence per take, never two sentences together: two-sentence takes end early more often,
+  and a retry then redoes both. A sentence over 180 letters is split at clauses, then words. Each take plays as
+  soon as it is ready.
 - A Web Worker runs everything off the main thread and caches the model files in the browser.
 - Self-test with golden codes from Python, a benchmark, and check pages comparing WebGPU and fp16 with the CPU.
 
@@ -102,8 +104,8 @@ really run in fp16. Found and fixed:
 - **KV cache.** NeMo's `do_tts` recomputes the whole sequence at every step, which is far too slow in a browser.
   With the cache, the attention prior affects only the newest step, the same as NeMo's own cached path
   (`infer_batch` with `use_kv_cache_for_inference`).
-- **Long text** is split into chunks of up to 180 letters, each generated on its own. NeMo carries a little text
-  history from one chunk to the next.
+- **Long text** is read one sentence per take (a sentence over 180 letters is split further), each generated on
+  its own. NeMo carries a little text history from one chunk to the next.
 - **Random sampling** uses a seeded random number generator with inverse-CDF sampling instead of
   `torch.multinomial`. The distribution is the same, but the random numbers differ, so takes differ from NeMo's.
 - With fp16, codes differ from the fp32 reference from early frames onward, because sampling turns tiny

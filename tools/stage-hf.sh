@@ -22,7 +22,7 @@ repo_of() {
 model_dir_of() { [ "$1" = nipponjo ] && echo voices/nipponjo/model || echo "voices/$1/web/model"; }
 files_of() {
   case "$1" in
-    bayan) (cd "$(model_dir_of bayan)" && ls bayan_config.json voice_ctx.bin bos_emb.bin {text_encoder,decoder_step,lt_sample,codec_decoder}{,_fp16,_fp16gpu}.onnx) ;;
+    bayan) (cd "$(model_dir_of bayan)" && ls bayan_config.json voice_ctx.bin bos_emb.bin {text_encoder,decoder_step,lt_sample}{,_fp16,_fp16gpu}.onnx codec_decoder.onnx) ;;
     nabra) echo nabra_config.json voice_af_msa.bin nabra.onnx nabra_fp16.onnx ;;
     kareem) echo kareem_config.json kareem.onnx kareem_fp16.onnx tashkeel ;;
     nipponjo) echo nipponjo_config.json mixer128_dur.onnx vocos22.onnx mixer128_dur_fp16.onnx vocos22_fp16.onnx ;;

@@ -56,7 +56,7 @@ export const VOICES = {
     license: "NVIDIA Open Model License",
     sampleRate: 22050,
     precision: { webgpu: "fp16", wasm: "fp32" },
-    download: { fp16: "645 MB", fp32: "1.3 GB" },
+    download: { fp16: "708 MB", fp32: "1.3 GB" },
     diacritics: "recommended",
     engine: () => import("../voices/bayan/web/bayan-engine.js").then((m) => m.BayanEngine),
   },
