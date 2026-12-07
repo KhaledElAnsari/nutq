@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the two static sites from demo/ and packages/nutq:
-#   dist/site/    nutq.khaledelansari.com (all voices)
+#   dist/site/    nutq.khaledelansari.com (all voices, and docs.html from the package README)
 #   dist/space/   the Hugging Face Space nutq-tts/demo (one voice, "See more here" button)
 # Both load the model files from the nutq-tts Hugging Face repos at run time.
 #   tools/build-site.sh            then: python3 tools/serve.py dist/site
@@ -21,6 +21,7 @@ for out in dist/site dist/space; do
   cp "$BRAND"/logo/svg/nutqtts-horizontal.svg "$BRAND"/logo/svg/nutqtts-horizontal-light.svg "$BRAND"/logo/png/nutqtts-logo-1200.png "$out/brand/"
 done
 cp demo/index.html demo/_headers dist/site/
+node tools/build-docs.mjs dist/site/docs.html
 cp demo/space/index.html demo/space/README.md dist/space/
 tools/fetch-ort.sh dist/site dist/space
 if [ "${1:-}" = "--local-models" ]; then

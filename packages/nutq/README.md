@@ -40,15 +40,14 @@ src.start();
 
 ## Voices
 
-| Voice | Model | Download (default) | Speed (Chrome, M4 Pro) | Text |
-|---|---|---|---|---|
-| `kareem` | Piper `ar_JO-kareem-medium` (VITS) | 37 MB | WebGPU RTF 0.01 | diacritized automatically |
-| `nabra` | Nabra-82M (Kokoro, MSA) | 156 MB | WebGPU RTF 0.07 | needs diacritized text |
-| `nipponjo` | Mixer-TTS-128 + Vocos, 4 speakers | 39 MB | WASM RTF 0.02 (default: faster than WebGPU) | best diacritized; **non-commercial only** |
-| `bayan` | Bayan v1.0 (MagpieTTS) | 708 MB | WebGPU RTF 0.95 | best diacritized; slow without WebGPU |
+| Model | Details | Download (fp16 / fp32) | Notes |
+|---|---|---|---|
+| `kareem` | Piper `ar_JO-kareem-medium` (VITS) | 37 MB / 66 MB | diacritized automatically |
+| `nipponjo` | Mixer-TTS-128 + Vocos, 4 speakers | 39 MB / 73 MB | best diacritized; **non-commercial only** |
+| `nabra` | Nabra-82M (Kokoro, MSA) | 156 MB / 310 MB | needs diacritized text |
+| `bayan` | Bayan v1.0 (MagpieTTS) | 708 MB / 1.3 GB | best diacritized; slow without WebGPU |
 
-RTF = generation time ÷ audio length; below 1 is faster than real time. `VOICES` (exported) lists each voice's
-repo, licence, sample rate and default precision.
+`VOICES` (exported) lists each voice's repo, licence, sample rate and default precision.
 
 ## Options
 

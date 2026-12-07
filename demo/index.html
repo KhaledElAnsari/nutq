@@ -31,6 +31,7 @@
     <nav>
       <a href="#use">Use it</a>
       <a href="#voices">Voices</a>
+      <a href="docs.html">Docs</a>
       <a href="https://github.com/KhaledElAnsari/nutq">GitHub</a>
       <a href="https://huggingface.co/nutq-tts">Hugging Face</a>
       <a href="https://www.npmjs.com/package/nutq">npm</a>
@@ -105,14 +106,14 @@
 
   <section id="use">
     <h2>Use it in your app</h2>
-<pre class="code"><code><span class="c">$</span> <span class="f">npm</span> install nutq</code></pre>
+<pre class="code"><code><button class="copy" type="button" data-copy="npm install nutq" aria-label="Copy" title="Copy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button><span class="f">npm</span> install nutq</code></pre>
 <pre class="code"><code><span class="k">import</span> { createVoice } <span class="k">from</span> <span class="s">"nutq"</span>;
 
 <span class="k">const</span> voice = <span class="k">await</span> <span class="f">createVoice</span>(<span class="s">"kareem"</span>);   <span class="c">// downloads once, then cached</span>
 <span class="k">const</span> { audio, sampleRate, words } = <span class="k">await</span> voice.<span class="f">synthesize</span>(<span class="s">"السَّلَامُ عَلَيْكُمْ"</span>);
 <span class="c">// audio: Float32Array · words: [{ text, start, end }] in seconds</span></code></pre>
     <p>Long text? <code>for await (const part of voice.stream(text))</code> gives you each sentence as soon as it
-      is ready. Options and details are in the <a href="https://github.com/KhaledElAnsari/nutq/tree/main/packages/nutq">package README</a>.</p>
+      is ready. Options and details are in the <a href="docs.html">docs</a>.</p>
   </section>
 
   <section id="how">
@@ -156,5 +157,6 @@
 </div>
 <script>window.NUTQ_DEMO = { voices: ["kareem", "nipponjo", "nabra", "bayan"], maxLength: 2000 };</script>
 <script type="module" src="assets/demo.js"></script>
+<script type="module" src="assets/copy.js"></script>
 </body>
 </html>
