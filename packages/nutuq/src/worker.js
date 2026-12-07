@@ -1,4 +1,4 @@
-// Runs one Nutq voice off the main thread: G2P, model and vocoder, with model files cached in Cache Storage.
+// Runs one Nutuq voice off the main thread: G2P, model and vocoder, with model files cached in Cache Storage.
 // Messages in:  load {voice, baseUrl, device, precision, ortUrl, threads, cacheName}
 //               split {text, options}  -> the pieces the voice says one model call at a time (kept here)
 //               synth {index, options} -> audio of piece `index` from the last split

@@ -2,7 +2,7 @@
 
 Runs `anwar-dev/Bayan-Arabic-TTS-v1.0` (voice «مراد») entirely on the user's device. No server.
 
-Part of Nutq: it ports the model to ONNX for the browser, checks the port against the original, and ships a
+Part of Nutuq: it ports the model to ONNX for the browser, checks the port against the original, and ships a
 small engine and test page. What changed against the original is in [docs/PORT.md](docs/PORT.md).
 
 ```

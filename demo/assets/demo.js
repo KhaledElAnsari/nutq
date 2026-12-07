@@ -1,13 +1,13 @@
-// Nutq demo: pick a voice, type Arabic, listen, and watch each word light up as it is spoken.
-// Shared by the site (all voices) and the Hugging Face Space (one voice); the page sets window.NUTQ_DEMO.
+// Nutuq demo: pick a voice, type Arabic, listen, and watch each word light up as it is spoken.
+// Shared by the site (all voices) and the Hugging Face Space (one voice); the page sets window.NUTUQ_DEMO.
 //
 // Listen generates the audio; once it is there, the same button replays it without generating again. Regenerate
 // makes a new take on purpose. Any change to the text or a setting (voice, device, precision, speed, pause, speaker)
 // means the kept audio no longer matches, so the button goes back to Listen. The precision picker applies to every
 // voice: the voice buttons show their sizes for it.
-import { createVoice, VOICES, defaultDevice } from "../nutq/src/index.js";
+import { createVoice, VOICES, defaultDevice } from "../nutuq/src/index.js";
 
-const cfg = { voices: Object.keys(VOICES), maxLength: 2000, ...(window.NUTQ_DEMO || {}) };
+const cfg = { voices: Object.keys(VOICES), maxLength: 2000, ...(window.NUTUQ_DEMO || {}) };
 // Testing before the Hugging Face repos exist: ?models=local loads ./models/<voice>/ (tools/build-site.sh --local-models).
 // ?autotest=<voice>[&device=wasm][&precision=fp32] plays the sample once and leaves the outcome in window.__result.
 const params = new URLSearchParams(location.search);
@@ -27,7 +27,7 @@ const els = {
 };
 
 let selected = cfg.voices[0];
-let loaded = null;        // { key, voice: NutqVoice }
+let loaded = null;        // { key, voice: NutuqVoice }
 let loading = null;       // { key, promise }
 let take = null;          // the last complete audio: { key, parts: [{ buffer, words }] }
 let ctx = null, playing = null, runId = 0, busy = false;

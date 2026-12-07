@@ -1,4 +1,4 @@
-// The voices Nutq ships. Weights load from the nutq-tts Hugging Face repos unless a baseUrl is given.
+// The voices Nutuq ships. Weights load from the nutuq-tts Hugging Face repos unless a baseUrl is given.
 // Engines are copied from ../../voices/*/web by scripts/build.mjs (run on install from git and before publishing).
 
 export const HF_BASE = "https://huggingface.co/";
@@ -13,7 +13,7 @@ export const VOICES = {
   kareem: {
     name: "Kareem",
     description: "Piper ar_JO-kareem-medium (VITS), male, Jordanian Arabic accent. Fast; diacritizes by itself.",
-    repo: "nutq-tts/piper-ar_JO-kareem-medium-ONNX",
+    repo: "nutuq-tts/piper-ar_JO-kareem-medium-ONNX",
     upstream: "rhasspy/piper-voices (ar/ar_JO/kareem/medium)",
     license: "MIT (voice); the G2P code is GPL-3.0-or-later",
     sampleRate: 22050,
@@ -25,7 +25,7 @@ export const VOICES = {
   nabra: {
     name: "Nabra",
     description: "Nabra-82M (Kokoro-82M fine-tuned for Modern Standard Arabic), voice af_msa.",
-    repo: "nutq-tts/Nabra-82M-ONNX",
+    repo: "nutuq-tts/Nabra-82M-ONNX",
     upstream: "oddadmix/Nabra-82M-v0.1",
     license: "Apache-2.0 (model); the G2P code is GPL-3.0-or-later",
     sampleRate: 24000,
@@ -37,7 +37,7 @@ export const VOICES = {
   nipponjo: {
     name: "nipponjo",
     description: "nipponjo's Mixer-TTS-128 + Vocos 22 kHz, four speakers. Non-commercial use only.",
-    repo: "nutq-tts/tts-arabic-nipponjo-ONNX",
+    repo: "nutuq-tts/tts-arabic-nipponjo-ONNX",
     upstream: "nipponjo/tts_arabic (nipponjo/tts-arabic-onnx)",
     license: "CC-BY-NC-4.0 (model and text front end)",
     sampleRate: 22050,
@@ -51,7 +51,7 @@ export const VOICES = {
   bayan: {
     name: "Bayan",
     description: "Bayan Arabic TTS v1.0 (MagpieTTS), voice «مراد». Large and slow: needs WebGPU to run near real time.",
-    repo: "nutq-tts/Bayan-Arabic-TTS-v1.0-ONNX",
+    repo: "nutuq-tts/Bayan-Arabic-TTS-v1.0-ONNX",
     upstream: "anwar-dev/Bayan-Arabic-TTS-v1.0",
     license: "NVIDIA Open Model License",
     sampleRate: 22050,

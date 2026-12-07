@@ -42,7 +42,7 @@ licence() {
   https://huggingface.co/rhasspy/piper-voices, published under the MIT licence. The training data's licence is not
   stated (https://github.com/AliMokhammad/arabicttstrain/).
 - The diacritizer (`onnx/tashkeel/`) is libtashkeel (https://github.com/mush42/libtashkeel), MIT.
-- The scripts in `export/` are Nutq's, Apache-2.0 (https://github.com/KhaledElAnsari/nutq/blob/main/LICENSE).
+- The scripts in `export/` are Nutuq's, Apache-2.0 (https://github.com/KhaledElAnsari/nutuq/blob/main/LICENSE).
 MD
     ;;
     bayan) cat > "$dir/LICENSE.md" <<'MD'
@@ -52,7 +52,7 @@ The model files in `onnx/` are converted from anwar-dev/Bayan-Arabic-TTS-v1.0, b
 Licensed by NVIDIA Corporation under the NVIDIA Open Model License:
 https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
 
-The scripts in `export/` are Nutq's, Apache-2.0 (https://github.com/KhaledElAnsari/nutq/blob/main/LICENSE).
+The scripts in `export/` are Nutuq's, Apache-2.0 (https://github.com/KhaledElAnsari/nutuq/blob/main/LICENSE).
 MD
     ;;
   esac
@@ -72,5 +72,5 @@ for v in "${voices[@]}"; do
     copy "$src/$f" "$dir/onnx/"
   done
   for f in voices/$v/export/*; do case "$f" in *.pyc|*/__pycache__) ;; *) copy "$f" "$dir/export/" ;; esac; done
-  echo "$(du -sh "$dir" | cut -f1)  $dir  ->  nutq-tts/$repo"
+  echo "$(du -sh "$dir" | cut -f1)  $dir  ->  nutuq-tts/$repo"
 done

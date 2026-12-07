@@ -1,5 +1,5 @@
 // The packaged engines (after scripts/build.mjs) in Node, on onnxruntime-web's WASM backend, with local model files:
-//   NUTQ_MODELS=<repo>/voices node --test test/engines.test.js
+//   NUTUQ_MODELS=<repo>/voices node --test test/engines.test.js
 // A voice whose model folder (voices/<voice>/web/model or voices/<voice>/model) is missing is skipped.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -25,7 +25,7 @@ async function ort() {
 
 test("every voice has a Hugging Face repo, a sample rate and default precisions", () => {
   for (const [name, v] of Object.entries(VOICES)) {
-    assert.match(v.repo, /^nutq-tts\//, name);
+    assert.match(v.repo, /^nutuq-tts\//, name);
     assert.ok(v.sampleRate > 0 && v.precision.webgpu && v.precision.wasm, name);
   }
 });

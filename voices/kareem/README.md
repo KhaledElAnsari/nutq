@@ -4,7 +4,7 @@ Runs Piper's Arabic voice `ar_JO-kareem-medium` ([rhasspy/piper-voices](https://
 VITS, one male voice, 22,050 Hz) entirely on the user's device. No server. Word timings come from the model's own
 per-phoneme durations.
 
-Part of Nutq: it adds a durations output to the published ONNX, ports Piper's Arabic front end (libtashkeel
+Part of Nutuq: it adds a durations output to the published ONNX, ports Piper's Arabic front end (libtashkeel
 diacritizer + espeak-ng) to the browser, checks both against piper-tts in Python, and ships a small engine and test
 page. What changed against the original is in [docs/PORT.md](docs/PORT.md).
 

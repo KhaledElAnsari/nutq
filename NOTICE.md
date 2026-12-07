@@ -1,17 +1,17 @@
 # Licences
 
-Nutq's own code is licensed under the Apache License 2.0 ([LICENSE](LICENSE)). The exceptions are below. A file
+Nutuq's own code is licensed under the Apache License 2.0 ([LICENSE](LICENSE)). The exceptions are below. A file
 that is not Apache-2.0 says so in its first line (`SPDX-License-Identifier`).
 
 ## Code in this repository that is not Apache-2.0
 
 | Files | Licence | Why |
 |---|---|---|
-| `voices/nabra/web/vendor/espeak/`, `voices/kareem/web/vendor/espeak/` (and their copies in `packages/nutq/voices/`) | GPL-3.0-or-later ([LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt)) | WebAssembly builds of [espeak-ng](https://github.com/espeak-ng/espeak-ng). Source: espeak-ng at the commit named in each folder's `DATA_SHA256.txt`; build script and glue code: `voices/<voice>/espeak/`. |
+| `voices/nabra/web/vendor/espeak/`, `voices/kareem/web/vendor/espeak/` (and their copies in `packages/nutuq/voices/`) | GPL-3.0-or-later ([LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt)) | WebAssembly builds of [espeak-ng](https://github.com/espeak-ng/espeak-ng). Source: espeak-ng at the commit named in each folder's `DATA_SHA256.txt`; build script and glue code: `voices/<voice>/espeak/`. |
 | `voices/nabra/web/nabra-g2p.js` | GPL-3.0-or-later | A line-by-line port of the Python pipeline Nabra was trained with, which includes [phonemizer](https://github.com/bootphon/phonemizer) (GPL-3.0). |
 | `voices/kareem/web/kareem-g2p.js` | GPL-3.0-or-later | A line-by-line port of [piper-tts](https://github.com/OHF-Voice/piper1-gpl) 1.8.0's Arabic front end (GPL-3.0). |
 | `voices/nipponjo/frontend/*.js` | CC BY-NC 4.0 ([LICENSES/CC-BY-NC-4.0.txt](LICENSES/CC-BY-NC-4.0.txt)) | A port of [nipponjo/tts_arabic](https://github.com/nipponjo/tts_arabic)'s text front end (itself adapted from Nawar Halabi's Arabic-Phonetiser). Non-commercial use only. |
-| `assets/nutq-brand/source/fonts/` | SIL Open Font License 1.1 (`LICENSE-*.txt` next to the fonts) | Rakkas and Readex Pro, used to build the logo files. |
+| `assets/nutuq-brand/source/fonts/` | SIL Open Font License 1.1 (`LICENSE-*.txt` next to the fonts) | Rakkas and Readex Pro, used to build the logo files. |
 | `voices/nabra/export/arabic_g2p.py` | as published by its author | Copied unchanged from the Nabra demo Space on Hugging Face, as the reference the port is checked against. |
 
 The espeak-ng modules are loaded as separate files (`vendor/espeak/espeak-ng.mjs` + `.wasm`); the Apache-2.0 code
@@ -28,5 +28,5 @@ calls them through their exported functions.
 
 ## Used but not included
 
-- [onnxruntime-web](https://github.com/microsoft/onnxruntime) (MIT): loaded from a CDN by the `nutq` package, or
+- [onnxruntime-web](https://github.com/microsoft/onnxruntime) (MIT): loaded from a CDN by the `nutuq` package, or
   fetched into `vendor/ort/` by `tools/fetch-ort.sh` for the test pages and the demo.

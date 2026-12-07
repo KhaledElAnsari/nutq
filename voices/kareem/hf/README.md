@@ -14,17 +14,17 @@ tags:
   - onnxruntime-web
   - webgpu
   - browser
-  - nutq
+  - nutuq
 ---
 
 # Piper ar_JO-kareem-medium, for the browser (ONNX)
 
-**▶ Try it live at [nutq.khaledelansari.com](https://nutq.khaledelansari.com/?utm_source=hf_model)**
+**▶ Try it live at [nutuq.khaledelansari.com](https://nutuq.khaledelansari.com/?utm_source=hf_model)**
 
 Piper's Arabic voice `ar_JO-kareem-medium` from
 [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/ar/ar_JO/kareem/medium) (VITS, one male
 voice, 22,050 Hz), ready to run in the browser on the user's device with onnxruntime-web. Part of
-[Nutq](https://nutq.khaledelansari.com), Arabic text-to-speech in the browser with word timings.
+[Nutuq](https://nutuq.khaledelansari.com), Arabic text-to-speech in the browser with word timings.
 
 The weights are Piper's, unchanged. The graph gets one extra output, `durations` (frames per phoneme), which gives
 word timings. Piper's Arabic front end (libtashkeel diacritizer + espeak-ng) runs in the browser too, and gives the
@@ -55,30 +55,30 @@ same phonemes as piper-tts 1.8.0.
 
 ## Use it
 
-With the [`nutq`](https://www.npmjs.com/package/nutq) npm package (runs in a Web Worker, loads the files from this repo):
+With the [`nutuq`](https://www.npmjs.com/package/nutuq) npm package (runs in a Web Worker, loads the files from this repo):
 
 ```js
-import { createVoice } from "nutq";
+import { createVoice } from "nutuq";
 const voice = await createVoice("kareem");
 const { audio, sampleRate, words } = await voice.synthesize("السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟");
 // audio: Float32Array at 22,050 Hz; words: [{ text, start, end }] in seconds
 ```
 
 The engine on its own (`KareemEngine`, with the G2P and the espeak-ng WebAssembly module) is in
-[`voices/kareem/web`](https://github.com/KhaledElAnsari/nutq/tree/main/voices/kareem/web) on GitHub.
+[`voices/kareem/web`](https://github.com/KhaledElAnsari/nutuq/tree/main/voices/kareem/web) on GitHub.
 
 ## Re-run the export
 
 ```bash
 conda create -y -n kareem -c conda-forge python=3.11 && conda activate kareem
 pip install piper-tts==1.8.0 onnx onnxruntime onnxconverter-common soundfile librosa
-cd voices/kareem/export          # in a clone of github.com/KhaledElAnsari/nutq
+cd voices/kareem/export          # in a clone of github.com/KhaledElAnsari/nutuq
 python make_kareem_onnx.py --fp16           # must end with ALL CHECKS PASSED
 python check_timings.py                     # must end with ALL TIMING CHECKS PASSED
 ```
 
 Details, and every check against the original, are in the
-[port notes](https://github.com/KhaledElAnsari/nutq/blob/main/voices/kareem/docs/PORT.md).
+[port notes](https://github.com/KhaledElAnsari/nutuq/blob/main/voices/kareem/docs/PORT.md).
 
 ## Licence and credits
 
@@ -87,5 +87,5 @@ Details, and every check against the original, are in the
   US English lessac voice. The dataset's licence is not stated; see its page.
 - Diacritizer: [libtashkeel](https://github.com/mush42/libtashkeel), MIT.
 - The browser G2P is a port of [piper-tts](https://github.com/OHF-Voice/piper1-gpl) and uses
-  [espeak-ng](https://github.com/espeak-ng/espeak-ng); both are GPL-3.0, and so is that code. The rest of Nutq is
-  Apache-2.0 ([NOTICE](https://github.com/KhaledElAnsari/nutq/blob/main/NOTICE.md)).
+  [espeak-ng](https://github.com/espeak-ng/espeak-ng); both are GPL-3.0, and so is that code. The rest of Nutuq is
+  Apache-2.0 ([NOTICE](https://github.com/KhaledElAnsari/nutuq/blob/main/NOTICE.md)).
