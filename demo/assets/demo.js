@@ -88,7 +88,7 @@ function refresh() {
   const download = els.precision ? "" : `First play downloads ${size}, then it is cached.`;
   els.note.textContent = `${v.description} ${ready ? "Loaded." : download}`.trim();
   if (els.speakerRow) els.speakerRow.hidden = !v.speakers;
-  if (els.count) els.count.textContent = `${els.text.value.length} / ${cfg.maxLength}`;
+  if (els.count) els.count.textContent = `This limit is for the demo only, not the models · ${els.text.value.length} / ${cfg.maxLength}`;
   updateButtons();
 }
 
