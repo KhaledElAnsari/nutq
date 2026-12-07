@@ -17,7 +17,7 @@ for out in dist/site dist/space; do
   cp -R demo/assets "$out/assets"
   cp -R packages/nutuq/src packages/nutuq/voices "$out/nutuq/"
   # Brand kit: favicons and app icons at the root, logos under brand/ (used as they are, never redrawn)
-  cp "$BRAND"/web/* demo/site.webmanifest "$out/"
+  cp "$BRAND"/web/* demo/site.webmanifest demo/social-card.png "$out/"
   cp "$BRAND"/logo/svg/nutqtts-horizontal.svg "$BRAND"/logo/svg/nutqtts-horizontal-light.svg "$BRAND"/logo/png/nutqtts-logo-1200.png "$out/brand/"
 done
 cp demo/index.html demo/_headers dist/site/
