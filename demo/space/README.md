@@ -7,6 +7,7 @@ sdk: static
 pinned: true
 license: apache-2.0
 short_description: Arabic text-to-speech on your device, with word timings
+thumbnail: https://huggingface.co/spaces/nutuq-tts/demo/resolve/main/social-card.png
 models:
   - nutuq-tts/piper-ar_JO-kareem-medium-ONNX
 custom_headers:
